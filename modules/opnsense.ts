@@ -20,7 +20,10 @@ const checkForUpdate = async (config: OPNsenseConfig) => {
     
     if(data["status"] === "update"){
         console.log("Update available")
+        return true;
     }
+
+    return false;
 }
 
 export const OPNsense: ServiceModule<OPNsenseConfig> = {
