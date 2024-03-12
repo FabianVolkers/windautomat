@@ -1,3 +1,4 @@
+import type { ServiceModule } from "../types/module";
 
 const OPNSENSE_URL = process.env.OPNSENSE_URL;
 const OPNSENSE_API_KEY = process.env.OPNSENSE_API_KEY;
@@ -20,3 +21,6 @@ const checkForUpdate = () => {
     }
 }
 
+export const OPNsense: ServiceModule = {
+    checkForUpdate
+}
