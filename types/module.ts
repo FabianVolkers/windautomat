@@ -1,3 +1,3 @@
-export type ServiceModule = {
-    checkForUpdate: () => void
+export type ServiceModule<ConfigType> = {
+    checkForUpdate: (config: ConfigType) => void
 }

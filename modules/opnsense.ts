@@ -1,16 +1,18 @@
 import type { ServiceModule } from "../types/module";
 
-const OPNSENSE_URL = process.env.OPNSENSE_URL;
-const OPNSENSE_API_KEY = process.env.OPNSENSE_API_KEY;
-const OPNSENSE_API_SECRET = process.env.OPNSENSE_API_SECRET;
 
+type OPNsenseConfig = {
+    OPNSENSE_URL: string,
+    OPNSENSE_API_KEY: string,
+    OPNSENSE_API_SECRET: string
+}
 
-const checkForUpdate = () => {
+const checkForUpdate = async (config: OPNsenseConfig) => {
 
-    const response = await fetch(OPNSENSE_URL + "/api/core/firmware/status", {
+    const response = await fetch(config.OPNSENSE_URL + "/api/core/firmware/status", {
         method: "POST",
         headers: {
-            "Authorization": `Basic ${btoa(OPNSENSE_API_KEY + ':' + OPNSENSE_API_SECRET)}`
+            "Authorization": `Basic ${btoa(config.OPNSENSE_API_KEY + ':' + config.OPNSENSE_API_SECRET)}`
         }
     })
     
@@ -21,6 +23,6 @@ const checkForUpdate = () => {
     }
 }
 
-export const OPNsense: ServiceModule = {
+export const OPNsense: ServiceModule<OPNsenseConfig> = {
     checkForUpdate
 }
