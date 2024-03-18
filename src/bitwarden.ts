@@ -1,0 +1,32 @@
+import { BitwardenClient, DeviceType, LogLevel } from "@bitwarden/sdk-napi";
+import type { ClientSettings } from "@bitwarden/sdk-napi";
+
+// Optional settings
+const settings: ClientSettings = {
+  apiUrl: "https://api.bitwarden.com",
+  identityUrl: "https://identity.bitwarden.com",
+  userAgent: "Bitwarden SDK",
+  deviceType: DeviceType.SDK,
+};
+
+const accessToken = process.env.BITWARDEN_SERVICE_ACCOUNT as string;
+
+const client = new BitwardenClient(settings);
+
+// Authenticating using a service accounts access token
+const result = await client.loginWithAccessToken(accessToken);
+if (!result.success) {
+  throw Error("Authentication failed");
+}
+
+// List secrets
+//const secrets = await client.secrets().list(process.env.BITWARDEN_ORGANISATION_ID as string);
+//console.log(secrets.data)
+
+// Get a specific secret
+// const secret = await client.secrets().get("2bf2e208-6e4c-4439-a960-b131014f228a");
+// console.log(secret.data)
+
+export const getSecret = async (secretId: string) => {
+    return await client.secrets().get(secretId)
+}
