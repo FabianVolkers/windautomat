@@ -29,5 +29,4 @@ const checkForUpdate = async (config: OPNsenseConfig) => {
 
 export const OPNsense: ServiceModule<OPNsenseConfig> = {
     checkForUpdate,
-    OPNsenseConfig
 }
