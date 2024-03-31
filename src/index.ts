@@ -1,6 +1,6 @@
 import { $ } from "bun";
 import figlet from "figlet";
-import { OPNsense } from "./src/modules/opnsense";
+import { OPNsense } from "./modules/opnsense";
 
 console.log(figlet.textSync("WindAutomat"));
 
