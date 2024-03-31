@@ -1,10 +1,20 @@
 import type { ServiceModule } from "../types/module";
 
+import { getSecret } from "../bitwarden";
+
 
 type OPNsenseConfig = {
     OPNSENSE_URL: string,
     OPNSENSE_API_KEY: string,
     OPNSENSE_API_SECRET: string
+}
+
+const loadConfig = async (serviceName: string) => {
+    return {
+        OPNSENSE_URL: process.env.OPNSENSE_URL || "",
+        OPNSENSE_API_KEY: process.env.OPNSENSE_API_KEY || "",
+        OPNSENSE_API_SECRET: process.env.OPNSENSE_API_SECRET || "",
+    }
 }
 
 const checkForUpdate = async (config: OPNsenseConfig) => {
@@ -16,7 +26,7 @@ const checkForUpdate = async (config: OPNsenseConfig) => {
         }
     })
     
-    const data = await response.json();
+    const data: any = await response.json();
     
     if(data["status"] === "update"){
         console.log("Update available")
@@ -28,5 +38,6 @@ const checkForUpdate = async (config: OPNsenseConfig) => {
 
 
 export const OPNsense: ServiceModule<OPNsenseConfig> = {
+    loadConfig,
     checkForUpdate,
 }
