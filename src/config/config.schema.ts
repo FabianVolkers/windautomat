@@ -1,0 +1,13 @@
+import { z } from "zod";
+
+export const configSchema = z.object({
+    PORT: z.string().regex(/^\d+$/).transform((v) => parseInt(v)),
+    // JWKS_URL: z.string().url(),
+    // JWT_AUDIENCE: z.string().optional(),
+    POSTGRES_URI: z.string().url(),
+    POSTGRES_REJECT_UNAUTHORIZED: z.string().optional().transform((v) => v === 'false' ? false : true),
+    POSTGRES_DISABLE_SSL: z.string().optional().transform((v) => v === 'true' ? true : false),
+    CORS_ORIGIN: z.string().optional()
+})
+
+export type ValidConfig = z.infer<typeof configSchema>
