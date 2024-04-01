@@ -14,17 +14,23 @@ console.log(figlet.textSync("WindAutomat"));
 //     OPNSENSE_API_SECRET: OPNSENSE_API_SECRET as string
 // })
 
-const modules = {
-    OPNsense,
+// const modules = {
+//     OPNsense,
 
-}
+// }
 
-const opnsense = modules["OPNsense"]
+// const opnsense = modules["OPNsense"]
 
 
-const config = await opnsense.loadConfig("opnsense.oer")
+// const config = await opnsense.loadConfig("opnsense.oer")
 
-console.log(config)
-console.log(typeof opnsense)
+import { config } from "./config";
+import { startHttpServer } from "./http";
+import { logger } from "./logger";
 
-console.log(typeof OPNsense)
+
+const PORT = config.PORT || 8080;
+logger.info(`Starting server on port ${PORT}...`);
+
+
+startHttpServer(PORT)
