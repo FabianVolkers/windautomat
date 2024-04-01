@@ -1,5 +1,9 @@
 {
+  "plugins": ["@trivago/prettier-plugin-sort-imports"],
   "printWidth": 180,
   "semi": true,
-  "trailingComma": "none"
+  "trailingComma": "none",
+  "importOrder": ["^.+/"],
+  "importOrderSeparation": true,
+  "importOrderSortSpecifiers": true
 }
