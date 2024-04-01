@@ -2,11 +2,12 @@ import { send, serve } from "@giesf/micro-slim";
 import http, { IncomingMessage, ServerResponse } from "http";
 
 import { corsWrapper } from "../cors";
-// import { writeHttpRequestTimer } from "../metrics";
 import { logger } from "../logger";
 import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
-// import { metricsHandler } from "./handlers/metrics.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
+
+// import { metricsHandler } from "./handlers/metrics.handler";
+// import { writeHttpRequestTimer } from "../metrics";
 
 export type RequestHandler = (req: IncomingMessage, res: ServerResponse<IncomingMessage>) => Promise<ServerResponse<IncomingMessage>>;
 
