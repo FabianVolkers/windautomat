@@ -5,7 +5,7 @@ import { handleRequest } from "../../rpc";
 import type { JSONRPCRequest } from "json-rpc-2.0";
 import { sql } from "../../sql";
 // import { makeId } from "../../utils";
-import { writeJsonRPCRequestTimer } from "../../metrics";
+// import { writeJsonRPCRequestTimer } from "../../metrics";
 import { logger } from "../../logger";
 
 export const jsonRPCHandler: RequestHandler = async (req, res) => {
@@ -27,7 +27,7 @@ export const jsonRPCHandler: RequestHandler = async (req, res) => {
   const jsonRPCRequest = (await json(req)) as JSONRPCRequest;
   const jsonRPCResponse = await handleRequest(jsonRPCRequest, { user, services })
 
-  writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime)
+  // writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime)
 
   res.statusCode = jsonRPCResponse ? 200 : 204;
   send(res, res.statusCode, jsonRPCResponse);

@@ -2,19 +2,19 @@ import http, { IncomingMessage, ServerResponse } from "http";
 import { serve, send, json } from "@giesf/micro-slim";
 
 import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
-import { metricsHandler } from "./handlers/metrics.handler";
+// import { metricsHandler } from "./handlers/metrics.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
 
 import { corsWrapper } from "../cors";
-import { writeHttpRequestTimer } from "../metrics";
+// import { writeHttpRequestTimer } from "../metrics";
 import { logger } from "../logger";
 
 export type RequestHandler = (req: IncomingMessage, res: ServerResponse<IncomingMessage>) => Promise<ServerResponse<IncomingMessage>>
 
-export type RoutingTable = { [index: string]: RequestHanlder }
+export type RoutingTable = { [index: string]: RequestHandler }
 
 const routingTable: RoutingTable = {
-  '/metrics': metricsHandler,
+  // '/metrics': metricsHandler,
   '/json-rpc': jsonRPCHandler
 }
 
@@ -25,12 +25,12 @@ const server = new http.Server(
 
       if (req.method === "OPTIONS") {
         res = await optionsRequestHandler(req, res)
-        writeHttpRequestTimer(req, res, requestStartTime);
+        // writeHttpRequestTimer(req, res, requestStartTime);
         logger.info(`${res.statusCode} ${req.method} ${req.url}`)
         return
       }
 
-      const handler: RequestHanlder | undefined = routingTable[req.url || ""]
+      const handler: RequestHandler | undefined = routingTable[req.url || ""]
       if (handler) {
         res = await handler(req, res)
       }
@@ -40,7 +40,7 @@ const server = new http.Server(
         logger.info(`${res.statusCode} ${req.method} ${req.url}`)
       }
 
-      writeHttpRequestTimer(req, res, requestStartTime);
+      // writeHttpRequestTimer(req, res, requestStartTime);
       
     })
   )
