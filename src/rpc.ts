@@ -1,7 +1,9 @@
 import { type JSONRPCRequest, JSONRPCServer } from "json-rpc-2.0";
-import { registerMethods } from "./methods";
+
 import { logger } from "./logger";
+import { registerMethods } from "./methods";
 import { sql } from "./sql";
+
 // import { makeId } from "./utils";
 // import { exceptionMiddleware } from "./errors";
 // import { writeJsonRPCRequestTimer } from "./metrics";

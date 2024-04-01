@@ -1,6 +1,5 @@
-import type { ServiceModule } from "../types/module";
-
 import { getSecret } from "../bitwarden";
+import type { ServiceModule } from "../types/module";
 
 type OPNsenseConfig = {
   OPNSENSE_URL: string;

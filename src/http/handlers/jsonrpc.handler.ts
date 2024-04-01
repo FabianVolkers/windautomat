@@ -1,12 +1,13 @@
-import { json, send } from "@giesf/micro-slim";
 import type { RequestHandler } from "..";
-// import { getUserForReq } from "../../auth";
-import { handleRequest } from "../../rpc";
+import { json, send } from "@giesf/micro-slim";
 import type { JSONRPCRequest } from "json-rpc-2.0";
-import { sql } from "../../sql";
+
 // import { makeId } from "../../utils";
 // import { writeJsonRPCRequestTimer } from "../../metrics";
 import { logger } from "../../logger";
+// import { getUserForReq } from "../../auth";
+import { handleRequest } from "../../rpc";
+import { sql } from "../../sql";
 
 export const jsonRPCHandler: RequestHandler = async (req, res) => {
   const requestStartTime = Date.now();

@@ -1,6 +1,7 @@
 import { IncomingMessage, ServerResponse } from "http";
 import type { JSONRPCRequest, JSONRPCResponse } from "json-rpc-2.0";
 import promClient from "prom-client";
+
 import { logger } from "./logger";
 
 export const register = new promClient.Registry();
