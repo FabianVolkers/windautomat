@@ -17,22 +17,24 @@ export const jsonRPCHandler: RequestHandler = async (req, res) => {
   //   send(res, res.statusCode, { err: "Not Authorized" });
   //   return res;
   // }
-  const user: {subjectId: string, role: "USER" | "MOD" } = {
+  const user: { subjectId: string; role: "USER" | "MOD" } = {
     subjectId: "1234",
-    role: 'USER'
-  }
+    role: "USER"
+  };
 
-  const services = { sql }
+  const services = { sql };
 
   const jsonRPCRequest = (await json(req)) as JSONRPCRequest;
-  const jsonRPCResponse = await handleRequest(jsonRPCRequest, { user, services })
+  const jsonRPCResponse = await handleRequest(jsonRPCRequest, {
+    user,
+    services
+  });
 
   // writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime)
 
   res.statusCode = jsonRPCResponse ? 200 : 204;
   send(res, res.statusCode, jsonRPCResponse);
-  logger.info(`${res.statusCode} ${req.method} ${req.url} ${jsonRPCRequest.id} ${jsonRPCRequest.method}`)
+  logger.info(`${res.statusCode} ${req.method} ${req.url} ${jsonRPCRequest.id} ${jsonRPCRequest.method}`);
 
-  return res
-}
-
+  return res;
+};

@@ -21,16 +21,13 @@ console.log(figlet.textSync("WindAutomat"));
 
 // const opnsense = modules["OPNsense"]
 
-
 // const config = await opnsense.loadConfig("opnsense.oer")
 
 import { config } from "./config";
 import { startHttpServer } from "./http";
 import { logger } from "./logger";
 
-
 const PORT = config.PORT || 8080;
 logger.info(`Starting server on port ${PORT}...`);
 
-
-startHttpServer(PORT)
+startHttpServer(PORT);

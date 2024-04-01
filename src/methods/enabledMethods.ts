@@ -1,5 +1,5 @@
-import { serviceMethods } from "./services"
+import { serviceMethods } from "./services";
 
 export const enabledMethods: any = {
-    ...serviceMethods
-}
+  ...serviceMethods
+};

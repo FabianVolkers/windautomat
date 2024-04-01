@@ -6,7 +6,7 @@ const settings: ClientSettings = {
   apiUrl: "https://api.bitwarden.com",
   identityUrl: "https://identity.bitwarden.com",
   userAgent: "Bitwarden SDK",
-  deviceType: DeviceType.SDK,
+  deviceType: DeviceType.SDK
 };
 
 const accessToken = process.env.BITWARDEN_SERVICE_ACCOUNT as string;
@@ -28,5 +28,5 @@ if (!result.success) {
 // console.log(secret.data)
 
 export const getSecret = async (secretId: string) => {
-    return await client.secrets().get(secretId)
-}
+  return await client.secrets().get(secretId);
+};

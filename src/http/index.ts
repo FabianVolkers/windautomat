@@ -9,39 +9,37 @@ import { corsWrapper } from "../cors";
 // import { writeHttpRequestTimer } from "../metrics";
 import { logger } from "../logger";
 
-export type RequestHandler = (req: IncomingMessage, res: ServerResponse<IncomingMessage>) => Promise<ServerResponse<IncomingMessage>>
+export type RequestHandler = (req: IncomingMessage, res: ServerResponse<IncomingMessage>) => Promise<ServerResponse<IncomingMessage>>;
 
-export type RoutingTable = { [index: string]: RequestHandler }
+export type RoutingTable = { [index: string]: RequestHandler };
 
 const routingTable: RoutingTable = {
   // '/metrics': metricsHandler,
-  '/json-rpc': jsonRPCHandler
-}
+  "/json-rpc": jsonRPCHandler
+};
 
-const server = new http.Server( 
+const server = new http.Server(
   serve(
     corsWrapper(async (req: IncomingMessage, res: ServerResponse<IncomingMessage>) => {
       const requestStartTime = Date.now();
 
       if (req.method === "OPTIONS") {
-        res = await optionsRequestHandler(req, res)
+        res = await optionsRequestHandler(req, res);
         // writeHttpRequestTimer(req, res, requestStartTime);
-        logger.info(`${res.statusCode} ${req.method} ${req.url}`)
-        return
+        logger.info(`${res.statusCode} ${req.method} ${req.url}`);
+        return;
       }
 
-      const handler: RequestHandler | undefined = routingTable[req.url || ""]
+      const handler: RequestHandler | undefined = routingTable[req.url || ""];
       if (handler) {
-        res = await handler(req, res)
-      }
-      else {
-        res.statusCode = 404
-        send(res, res.statusCode, { error: "Not found" })
-        logger.info(`${res.statusCode} ${req.method} ${req.url}`)
+        res = await handler(req, res);
+      } else {
+        res.statusCode = 404;
+        send(res, res.statusCode, { error: "Not found" });
+        logger.info(`${res.statusCode} ${req.method} ${req.url}`);
       }
 
       // writeHttpRequestTimer(req, res, requestStartTime);
-      
     })
   )
 );

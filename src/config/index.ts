@@ -5,6 +5,5 @@ import type { ValidConfig } from "./config.schema";
 
 dotenv.config();
 export const config: ValidConfig = loadConfig(process.env, () => {
-  process.exit(1)
-})
-
+  process.exit(1);
+});

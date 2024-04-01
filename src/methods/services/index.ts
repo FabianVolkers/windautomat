@@ -1,9 +1,9 @@
-import type { IServerParams } from "../../rpc"
+import type { IServerParams } from "../../rpc";
 
 async function getServices(params: {}, serverParams: IServerParams) {
-    return ["opnsense"]
+  return ["opnsense"];
 }
 
 export const serviceMethods = {
-    getServices: getServices
-}
+  getServices: getServices
+};

@@ -1,24 +1,21 @@
-
 import { logger } from "../logger";
 import { type ValidConfig, configSchema } from "./config.schema";
 
-
 export const loadConfig = (env: any, onError?: (err: any) => void): ValidConfig => {
-
   const keys = Object.keys(configSchema.shape);
-  const loadedConfig: { [index: string]: any } = {}
+  const loadedConfig: { [index: string]: any } = {};
   for (const key of keys) {
     loadedConfig[key] = env[key];
   }
 
-  logger.info("Validating ENV...")
+  logger.info("Validating ENV...");
   try {
-    const parsedConfig: ValidConfig = configSchema.parse(loadedConfig)
-    logger.info("Validated ENV ✓")
-    return parsedConfig
+    const parsedConfig: ValidConfig = configSchema.parse(loadedConfig);
+    logger.info("Validated ENV ✓");
+    return parsedConfig;
   } catch (err: any) {
-    logger.error(err, "Invalid Configuration")
+    logger.error(err, "Invalid Configuration");
     onError && onError(err);
-    throw Error("Invalid Config")
+    throw Error("Invalid Config");
   }
-}
+};

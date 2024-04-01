@@ -10,16 +10,14 @@ export interface IServerParams {
   user: {
     subjectId: string;
     role: "MOD" | "USER";
-  },
+  };
   services: {
-    sql: typeof sql,
+    sql: typeof sql;
     // makeId: typeof makeId,
-  }
-
+  };
 }
 
 export const server = new JSONRPCServer<IServerParams>({
-
   errorListener: (message: string, data: unknown): void => {
     logger.error(data, message);
   }
@@ -29,16 +27,19 @@ export const server = new JSONRPCServer<IServerParams>({
 registerMethods(server);
 
 export const handleRequest = async (request: JSONRPCRequest, params: IServerParams) => {
-  const jsonRPCResponse = await server.receive(request, params)
+  const jsonRPCResponse = await server.receive(request, params);
   return jsonRPCResponse;
-}
+};
 
-export const invokeManually = async (jsonRPCRequest: JSONRPCRequest, subjectId: string, injectedServices?: Partial<IServerParams['services']>) => {
-  const user: IServerParams['user'] = { subjectId, role: "USER" }
+export const invokeManually = async (jsonRPCRequest: JSONRPCRequest, subjectId: string, injectedServices?: Partial<IServerParams["services"]>) => {
+  const user: IServerParams["user"] = { subjectId, role: "USER" };
   // const services = { ...{ sql, makeId, writeJsonRPCRequestTimer }, ...injectedServices }
-  const services = { ...{ sql }, ...injectedServices }
+  const services = { ...{ sql }, ...injectedServices };
   try {
-    const jsonRPCResponse = await server.receive(jsonRPCRequest, { user, services });
+    const jsonRPCResponse = await server.receive(jsonRPCRequest, {
+      user,
+      services
+    });
     if (jsonRPCResponse) {
       if (jsonRPCResponse.error) throw jsonRPCResponse.error;
 
@@ -46,6 +47,6 @@ export const invokeManually = async (jsonRPCRequest: JSONRPCRequest, subjectId: 
     }
     return true;
   } catch (err: any) {
-    console.error(err)
+    console.error(err);
   }
 };
