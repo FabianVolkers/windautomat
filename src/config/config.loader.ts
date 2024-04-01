@@ -12,8 +12,8 @@ export const loadConfig = (env: any, onError?: (err: any) => void): ValidConfig 
   try {
     const parsedConfig: ValidConfig = configSchema.parse(loadedConfig);
     logger.info("Validated ENV ✓");
-    for(const [key, val] of Object.entries(parsedConfig)){
-      logger.debug(`${key}: ${val}`)
+    for (const [key, val] of Object.entries(parsedConfig)) {
+      logger.debug(`${key}: ${val}`);
     }
     return parsedConfig;
   } catch (err: any) {
