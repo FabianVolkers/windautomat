@@ -3,11 +3,13 @@
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "start": "bun run src/index.ts"
+    "start": "bun run --watch src/index.ts",
+    "format": "bun run prettier . --write"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "@types/figlet": "^1.5.8"
+    "@types/figlet": "^1.5.8",
+    "prettier": "^3.2.5"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"
