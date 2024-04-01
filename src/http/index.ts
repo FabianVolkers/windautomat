@@ -1,4 +1,4 @@
-import { json, send, serve } from "@giesf/micro-slim";
+import { send, serve } from "@giesf/micro-slim";
 import http, { IncomingMessage, ServerResponse } from "http";
 
 import { corsWrapper } from "../cors";
