@@ -11,6 +11,7 @@ erDiagram
     }
     INSTANCE {
         varchar(36) id
+        varchar(36) service_id
         string name
         string version_installed
         bool auto_update
