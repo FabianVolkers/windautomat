@@ -18,10 +18,16 @@ import { config } from "./config";
 import { startHttpServer } from "./http";
 import { logger } from "./logger";
 import { OPNsense } from "./modules/opnsense";
+import { client } from "./integrations/matrix";
 
 console.log(figlet.textSync("WindAutomat"));
 
 const PORT = config.PORT || 8080;
 logger.info(`Starting server on port ${PORT}...`);
+
+client.start().then(() => logger.info("Matrix Client started!"));
+
+import { sendMessage } from "./integrations/matrix/message";
+sendMessage("updateAvailable", {instance: "opnsense.oer", updateUrl: "https//:frontend.com"})
 
 startHttpServer(PORT);
