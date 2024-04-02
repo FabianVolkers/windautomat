@@ -25,7 +25,8 @@ export const configSchema = z.object({
     .transform((v) => (v === "true" ? true : false)),
   CORS_ORIGIN: z.string().optional(),
   MATRIX_HOMESERVER_URL: z.string().url(),
-  MATRIX_ACCESS_TOKEN: z.string()
+  MATRIX_ACCESS_TOKEN: z.string(),
+  MATRIX_ROOM_ID: z.string()
 });
 
 
