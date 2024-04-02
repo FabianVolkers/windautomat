@@ -2,7 +2,10 @@ import { z } from "zod";
 
 export const secrets = [
   "POSTGRES_URI",
+  "MATRIX_ACCESS_TOKEN"
 ]
+
+// configSchema.shape.MATRIX_ACCESS_TOKEN, configSchema.shape.POSTGRES_URI
 
 export const configSchema = z.object({
   PORT: z
@@ -20,7 +23,10 @@ export const configSchema = z.object({
     .string()
     .optional()
     .transform((v) => (v === "true" ? true : false)),
-  CORS_ORIGIN: z.string().optional()
+  CORS_ORIGIN: z.string().optional(),
+  MATRIX_HOMESERVER_URL: z.string().url(),
+  MATRIX_ACCESS_TOKEN: z.string()
 });
+
 
 export type ValidConfig = z.infer<typeof configSchema>;

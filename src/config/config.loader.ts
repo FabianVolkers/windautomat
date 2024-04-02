@@ -10,7 +10,7 @@ export const loadConfig = async (env: any, onError?: (err: any) => void): Promis
   const keys = Object.keys(configSchema.shape);
   const loadedConfig: { [index: string]: any } = {};
   for (const key of keys) {
-
+    
     if(secrets.find((el) => el === key) !== undefined){
       loadedConfig[key] = env[`${key}${bitwardenSecretKey}`];
     } else {
