@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+export const secrets = [
+  "POSTGRES_URI",
+]
+
 export const configSchema = z.object({
   PORT: z
     .string()
