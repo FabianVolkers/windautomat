@@ -10,21 +10,16 @@ export const loadConfig = async (env: any, onError?: (err: any) => void): Promis
   const keys = Object.keys(configSchema.shape);
   const loadedConfig: { [index: string]: any } = {};
   for (const key of keys) {
-    
-    if(secrets.find((el) => el === key) !== undefined){
-      loadedConfig[key] = env[`${key}${bitwardenSecretKey}`];
+
+    if(secrets.find((el) => el === key) !== undefined && `${key}${bitwardenSecretKey}` in env){
+      logger.debug(`Loading secret ${key}${bitwardenSecretKey} from Bitwarden`)
+      const secret = await getSecret(env[`${key}${bitwardenSecretKey}`])
+      loadedConfig[key] = secret;
     } else {
       loadedConfig[key] = env[key];
     }
   }
 
-  logger.info("Retrieving secrets from Bitwarden")
-  for (const key of keys) {
-    if(key.endsWith(bitwardenSecretKey)){
-      loadedConfig[key.replace(bitwardenSecretKey, "")] = await getSecret(loadedConfig[key]);
-      delete loadedConfig[key]
-    }
-  }
 
   logger.info("Validating ENV...");
   try {
