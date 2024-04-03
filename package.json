@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "bun run --watch src/index.ts",
-    "format": "bun run prettier . --write"
+    "format": "bun run prettier . --write",
+    "matrix:login": "bun run src/integrations/matrix/auth.ts"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
