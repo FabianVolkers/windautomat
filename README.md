@@ -25,8 +25,7 @@ columns 2
     matrix -- "trigger update" --> jsonrpc
 ```
 
-
-# Development 
+# Development
 
 We use the [bun](https://bun.sh/) runtime for this project.
 

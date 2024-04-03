@@ -1,25 +1,21 @@
-
 import { getSecret } from "../bitwarden";
 import { logger } from "../logger";
 import { type ValidConfig, configSchema, secrets } from "./config.schema";
 
 export const loadConfig = async (env: any, onError?: (err: any) => void): Promise<ValidConfig> => {
-  
-  const bitwardenSecretKey = "__BITWARDEN_SECRET_ID"
+  const bitwardenSecretKey = "__BITWARDEN_SECRET_ID";
 
   const keys = Object.keys(configSchema.shape);
   const loadedConfig: { [index: string]: any } = {};
   for (const key of keys) {
-
-    if(secrets.find((el) => el === key) !== undefined && `${key}${bitwardenSecretKey}` in env){
-      logger.debug(`Loading secret ${key}${bitwardenSecretKey} from Bitwarden`)
-      const secret = await getSecret(env[`${key}${bitwardenSecretKey}`])
+    if (secrets.find((el) => el === key) !== undefined && `${key}${bitwardenSecretKey}` in env) {
+      logger.debug(`Loading secret ${key}${bitwardenSecretKey} from Bitwarden`);
+      const secret = await getSecret(env[`${key}${bitwardenSecretKey}`]);
       loadedConfig[key] = secret;
     } else {
       loadedConfig[key] = env[key];
     }
   }
-
 
   logger.info("Validating ENV...");
   try {

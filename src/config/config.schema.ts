@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-export const secrets = [
-  "POSTGRES_URI",
-  "MATRIX_ACCESS_TOKEN"
-]
+export const secrets = ["POSTGRES_URI", "MATRIX_ACCESS_TOKEN"];
 
 // configSchema.shape.MATRIX_ACCESS_TOKEN, configSchema.shape.POSTGRES_URI
 
@@ -28,6 +25,5 @@ export const configSchema = z.object({
   MATRIX_ACCESS_TOKEN: z.string(),
   MATRIX_ROOM_ID: z.string()
 });
-
 
 export type ValidConfig = z.infer<typeof configSchema>;
