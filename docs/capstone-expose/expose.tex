@@ -1,0 +1,153 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=4cm]{geometry}
+\usepackage{graphicx} % Required for including images
+\usepackage{wrapfig}
+\usepackage{hyperref}
+
+% Styling
+% \renewcommand{\familydefault}{\sfdefault}
+
+\title{Capstone Project Exposé\\
+
+    \vspace{10pt}
+    \large Automating IT Deployments @ WindReserve}
+
+\author{Fabian Ferdinand Volkers \\
+        \vspace{10pt}
+        \href{mailto:fabian.volkers@code.berlin}{fabian.volkers@code.berlin}}
+        
+
+\date{Spring Semester 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Meta-Info}
+
+\begin{description}
+    \item[Supervisor:] Adam Roe
+    \item[Preliminary hand-in deadline:] 30.05.2024 
+\end{description}
+
+\section{Introduction}
+
+% Please use this section to give a high-level description of what you want to
+% achieve in your capstone project. After reading this section, the reader
+% should understand:
+% - Your application domain (as much as they need to understand this document)
+% - The main outcome of the project (Is it a prototype? A procedure? The evaluation
+%   of a product idea?)
+% - The relation to your bachelor thesis (if any)
+
+\paragraph{}
+It is essential to keep IT services up to date for many reasons. Among those are cybersecurity, compatibility with other systems, and the availability of new and improved features. Simultaneously, it is a chore for IT teams to manually stay on top of every single update across the many services any modern-day organisation employs. For many organisations, the solution is buying B2B SaaS products from other companies. However, at companies where data sovereignty and open-source play a vital role in the decision process for new IT services, the IT teams must establish processes and their required tools internally. 
+
+\paragraph{}
+This capstone project aims to develop a system for automating the maintenance of IT deployments at the company WindReserve. Currently, the company uses many open-source services deployed across both virtual and physical hosts, with an increasing workload and a growing backlog of keeping the services up to date. The system should inform IT admins about available upgrades and support admins in performing them.
+
+
+\section{Project Outcome}
+
+% Please use this section to describe the outcome of the project in more detail.
+% After reading this section, the reader should understand:
+% - What will be the outcome of your project and how will it be structured?
+% - When would you consider the outcome of your project to be successful. 
+% 
+% Please try to be as detailed as you can (it is expected that not all details 
+% are known to you at this point and that details may change during the project)
+% and to illustrate your points with appropriate visualizations.
+% 
+% If you are developing a software system you probably want to include the
+% software architecture and the main functionality the system should offer.
+
+\paragraph{}
+The outcome of this project will be a working system for the IT department of WindReserve to maintain and update the deployed IT services. It will consist of an RPC backend with a relational database for storing service configurations and discovering and performing available upgrades. Additionally, IT admins will have a web-based frontend to see upgrade statuses and schedule and perform available upgrades. On top of that, there will be a matrix integration providing support for chat ops, through which notifications will be sent to the department and upgrade and schedule commands can be executed by admins. For all the hosts running in the Proxmox Virtual Environment, the update agent will initiate snapshots to allow for rollback functionality in case of a failure.
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{images/windautomat-architecture.jpeg}
+    \caption{WindAutomat Architecture Diagram}
+    \label{fig:architecture_diagram}
+\end{figure}
+
+
+\section{Project Plan}
+
+% Please use this section to describe how you will create the outcome described
+% in the previous section. You do not need to describe all activities in detail,
+% but the reader should get a rough idea of:
+% - Which steps are necessary to create the project outcome?
+% - How do these steps build on each other?
+
+\paragraph{}
+The following is a rough overview of the requirements of the capstone project.
+
+\begin{enumerate}
+    \item Setup architecture boilerplate
+    \item Implement DB Schema
+    \item Setup integrations
+    \begin{enumerate}
+        \item Setup bitwarden integration
+        \item Setup matrix integration
+    \end{enumerate}
+    \item Implement API methods
+    \begin{enumerate}
+        \item CRUD services
+        \item find upgrade available
+        \item schedule upgrade
+    \end{enumerate}
+    \item Implement modules for services
+    \begin{enumerate}
+        \item Config Schema
+        \item Perform backup
+        \item Find upgrade
+        \item Perform upgrade
+        \item Rollback to backup
+    \end{enumerate}
+\end{enumerate}
+
+\paragraph{}
+In addition to the above, there might be the need for a scheduler to keep track of all the tasks that need to be performed by the update agent.
+
+\section{Organisational Setup}
+
+% Please use this section to give an organizational overview of your capstone
+% project. After reading this section, the reader should understand:
+% - Is this a team project, a solo project, a work project,...?
+% - Will you make use of the normal CODE semester project framework?
+% - Which team members are in the project and which roles do they have
+% - Specifically: what is your role in the project?
+
+% For Solo Projects this section is probably a lot shorter. But that’s perfectly fine.
+
+\paragraph{}
+This project is a solo project. I will take on all roles, but my primary role will be that of an engineer.
+
+\section{Roadmap}
+
+% Please define a preliminary roadmap for your capstone project. The roadmap
+% should be a rough plan of the steps you need to get from where you are now
+% to finishing the project. You will not have to adhere to this plan exactly
+% but it is always good to have a plan, even if you end up adapting it.
+
+\paragraph{}
+The following is the preliminary roadmap for the capstone project.
+
+\begin{itemize}
+    \item{Week 1-3:} Setup architecture, schema and integrations
+    \item {Week 4-8:} Implement upgrade functionality for the services and operating systems
+    \item {Week 9-10:} Polish
+\end{itemize}
+
+\section{Assessment Modalities}
+
+% Please describe here any agreements with the supervisor w.r.t. How the
+% assessment of the capstone project will be conducted.
+
+\paragraph{}
+
+
+\end{document}
