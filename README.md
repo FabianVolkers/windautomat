@@ -40,3 +40,8 @@ Cannot find module "@matrix-org/matrix-sdk-crypto-nodejs-darwin-arm64"
 ```
 
 To fix change into the `node_modules/@matrix-org/matrix-sdk-crypto-nodejs` directory and run `npm install`.
+
+
+# Docs
+
+Docs written in latex can be formatted using `bun run format:latex $FILENAME`.

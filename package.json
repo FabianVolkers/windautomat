@@ -5,6 +5,7 @@
   "scripts": {
     "start": "bun run --watch src/index.ts",
     "format": "bun run prettier . --write",
+    "format:latex": "latexindent  -w -y=defaultIndent: '    ' -m -l latexindent.yaml",
     "matrix:login": "bun run src/integrations/matrix/auth.ts"
   },
   "devDependencies": {
