@@ -178,3 +178,7 @@ dist
 # Matrix client
 bot.json
 crypto_sled
+
+# VS Code
+*.code-workspace
+.vscode
