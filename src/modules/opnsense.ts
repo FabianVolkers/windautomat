@@ -1,11 +1,28 @@
 import { getSecret } from "../bitwarden";
 import type { ServiceModule } from "../types/module";
 
+// https://docs.opnsense.org/development/api/core/firmware.html
+
 type OPNsenseConfig = {
   OPNSENSE_URL: string;
   OPNSENSE_API_KEY: string;
   OPNSENSE_API_SECRET: string;
 };
+
+const opnsenseServices = {
+  performApiCall: async (endpoint: string, config: OPNsenseConfig) => {
+    const authBuffer =  Buffer.from(config.OPNSENSE_API_KEY + ":" + config.OPNSENSE_API_SECRET, 'base64');
+    const response = await fetch(config.OPNSENSE_URL + endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${authBuffer.toString('base64')}`
+      }
+    });
+
+    return await response.json();
+  }
+}
+
 
 const loadConfig = async (serviceName: string) => {
   return {
@@ -15,15 +32,9 @@ const loadConfig = async (serviceName: string) => {
   };
 };
 
-const checkForUpdate = async (config: OPNsenseConfig) => {
-  const response = await fetch(config.OPNSENSE_URL + "/api/core/firmware/status", {
-    method: "POST",
-    headers: {
-      Authorization: `Basic ${btoa(config.OPNSENSE_API_KEY + ":" + config.OPNSENSE_API_SECRET)}`
-    }
-  });
+const checkForUpdate = async (config: OPNsenseConfig, services = opnsenseServices) => {
 
-  const data: any = await response.json();
+  const data: any = await services.performApiCall("/api/core/firmware/status", config)
 
   if (data["status"] === "update") {
     console.log("Update available");
