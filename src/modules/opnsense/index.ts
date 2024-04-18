@@ -1,0 +1,26 @@
+import type { ServiceModule } from "../../types/module";
+import type { OPNsenseConfig } from "./config";
+import { type OPNsenseServices, opnsenseServices } from "./services"
+import { loadConfig, checkForUpdate, performUpdate } from "./methods";
+
+// https://docs.opnsense.org/development/api/core/firmware.html
+
+export type OPNsenseParams = {
+    config: OPNsenseConfig;
+    services: OPNsenseServices;
+  }
+
+export const opnsenseParams: OPNsenseParams = {
+    config: {
+      OPNSENSE_API_KEY: "",
+      OPNSENSE_API_SECRET: "",
+      OPNSENSE_URL: ""
+    },
+    services: opnsenseServices
+  }
+
+export const OPNsense: ServiceModule<OPNsenseParams, "config"> = {
+    loadConfig,
+    checkForUpdate,
+    performUpdate
+  }
