@@ -1,5 +1,5 @@
 import { getSecret } from "../bitwarden";
-import type { ServiceModule } from "../types/module";
+import type { ServiceModule, ServiceModule2, ServiceModule3, ServiceModule4 } from "../types/module";
 
 // https://docs.opnsense.org/development/api/core/firmware.html
 
@@ -9,7 +9,16 @@ type OPNsenseConfig = {
   OPNSENSE_API_SECRET: string;
 };
 
-const opnsenseServices = {
+type OPNsenseServices = {
+  performApiCall: (endpoint: string, config: OPNsenseConfig) => Promise<any>;
+}
+
+type OPNsenseParams = {
+  config: OPNsenseConfig;
+  services: OPNsenseServices;
+}
+
+const opnsenseServices: OPNsenseServices = {
   performApiCall: async (endpoint: string, config: OPNsenseConfig) => {
     const authBuffer =  Buffer.from(config.OPNSENSE_API_KEY + ":" + config.OPNSENSE_API_SECRET, 'base64');
     const response = await fetch(config.OPNSENSE_URL + endpoint, {
@@ -23,6 +32,15 @@ const opnsenseServices = {
   }
 }
 
+const opnsenseParams: OPNsenseParams = {
+  config: {
+    OPNSENSE_API_KEY: "",
+    OPNSENSE_API_SECRET: "",
+    OPNSENSE_URL: ""
+  },
+  services: opnsenseServices
+}
+
 
 const loadConfig = async (serviceName: string) => {
   return {
@@ -32,9 +50,13 @@ const loadConfig = async (serviceName: string) => {
   };
 };
 
-const checkForUpdate = async (config: OPNsenseConfig, services = opnsenseServices) => {
+const checkForUpdate = async (params: OPNsenseParams = opnsenseParams) => {
 
-  const data: any = await services.performApiCall("/api/core/firmware/status", config)
+  const { config, services } = params;
+
+  const { performApiCall } = services;
+
+  const data: any = await performApiCall("/api/core/firmware/status", config)
 
   if (data["status"] === "update") {
     console.log("Update available");
@@ -44,7 +66,38 @@ const checkForUpdate = async (config: OPNsenseConfig, services = opnsenseService
   return false;
 };
 
-export const OPNsense: ServiceModule<OPNsenseConfig> = {
+const performUpdate = async (params: OPNsenseParams = opnsenseParams) => {
+
+  const { config, services } = params;
+
+  const { performApiCall } = services
+
+  const data: any = await performApiCall("/api/core/firmware/upgrade", config)
+
+  return true
+}
+
+
+export const OPNsense: ServiceModule<OPNsenseParams, "config"> = {
   loadConfig,
-  checkForUpdate
-};
+  checkForUpdate,
+  performUpdate
+}
+
+
+// export const OPNsense: ServiceModule<OPNsenseConfig> = {
+//   loadConfig,
+//   checkForUpdate
+// };
+
+// export const OPN: ServiceModule2<OPNsenseParams, "config", "services"> = {
+//   loadConfig,
+//   checkForUpdate,
+//   performUpdate
+// }
+
+// export const OPN3: ServiceModule3<OPNsenseConfig, OPNsenseServices> = {
+//   loadConfig,
+//   checkForUpdate,
+//   performUpdate
+// }
