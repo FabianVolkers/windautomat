@@ -1,11 +1,11 @@
-import type { ServiceModule } from "../../types/module";
+import type { AbstractServiceParams, ServiceModule } from "../../types/module";
 import type { OPNsenseConfig } from "./config";
 import { type OPNsenseServices, opnsenseServices } from "./services"
 import { loadConfig, checkForUpdate, performUpdate } from "./methods";
 
 // https://docs.opnsense.org/development/api/core/firmware.html
 
-export type OPNsenseParams = {
+export type OPNsenseParams = AbstractServiceParams & {
     config: OPNsenseConfig;
     services: OPNsenseServices;
   }
