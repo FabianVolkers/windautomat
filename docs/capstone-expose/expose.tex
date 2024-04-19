@@ -11,7 +11,7 @@
 \title{Capstone Project Exposé\\
 
     \vspace{10pt}
-    \large Automating IT Deployments @ WindReserve}
+    \large SRE in Practice - Automating IT Deployments @ WindReserve}
 
 \author{Fabian Ferdinand Volkers \\
         \vspace{10pt}
@@ -28,7 +28,7 @@
 
 \begin{description}
 	\item[Supervisor:] Adam Roe
-	\item[Preliminary hand-in deadline:] 30.05.2024
+	\item[Preliminary hand-in deadline:] 28.06.2024
 \end{description}
 
 \section{Introduction}
@@ -55,10 +55,10 @@ internally.
 \paragraph{}
 This capstone project aims to develop a system for automating the maintenance
 of IT deployments at the company WindReserve. Currently, the company uses many
-open-source services deployed across both virtual and physical hosts, with an
-increasing workload and a growing backlog of keeping the services up to date.
-The system should inform IT admins about available upgrades and support admins
-in performing them.
+open-source operating systems and services deployed across both virtual and
+physical hosts, with an increasing workload and a growing backlog of keeping
+the services up to date. The system should inform IT admins about available
+upgrades and support admins in performing them.
 
 \section{Project Outcome}
 
@@ -78,12 +78,13 @@ in performing them.
 The outcome of this project will be a working system for the IT department of
 WindReserve to maintain and update the deployed IT services. It will consist of
 an RPC backend with a relational database for storing service configurations
-and discovering and performing available upgrades. For all the hosts running in
-the Proxmox Virtual Environment, the update agent will initiate snapshots to
-allow for rollback functionality in case of a failure. Out of scope for this
-capstone project, but nice to have, would be a web based frontend and a full
-matrix integration available to IT admins for viewing upgrade status and
-scheduling upgrades.
+and discovering and performing available upgrades. Additionally, there will be
+rollback functionality for the performed upgrades. Another focus of the project
+will be securely storing all the secrets and credentials required for accessing
+the services and performing the upgrades. Out of scope for this capstone
+project, but nice to have, would be a web based frontend and a full matrix
+integration available to IT admins for viewing upgrade status and scheduling
+upgrades.
 
 \begin{figure}[h]
 	\centering
@@ -109,7 +110,7 @@ The following is a rough overview of the requirements of the capstone project.
 	\item Setup integrations
 	      \begin{enumerate}
 		      \item Setup bitwarden integration
-		      \item Setup matrix integration
+		      \item Setup Proxmox integration
 	      \end{enumerate}
 	\item Implement API methods
 	      \begin{enumerate}
@@ -158,7 +159,7 @@ The following is the preliminary roadmap for the capstone project.
 
 \begin{itemize}
 	\item{Week 1-3:} Setup architecture, schema and integrations
-	\item {Week 4-8:} Implement upgrade functionality for the services and operating systems
+	\item {Week 4-8:} Implement upgrade and rollback functionality for the services and operating systems
 	\item {Week 9-10:} Polish
 \end{itemize}
 
