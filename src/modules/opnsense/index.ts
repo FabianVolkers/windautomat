@@ -11,6 +11,7 @@ export type OPNsenseParams = {
   }
 
 export const opnsenseParams: OPNsenseParams = {
+    // todo: nicer default config
     config: {
       OPNSENSE_API_KEY: "",
       OPNSENSE_API_SECRET: "",
