@@ -40,5 +40,7 @@ async function getServiceUpdate(params: {id: string}, serverParams: IServerParam
 }
 
 export const serviceMethods = {
-  getServices: getServices
+  getServices,
+  getService,
+  getServiceUpdate
 };
