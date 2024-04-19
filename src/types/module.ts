@@ -1,7 +1,7 @@
 export type ServiceModule<ServiceParams extends { config: ServiceParams["config"], services: ServiceParams["services"]}> = {
   loadConfig: (serviceName: string) => Promise<ServiceParams['config']>;
-  checkForUpdate: (params: ServiceParams) => Promise<boolean>;
-  performUpdate: (params: ServiceParams) => Promise<boolean>;
+  checkForUpdate: (params?: ServiceParams) => Promise<boolean>;
+  performUpdate: (params?: ServiceParams) => Promise<boolean>;
 };
 
 
