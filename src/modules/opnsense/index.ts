@@ -20,8 +20,8 @@ export const opnsenseParams: OPNsenseParams = {
     services: opnsenseServices
   }
 
-export const OPNsense: ServiceModule<OPNsenseParams, "config"> = {
+export const OPNsense: ServiceModule<OPNsenseParams> = {
     loadConfig,
     checkForUpdate,
     performUpdate
-  }
+  };
