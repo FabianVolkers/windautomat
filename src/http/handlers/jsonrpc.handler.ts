@@ -8,6 +8,7 @@ import { logger } from "../../logger";
 // import { getUserForReq } from "../../auth";
 import { handleRequest } from "../../rpc";
 import { sql } from "../../sql";
+import { modules } from "../../modules";
 
 export const jsonRPCHandler: RequestHandler = async (req, res) => {
   const requestStartTime = Date.now();
@@ -28,7 +29,8 @@ export const jsonRPCHandler: RequestHandler = async (req, res) => {
   const jsonRPCRequest = (await json(req)) as JSONRPCRequest;
   const jsonRPCResponse = await handleRequest(jsonRPCRequest, {
     user,
-    services
+    services,
+    modules
   });
 
   // writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime)
