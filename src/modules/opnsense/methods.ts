@@ -1,6 +1,9 @@
 import { type OPNsenseParams, opnsenseParams } from "."
+import { logger } from "../../logger";
+import type { OPNsenseConfig } from "./config"
 
-export const loadConfig = async (serviceName: string) => {
+export const loadConfig: (serviceName: string) => Promise<OPNsenseConfig> = async (serviceName) => {
+    logger.debug(`Loading config for ${serviceName}`)
     return {
       OPNSENSE_URL: process.env.OPNSENSE_URL || "",
       OPNSENSE_API_KEY: process.env.OPNSENSE_API_KEY || "",
