@@ -10,3 +10,9 @@ export type ServiceModule<ServiceParams extends { config: ServiceParams["config"
 //   checkForUpdate: (params: ServiceParams) => Promise<boolean>;
 //   performUpdate: (params: ServiceParams) => Promise<boolean>;
 // };
+
+export type AbstractServiceParams = {
+  config: any,
+  services: {[index: string]: any}
+}
+
