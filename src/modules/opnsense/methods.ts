@@ -1,6 +1,7 @@
 import { type OPNsenseParams, opnsenseParams } from "."
 import { logger } from "../../logger";
 import type { OPNsenseConfig } from "./config"
+import { opnsenseServices, type OPNsenseServices } from "./services";
 
 export const loadConfig: (serviceName: string) => Promise<OPNsenseConfig> = async (serviceName) => {
     logger.debug(`Loading config for ${serviceName}`)
@@ -11,9 +12,7 @@ export const loadConfig: (serviceName: string) => Promise<OPNsenseConfig> = asyn
     };
   };
   
-export const checkForUpdate = async (params: OPNsenseParams = opnsenseParams) => {
-  
-    const { config, services } = params;
+export const checkForUpdate = async (config: OPNsenseConfig, services: OPNsenseServices = opnsenseServices) => {
   
     const { performApiCall } = services;
   
