@@ -3,7 +3,7 @@ import { type JSONRPCRequest, JSONRPCServer } from "json-rpc-2.0";
 import { logger } from "./logger";
 import { registerMethods } from "./methods";
 import { sql } from "./sql";
-import { modules } from "./modules";
+import { loadConfig, modules } from "./modules";
 
 // import { makeId } from "./utils";
 // import { exceptionMiddleware } from "./errors";
@@ -16,9 +16,10 @@ export interface IServerParams {
   };
   services: {
     sql: typeof sql;
+    loadConfig: typeof loadConfig
     // makeId: typeof makeId,
   };
-  modules: typeof modules
+  modules: typeof modules;
 }
 
 export const server = new JSONRPCServer<IServerParams>({
@@ -38,7 +39,7 @@ export const handleRequest = async (request: JSONRPCRequest, params: IServerPara
 export const invokeManually = async (jsonRPCRequest: JSONRPCRequest, subjectId: string, injectedServices?: Partial<IServerParams["services"]>, injectedModules?: Partial<IServerParams["modules"]>) => {
   const user: IServerParams["user"] = { subjectId, role: "USER" };
   // const services = { ...{ sql, makeId, writeJsonRPCRequestTimer }, ...injectedServices }
-  const services = { ...{ sql }, ...injectedServices };
+  const services = { ...{ sql, loadConfig }, ...injectedServices };
 
   try {
     const jsonRPCResponse = await server.receive(jsonRPCRequest, {
