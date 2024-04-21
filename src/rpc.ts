@@ -3,7 +3,8 @@ import { type JSONRPCRequest, JSONRPCServer } from "json-rpc-2.0";
 import { logger } from "./logger";
 import { registerMethods } from "./methods";
 import { sql } from "./sql";
-import { loadConfig, modules } from "./modules";
+import { modules } from "./modules";
+import { loadConfig } from "./helpers";
 
 // import { makeId } from "./utils";
 // import { exceptionMiddleware } from "./errors";
