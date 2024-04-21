@@ -1,4 +1,3 @@
-import { type OPNsenseParams, opnsenseParams } from "."
 import { logger } from "../../../logger";
 import type { OPNsenseConfig } from "./opnsense.config"
 import { opnsenseServices, type OPNsenseServices } from "./opnsense.services";
@@ -26,9 +25,7 @@ export const checkForUpdate = async (config: OPNsenseConfig, services: OPNsenseS
     return false;
   };
   
-export const performUpdate = async (params: OPNsenseParams = opnsenseParams) => {
-  
-    const { config, services } = params;
+export const performUpdate = async (config: OPNsenseConfig, services: OPNsenseServices = opnsenseServices) => {
   
     const { performApiCall } = services
   

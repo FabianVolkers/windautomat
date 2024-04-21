@@ -10,16 +10,6 @@ export type OPNsenseParams = AbstractServiceParams & {
     services: OPNsenseServices;
   }
 
-export const opnsenseParams: OPNsenseParams = {
-    // todo: nicer default config
-    config: {
-      OPNSENSE_API_KEY: "",
-      OPNSENSE_API_SECRET: "",
-      OPNSENSE_URL: ""
-    },
-    services: opnsenseServices
-  }
-
 export const OPNsense: ServiceModule<OPNsenseParams> = {
     loadConfig,
     checkForUpdate,
