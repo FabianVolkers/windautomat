@@ -1,5 +1,5 @@
-import { OPNsense } from "./opnsense";
+import { enabledApplications } from "./applications";
 
 export const enabledModules: {[key: string]: any} = {
-    OPNsense,
+    ...enabledApplications,
 }

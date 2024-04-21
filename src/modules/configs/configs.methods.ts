@@ -1,7 +1,7 @@
 import type { IServerParams } from "../../rpc";
 import type { Service } from "../../modules/service.schema";
 
-async function getConfig(params: {instance_id: string, config_table: string}, serverParams: IServerParams) {
+export async function getConfig(params: {instance_id: string, config_table: string}, serverParams: IServerParams) {
   const { sql } = serverParams.services;
 
   const {instance_id, config_table } = params
@@ -12,9 +12,3 @@ async function getConfig(params: {instance_id: string, config_table: string}, se
 
   return config;
 }
-
-
-
-export const configMethods = {
-  getConfig
-};

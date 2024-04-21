@@ -1,4 +1,4 @@
-import type { OPNsenseConfig } from "./config";
+import type { OPNsenseConfig } from "./opnsense.config";
 
 export type OPNsenseServices = {
     performApiCall: (endpoint: string, config: OPNsenseConfig) => Promise<any>;

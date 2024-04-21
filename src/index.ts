@@ -18,7 +18,7 @@ import { config } from "./config";
 import { startHttpServer } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger } from "./logger";
-import { OPNsense } from "./modules/opnsense";
+import { OPNsense } from "./modules/applications/opnsense";
 
 console.log(figlet.textSync("WindAutomat"));
 

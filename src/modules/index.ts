@@ -1,4 +1,3 @@
-import { getSecret } from "../bitwarden";
 import { enabledModules } from "./enabledModules";
 
 export const modules = enabledModules;
@@ -7,21 +6,15 @@ export type AbstractConfig = {
     [index: string]: any
 }
 
-export const loadConfig = async (instanceConfig: AbstractConfig) => {
-    // resolve bitwarden secrets for each key ending with bitwarden_secret_id
+import { JSONRPCServer } from "json-rpc-2.0/dist/server";
 
-    const bw_secret_identifier = "bitwarden_secret_id";
+import { logger } from "../logger";
+import type { IServerParams } from "../rpc";
+import { enabledMethods } from "./enabledMethods";
 
-    const secretKeys = Object.keys(instanceConfig).filter((key) => key.endsWith(bw_secret_identifier));
-
-    const config = Object.assign({}, instanceConfig)
-
-    for(const key of secretKeys){
-        delete config[key];
-        const secret = await getSecret(instanceConfig[key])
-        const newKey = key.replace(bw_secret_identifier, "").toUpperCase()
-        config[newKey] = secret;
-    }
-
-    return config;
-}
+export const registerMethods = (server: JSONRPCServer<IServerParams>) => {
+  for (const methodName in enabledMethods) {
+    logger.info("Enabling " + methodName + "...");
+    server.addMethod(methodName, enabledMethods[methodName]);
+  }
+};
