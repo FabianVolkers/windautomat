@@ -1,5 +1,6 @@
-import { serviceMethods } from "../methods/services";
+import { applicationMethods } from "./applications";
+
 
 export const enabledMethods: any = {
-  ...serviceMethods
+  ...applicationMethods
 };
