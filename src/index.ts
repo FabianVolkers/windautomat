@@ -27,7 +27,7 @@ logger.info(`Starting server on port ${PORT}...`);
 
 // client.start().then(() => logger.info("Matrix Client started!"));
 
-setupMatrixIntegration();
+// setupMatrixIntegration();
 
 // import { sendMessage } from "./integrations/matrix/message";
 // sendMessage("updateAvailable", {instance: "opnsense.oer", updateUrl: "https//:frontend.com"})
