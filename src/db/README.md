@@ -1,3 +1,14 @@
+# Init DB
+
+```sql
+CREATE USER windautomat;
+CREATE DB windautomat;
+CREATE SCHEMA AUTHORIZATION windautomat;
+```
+
+
+# Schema
+
 ```mermaid
 ---
 title: WindAutomat Schema
