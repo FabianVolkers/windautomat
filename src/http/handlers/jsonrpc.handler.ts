@@ -7,7 +7,7 @@ import type { JSONRPCRequest } from "json-rpc-2.0";
 import { logger } from "../../logger";
 // import { getUserForReq } from "../../auth";
 import { handleRequest } from "../../rpc";
-import { sql } from "../../sql";
+import { sql } from "../../db/sql";
 import { modules } from "../../modules";
 
 export const jsonRPCHandler: RequestHandler = async (req, res) => {

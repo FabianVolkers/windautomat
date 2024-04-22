@@ -2,7 +2,7 @@ import { type JSONRPCRequest, JSONRPCServer } from "json-rpc-2.0";
 
 import { logger } from "./logger";
 import { registerMethods } from "./modules";
-import { sql } from "./sql";
+import { sql } from "./db/sql";
 import { modules } from "./modules";
 import { loadConfig } from "./helpers";
 
