@@ -11,14 +11,14 @@ async function getOperatingSystems(params: {}, serverParams: IServerParams) {
   return operatingSystems;
 }
 
-async function getOperatingSystem(params: {id: string}, serverParams: IServerParams) {
+async function getOperatingSystem(params: { id: string }, serverParams: IServerParams) {
   const { sql } = serverParams.services;
 
   const [operatingSystem] = await sql<OperatingSystem[]>`
     SELECT * FROM operating_systems WHERE operating_systems.id = ${params.id};
   `;
 
-  return operatingSystem
+  return operatingSystem;
 }
 
 export const operatingSystemMethods = {

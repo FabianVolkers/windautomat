@@ -1,36 +1,37 @@
-import { $ } from 'bun';
+import { $ } from "bun";
 import { parseArgs } from "util";
-import { logger } from '../logger';
 
-const supportedCommands = ["migrate"]
+import { logger } from "../logger";
+
+const supportedCommands = ["migrate"];
 
 const { values, positionals } = parseArgs({
   args: Bun.argv,
   options: {
     start: {
-      type: 'string',
+      type: "string"
     },
     end: {
-      type: 'string',
-    },
+      type: "string"
+    }
   },
   strict: true,
-  allowPositionals: true,
+  allowPositionals: true
 });
 
-let command = positionals[2]
+let command = positionals[2];
 
-if(!(supportedCommands.includes(command))){
-  console.log(`${command} is not a supported command`)
-  process.exit()
+if (!supportedCommands.includes(command)) {
+  console.log(`${command} is not a supported command`);
+  process.exit();
 }
 
-command = `${command}.ts`
+command = `${command}.ts`;
 
-const subCommands = positionals.slice(3).join(" ")
+const subCommands = positionals.slice(3).join(" ");
 
-const flags = Object.keys(values) as [keyof typeof values]
+const flags = Object.keys(values) as [keyof typeof values];
 
-const flagsString = flags.map((key) => `--${key}=${values[key]}`).join(' ')
+const flagsString = flags.map((key) => `--${key}=${values[key]}`).join(" ");
 
-await $`bun run ${__dirname}/${command} ${subCommands} ${flagsString} | bun run src/helpers/pinoPretty.ts`
+await $`bun run ${__dirname}/${command} ${subCommands} ${flagsString} | bun run src/helpers/pinoPretty.ts`;

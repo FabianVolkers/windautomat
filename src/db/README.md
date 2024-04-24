@@ -6,7 +6,6 @@ CREATE DB windautomat;
 CREATE SCHEMA AUTHORIZATION windautomat;
 ```
 
-
 # Schema
 
 ```mermaid
@@ -24,7 +23,7 @@ erDiagram
     OPERATING_SYSTEM {
         varchar(36) id
         string name
-        string version_available 
+        string version_available
     }
     DEPLOYMENT {
         varchar(36) id

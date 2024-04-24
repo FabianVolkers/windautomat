@@ -35,5 +35,4 @@ export const getSecret = async (secretId: string) => {
 //   return await client.secrets().update(secretId, secretValue)
 // }
 
-
 // export const createSecret =

@@ -1,10 +1,10 @@
 import { type JSONRPCRequest, JSONRPCServer } from "json-rpc-2.0";
 
+import { sql } from "./db/sql";
+import { loadConfig } from "./helpers";
 import { logger } from "./logger";
 import { registerMethods } from "./modules";
-import { sql } from "./db/sql";
 import { modules } from "./modules";
-import { loadConfig } from "./helpers";
 
 // import { makeId } from "./utils";
 // import { exceptionMiddleware } from "./errors";
@@ -17,7 +17,7 @@ export interface IServerParams {
   };
   services: {
     sql: typeof sql;
-    loadConfig: typeof loadConfig
+    loadConfig: typeof loadConfig;
     // makeId: typeof makeId,
   };
   modules: typeof modules;
@@ -37,7 +37,12 @@ export const handleRequest = async (request: JSONRPCRequest, params: IServerPara
   return jsonRPCResponse;
 };
 
-export const invokeManually = async (jsonRPCRequest: JSONRPCRequest, subjectId: string, injectedServices?: Partial<IServerParams["services"]>, injectedModules?: Partial<IServerParams["modules"]>) => {
+export const invokeManually = async (
+  jsonRPCRequest: JSONRPCRequest,
+  subjectId: string,
+  injectedServices?: Partial<IServerParams["services"]>,
+  injectedModules?: Partial<IServerParams["modules"]>
+) => {
   const user: IServerParams["user"] = { subjectId, role: "USER" };
   // const services = { ...{ sql, makeId, writeJsonRPCRequestTimer }, ...injectedServices }
   const services = { ...{ sql, loadConfig }, ...injectedServices };
@@ -46,7 +51,7 @@ export const invokeManually = async (jsonRPCRequest: JSONRPCRequest, subjectId: 
     const jsonRPCResponse = await server.receive(jsonRPCRequest, {
       user,
       services,
-      modules: { ...modules, ...injectedModules}
+      modules: { ...modules, ...injectedModules }
     });
     if (jsonRPCResponse) {
       if (jsonRPCResponse.error) throw jsonRPCResponse.error;

@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-export const operatingSystemSchema = z.object({
+export const operatingSystemSchema = z.object({});
 
-})
-
-export type OperatingSystem = z.infer<typeof operatingSystemSchema>
+export type OperatingSystem = z.infer<typeof operatingSystemSchema>;

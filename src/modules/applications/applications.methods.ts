@@ -11,12 +11,12 @@ export async function getApplications(params: {}, serverParams: IServerParams) {
   return applications;
 }
 
-export async function getApplication(params: {id: string}, serverParams: IServerParams) {
+export async function getApplication(params: { id: string }, serverParams: IServerParams) {
   const { sql } = serverParams.services;
 
   const [application] = await sql<Application[]>`
     SELECT * FROM applications WHERE application.id = ${params.id};
   `;
 
-  return application
+  return application;
 }

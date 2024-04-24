@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import type { AbstractConfig } from "../..";
 
 export const configSchema = z.object({

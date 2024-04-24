@@ -1,3 +1,1 @@
-export const enabledIntegrations = {
-    
-}
+export const enabledIntegrations = {};
