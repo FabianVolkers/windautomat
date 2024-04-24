@@ -1,6 +1,6 @@
-import type { RequestHandler } from "..";
 import { send } from "@giesf/micro-slim";
 
+import type { RequestHandler } from "..";
 import { logger } from "../../logger";
 import { register } from "../../metrics";
 

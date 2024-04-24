@@ -1,6 +1,6 @@
-import { client } from ".";
 import { type ILogger, LogService, MatrixClient } from "matrix-bot-sdk";
 
+import { client } from ".";
 import { config } from "../../config";
 import { logger } from "../../logger";
 

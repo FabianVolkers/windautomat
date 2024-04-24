@@ -1,5 +1,6 @@
-import { modules } from ".";
 import { z } from "zod";
+
+import { modules } from ".";
 
 const moduleEnum = Object.keys(modules);
 

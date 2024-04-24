@@ -1,7 +1,7 @@
-import type { RequestHandler } from "..";
 import { json, send } from "@giesf/micro-slim";
 import type { JSONRPCRequest } from "json-rpc-2.0";
 
+import type { RequestHandler } from "..";
 import { sql } from "../../db/sql";
 // import { makeId } from "../../utils";
 // import { writeJsonRPCRequestTimer } from "../../metrics";
