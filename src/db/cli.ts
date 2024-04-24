@@ -2,6 +2,8 @@ import { $ } from 'bun';
 import { parseArgs } from "util";
 import { logger } from '../logger';
 
+const supportedCommands = ["migrate"]
+
 const { values, positionals } = parseArgs({
   args: Bun.argv,
   options: {
@@ -16,14 +18,19 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
 });
 
-console.log(values, positionals)
+let command = positionals[2]
 
-const [script, command] = positionals.slice(2,4)
+if(!(supportedCommands.includes(command))){
+  console.log(`${command} is not a supported command`)
+  process.exit()
+}
+
+command = `${command}.ts`
+
+const subCommands = positionals.slice(3).join(" ")
 
 const flags = Object.keys(values) as [keyof typeof values]
 
 const flagsString = flags.map((key) => `--${key}=${values[key]}`).join(' ')
 
-await $`bun run ${__dirname}/${script} ${command} ${flagsString} | bun run src/helpers/pinoPretty.ts`
-
-process.exit()
+await $`bun run ${__dirname}/${command} ${subCommands} ${flagsString} | bun run src/helpers/pinoPretty.ts`
