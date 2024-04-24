@@ -1,5 +1,6 @@
-import type { RequestHandler } from "..";
 import { send } from "@giesf/micro-slim";
+
+import type { RequestHandler } from "..";
 
 export const optionsRequestHandler: RequestHandler = async (req, res) => {
   res.statusCode = 200;

@@ -18,7 +18,7 @@ import { config } from "./config";
 import { startHttpServer } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger } from "./logger";
-import { OPNsense } from "./modules/opnsense";
+import { OPNsense } from "./modules/applications/opnsense";
 
 console.log(figlet.textSync("WindAutomat"));
 
@@ -27,7 +27,7 @@ logger.info(`Starting server on port ${PORT}...`);
 
 // client.start().then(() => logger.info("Matrix Client started!"));
 
-setupMatrixIntegration();
+// setupMatrixIntegration();
 
 // import { sendMessage } from "./integrations/matrix/message";
 // sendMessage("updateAvailable", {instance: "opnsense.oer", updateUrl: "https//:frontend.com"})

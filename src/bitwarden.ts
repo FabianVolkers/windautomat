@@ -30,3 +30,9 @@ if (!result.success) {
 export const getSecret = async (secretId: string) => {
   return await client.secrets().get(secretId);
 };
+
+// export const updateSecret = async(secretId: string, secretValue: string) => {
+//   return await client.secrets().update(secretId, secretValue)
+// }
+
+// export const createSecret =

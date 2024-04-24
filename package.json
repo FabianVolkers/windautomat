@@ -3,15 +3,18 @@
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "start": "bun run --watch src/index.ts",
+    "start:dev": "bun run --watch src/index.ts | pino-pretty",
     "format": "bun run prettier . --write",
     "format:latex": "latexindent  -w -y=defaultIndent: '    ' -m -l latexindent.yaml",
-    "matrix:login": "bun run src/integrations/matrix/auth.ts"
+    "matrix:login": "bun run src/integrations/matrix/auth.ts",
+    "db:migrate": "bun run src/db/cli.ts migrate",
+    "db:generate-schema": "bun run pg_dump windautomat --schema-only > "
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
     "@types/bun": "latest",
     "@types/figlet": "^1.5.8",
+    "pino-pretty": "^11.0.0",
     "prettier": "^3.2.5"
   },
   "peerDependencies": {
