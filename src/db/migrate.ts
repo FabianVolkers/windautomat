@@ -1,6 +1,6 @@
 import { parseArgs } from "util";
 
-import { type MigrationDirection, performMigration } from "./migrations";
+import { type MigrationDirection, migrate } from "./migrations";
 
 const { values, positionals } = parseArgs({
   args: Bun.argv,
@@ -20,6 +20,6 @@ const { start, end } = values;
 
 const direction = positionals[2];
 
-await performMigration(direction as MigrationDirection, start !== undefined ? parseInt(start) : 1);
+await migrate(direction as MigrationDirection, start !== undefined ? parseInt(start) : 1, end !== undefined ? parseInt(end) : -1);
 
 process.exit();
