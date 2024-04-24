@@ -33,9 +33,11 @@ function filterMigrationStart(migrations: string[], direction: MigrationDirectio
   return migrations.slice(i);
 }
 
-async function performMigration(direction: MigrationDirection, n: number){
+export async function performMigration(direction: MigrationDirection, n: number){
     const migrationPath = getMigrationFilenpath(direction, n);
     try {
+        logger.info(`Performing migration ${n} ${direction}`)
+        console.log(migrationPath)
         return await sql.file(migrationPath);
     } catch (err) {
         logger.error(err, `Error performing migration ${n} ${direction}`)
