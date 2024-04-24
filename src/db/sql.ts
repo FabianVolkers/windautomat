@@ -9,7 +9,7 @@ export const sql = postgres(config.POSTGRES_URI, {
   onnotice: (notice: postgres.Notice) => logger.info(notice.message)
 });
 
-type MigrationDirection = "up" | "down";
+export type MigrationDirection = "up" | "down";
 
 async function filterMigrationDirection(direction: MigrationDirection){
   
@@ -57,7 +57,7 @@ export const performMigration = async (direction: MigrationDirection, startMigra
       await sql.file(migrationPath)
     }
     logger.info(`Successfully performed ${migrations.length} migration${migrations.length != 1 ? 's' : ''}`)
-    
+
   } catch(err) {
     logger.error(err)
   }
