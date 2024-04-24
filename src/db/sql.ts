@@ -46,7 +46,7 @@ export const performMigration = async (direction: MigrationDirection, startMigra
   migrations.sort()
   if(direction === "down") migrations.reverse();
   
-  logger.debug(migrations)
+  logger.debug(`Migrations: ${migrations}`)
   migrations = filterMigrationStart(migrations, direction, startMigration)
 
 
