@@ -6,7 +6,9 @@
     "start:dev": "bun run --watch src/index.ts | pino-pretty",
     "format": "bun run prettier . --write",
     "format:latex": "latexindent  -w -y=defaultIndent: '    ' -m -l latexindent.yaml",
-    "matrix:login": "bun run src/integrations/matrix/auth.ts"
+    "matrix:login": "bun run src/integrations/matrix/auth.ts",
+    "db:migrate": "bun run src/db/cli.ts migrate.ts",
+    "db:generate-schema": "bun run pg_dump windautomat --schema-only > "
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
