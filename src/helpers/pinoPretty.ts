@@ -33,7 +33,7 @@ for await (const chunk of Bun.stdin.stream()) {
 
             const date = new Date(json.time).toISOString()
             
-            console.log(`${date} \x1b[36m ${LEVELS[json.level]}\x1b[0m\t${json.msg ? json.msg : ''}`)
+            console.log(`${date} \x1b[36m ${LEVELS[json.level]}\x1b[0m\t${json.msg ? json.msg : ''} ${json.err ? JSON.stringify(json.err): ''}`)
             
         } catch(e) {
             // console.error(e)
