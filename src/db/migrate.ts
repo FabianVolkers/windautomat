@@ -15,8 +15,6 @@ const { values, positionals } = parseArgs({
     allowPositionals: true,
   });
 
-console.log(values, positionals)
-
 const {start, end} = values
 
 const direction = positionals[2];
