@@ -37,8 +37,9 @@ export async function performMigration(direction: MigrationDirection, n: number)
     const migrationPath = getMigrationFilenpath(direction, n);
     try {
         logger.info(`Performing migration ${n} ${direction}`)
-        console.log(migrationPath)
-        return await sql.file(migrationPath);
+        logger.debug(`Migration Path: ${migrationPath}`)
+        const res = await sql.file(migrationPath);
+        logger.debug(res)
     } catch (err) {
         logger.error(err, `Error performing migration ${n} ${direction}`)
         process.exit()
@@ -47,7 +48,7 @@ export async function performMigration(direction: MigrationDirection, n: number)
 
 export async function migrate(direction: MigrationDirection, startMigration: number = 1, endMigration: number = -1) {
     const nMigrationsAvaible = (await filterMigrationDirection(direction)).length
-    
+
     if(direction === "up"){
         const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
         for(let i = startMigration; i<=lastMigration; i++){
