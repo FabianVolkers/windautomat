@@ -4,7 +4,7 @@ export const secrets = ["POSTGRES_URI", "MATRIX_ACCESS_TOKEN"];
 
 // configSchema.shape.MATRIX_ACCESS_TOKEN, configSchema.shape.POSTGRES_URI
 
-export const configSchema = z.object({
+const configSchema = z.object({
   PORT: z
     .string()
     .regex(/^\d+$/)
@@ -29,9 +29,11 @@ export const configSchema = z.object({
     .optional()
     .transform((v) => (v === "true" ? true : false)),
   CORS_ORIGIN: z.string().optional(),
-  MATRIX_HOMESERVER_URL: z.string().url(),
-  MATRIX_ACCESS_TOKEN: z.string(),
-  MATRIX_ROOM_ID: z.string()
+  MATRIX_HOMESERVER_URL: z.string().url().optional(),
+  MATRIX_ACCESS_TOKEN: z.string().optional(),
+  MATRIX_ROOM_ID: z.string().optional()
 });
+
+
 
 export type ValidConfig = z.infer<typeof configSchema>;

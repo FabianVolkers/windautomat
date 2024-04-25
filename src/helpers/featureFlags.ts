@@ -1,5 +1,6 @@
 const defaultFeatureMap = {
     BITWARDEN: true,
+    MATRIX: true,
     EXPERIMENTAL: false
   };
   

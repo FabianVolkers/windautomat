@@ -9,6 +9,7 @@ env:
     POSTGRES_USER: windautomat
     POSTGRES_DATABASE: windautomat
     MOD_DISABLE_BITWARDEN: YES
+    MOD_DISABLE_MATRIX: YES
 
 
 jobs:
