@@ -39,9 +39,8 @@ jobs:
           run: |
             PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
               --username "${{ env.POSTGRES_USER }}" --no-password \
-              --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
-                CREATE SCHEMA AUTHORIZATION windautomat;
-              EOSQL
+              --dbname "${{ env.POSTGRES_DATABASE }}" \
+              -c 'CREATE SCHEMA AUTHORIZATION windautomat;'
         - uses: actions/checkout@v4
         - uses: oven-sh/setup-bun@v1
         - run: bun install
