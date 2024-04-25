@@ -8,7 +8,7 @@ export const configSchema = z.object({
   PORT: z
     .string()
     .regex(/^\d+$/)
-    .transform((v) => parseInt(v)),
+    .transform((v) => parseInt(v)).default("8000"),
   // JWKS_URL: z.string().url(),
   // JWT_AUDIENCE: z.string().optional(),
   POSTGRES_URI: z.string().url().default("postgres://windautomat:windautomat@localhost:5432/database"),
