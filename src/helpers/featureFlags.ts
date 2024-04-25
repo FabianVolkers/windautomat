@@ -1,0 +1,33 @@
+const defaultFeatureMap = {
+    BITWARDEN: true,
+    EXPERIMENTAL: false
+  };
+  
+  const featureFlagPrefix = "MOD_";
+  const enabledFeaturePrefix = featureFlagPrefix + "ENABLE_";
+  const disabledFeaturePrefix = featureFlagPrefix + "DISABLE_";
+  const truishValue = "YES";
+  
+  function envToFeatureOverrideMap(env: NodeJS.ProcessEnv) {
+    const envEntries = Object.entries(env);
+  
+    const enabledFeatureEntries = envEntries
+      .filter(([key, value]) => key.startsWith(enabledFeaturePrefix))
+      .map(([key, value]) => [key.substring(enabledFeaturePrefix.length), value == truishValue]);
+    const disabledFeatureEntries = envEntries
+      .filter(([key, value]) => key.startsWith(disabledFeaturePrefix))
+      .map(([key, value]) => [key.substring(disabledFeaturePrefix.length), value != truishValue]);
+  
+    const enabledFeatureMap = Object.fromEntries(enabledFeatureEntries);
+    const disabledFeatureMap = Object.fromEntries(disabledFeatureEntries);
+  
+    return { ...defaultFeatureMap, ...enabledFeatureMap, ...disabledFeatureMap };
+  }
+  
+  const featureOverrideMap = envToFeatureOverrideMap(Bun.env);
+  
+  export function isFeatureEnabled(featureKey: string) {
+    const featureKeyUppercase = featureKey.toUpperCase();
+  
+    return featureOverrideMap[featureKeyUppercase] || false;
+  }
