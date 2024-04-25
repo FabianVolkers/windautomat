@@ -1,8 +1,6 @@
 import { $ } from "bun";
 import { parseArgs } from "util";
 
-import { logger } from "../logger";
-
 const supportedCommands = ["migrate"];
 
 const { values, positionals } = parseArgs({
@@ -34,4 +32,4 @@ const flags = Object.keys(values) as [keyof typeof values];
 
 const flagsString = flags.map((key) => `--${key}=${values[key]}`).join(" ");
 
-await $`bun run ${__dirname}/${command} ${subCommands} ${flagsString} | bun run src/helpers/pinoPretty.ts`;
+await $`bun run ${__dirname}/${command} ${subCommands} ${flagsString} | bun run pino-pretty -c`;
