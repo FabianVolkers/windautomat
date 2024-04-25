@@ -39,8 +39,8 @@ jobs:
         - uses: oven-sh/setup-bun@v1
         - name: Init DB
           run: |
-            psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
-              --username "${{ env.POSTGRES_USER }}" --password ${{env.POSTGRES_PASSWORD}} \
+            PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
+              --username "${{ env.POSTGRES_USER }}" --nopassword \
               --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
                 CREATE SCHEMA AUTHORIZATION windautomat;
               EOSQL
