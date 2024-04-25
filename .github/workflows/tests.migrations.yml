@@ -35,8 +35,6 @@ jobs:
                   - 5432:5432
 
       steps:
-        - uses: actions/checkout@v4
-        - uses: oven-sh/setup-bun@v1
         - name: Init DB
           run: |
             PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
@@ -44,5 +42,7 @@ jobs:
               --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
                 CREATE SCHEMA AUTHORIZATION windautomat;
               EOSQL
+        - uses: actions/checkout@v4
+        - uses: oven-sh/setup-bun@v1
         - run: bun install
         - run: bun test src/db #| bun run pino-pretty
