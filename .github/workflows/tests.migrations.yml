@@ -8,8 +8,7 @@ env:
     POSTGRES_PASSWORD: windautomat
     POSTGRES_USER: windautomat
     POSTGRES_DATABASE: windautomat
-    BITWARDEN_SERVICE_ACCOUNT: fakeserviceaccount
-    BITWARDEN_ORGANISATION_ID: fakeorganisationid
+    MOD_DISABLE_BITWARDEN: YES
 
 
 jobs:
