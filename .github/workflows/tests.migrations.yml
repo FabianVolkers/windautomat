@@ -4,10 +4,29 @@ on:
     push:
         paths: ["src/db/migrations/versions/**"]
 
+env:
+    POSTGRES_PASSWORD: windautomat
+
+
 jobs:
     bun-test:
       name: Test DB Migrations
       runs-on: ubuntu-latest
+      container: node:10.18-jessie
+      services:
+          postgres:
+              image: postgres
+              env: 
+                POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
+              options: >-
+                  --health-cmd pg_isready
+                  --health-interval 10s
+                  --health-timeout 5s
+                  --health-retries 5
+              ports:
+                  # Maps tcp port 5432 on service container to the host
+                  - 5432:5432
+                  
       steps:
         - uses: actions/checkout@v4
         - uses: oven-sh/setup-bun@v1
