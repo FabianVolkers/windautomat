@@ -8,7 +8,7 @@ export const configSchema = z.object({
   PORT: z
     .string()
     .regex(/^\d+$/)
-    .transform((v) => parseInt(v)),
+    .transform((v) => parseInt(v)).default("8000"),
   // JWKS_URL: z.string().url(),
   // JWT_AUDIENCE: z.string().optional(),
   POSTGRES_URI: z.string().url().default("postgres://windautomat:windautomat@localhost:5432/database"),
@@ -29,9 +29,11 @@ export const configSchema = z.object({
     .optional()
     .transform((v) => (v === "true" ? true : false)),
   CORS_ORIGIN: z.string().optional(),
-  MATRIX_HOMESERVER_URL: z.string().url(),
-  MATRIX_ACCESS_TOKEN: z.string(),
-  MATRIX_ROOM_ID: z.string()
+  MATRIX_HOMESERVER_URL: z.string().url().optional(),
+  MATRIX_ACCESS_TOKEN: z.string().optional(),
+  MATRIX_ROOM_ID: z.string().optional()
 });
+
+
 
 export type ValidConfig = z.infer<typeof configSchema>;
