@@ -38,7 +38,7 @@ jobs:
         - name: Init DB
           run: |
             PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
-              --username "${{ env.POSTGRES_USER }}" --nopassword \
+              --username "${{ env.POSTGRES_USER }}" --no-password \
               --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
                 CREATE SCHEMA AUTHORIZATION windautomat;
               EOSQL
