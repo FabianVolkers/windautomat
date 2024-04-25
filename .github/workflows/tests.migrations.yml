@@ -39,8 +39,10 @@ jobs:
         - uses: oven-sh/setup-bun@v1
         - name: Init DB
           run: |
-            psql -v ON_ERROR_STOP=1 --host localhost --port 5432 --username "${{ env.POSTGRES_USER }}" --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
-              CREATE SCHEMA AUTHORIZATION windautomat;
-            EOSQL
+            psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
+              --username "${{ env.POSTGRES_USER }}" --password ${{env.POSTGRES_PASSWORD}} \
+              --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
+                CREATE SCHEMA AUTHORIZATION windautomat;
+              EOSQL
         - run: bun install
         - run: bun test src/db #| bun run pino-pretty
