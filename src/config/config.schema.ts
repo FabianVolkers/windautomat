@@ -12,11 +12,11 @@ export const configSchema = z.object({
   // JWKS_URL: z.string().url(),
   // JWT_AUDIENCE: z.string().optional(),
   POSTGRES_URI: z.string().url().default("postgres://windautomat:windautomat@localhost:5432/database"),
-  POSTGRES_HOST: z.string().optional(),
+  POSTGRES_HOST: z.string().default("localhost"),
   POSTGRES_PORT: z
     .string()
     .regex(/^\d+$/)
-    .transform((v) => parseInt(v)).optional(),
+    .transform((v) => parseInt(v)).default("5432"),
   POSTGRES_DATABASE: z.string().default("windautomat"),
   POSTGRES_USER: z.string().default("windautomat"),
   POSTGRES_PASSWORD: z.string().optional(),
