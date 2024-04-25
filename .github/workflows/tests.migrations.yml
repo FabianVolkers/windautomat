@@ -39,7 +39,7 @@ jobs:
         - uses: oven-sh/setup-bun@v1
         - name: Init DB
           run: |
-            psql -v ON_ERROR_STOP=1 --username "${{ env.POSTGRES_USER }}" --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
+            psql -v ON_ERROR_STOP=1 --host postgres --username "${{ env.POSTGRES_USER }}" --dbname "${{ env.POSTGRES_DATABASE }}" <<-EOSQL
               CREATE SCHEMA AUTHORIZATION windautomat;
             EOSQL
         - run: bun install
