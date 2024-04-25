@@ -4,7 +4,7 @@ export const secrets = ["POSTGRES_URI", "MATRIX_ACCESS_TOKEN"];
 
 // configSchema.shape.MATRIX_ACCESS_TOKEN, configSchema.shape.POSTGRES_URI
 
-const configSchema = z.object({
+export const configSchema = z.object({
   PORT: z
     .string()
     .regex(/^\d+$/)
