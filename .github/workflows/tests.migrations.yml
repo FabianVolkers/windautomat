@@ -8,6 +8,7 @@ env:
     POSTGRES_PASSWORD: windautomat
     POSTGRES_USER: windautomat
     POSTGRES_DATABASE: windautomat
+    POSTGRES_DISABLE_SSL: true
     MOD_DISABLE_BITWARDEN: YES
     MOD_DISABLE_MATRIX: YES
     LOG_LEVEL: debug
