@@ -1,13 +1,17 @@
-import type { Service } from "../../modules/service.schema";
+import type { AbstractConfig } from "..";
 import type { IServerParams } from "../../rpc";
 
-export async function getConfig(params: { instance_id: string; config_table: string }, serverParams: IServerParams) {
+export async function getConfig(params: { deployment_id: string; config_table: string }, serverParams: IServerParams) {
+  const deploymentFKColumn = 'instance_id' // TODO: change to deployment_id
+
   const { sql } = serverParams.services;
 
-  const { instance_id, config_table } = params;
+  const { deployment_id, config_table } = params;
 
-  const [config] = await sql<Service[]>`
-    SELECT * FROM ${config_table} WHERE instance_id=${instance_id};
+  const cols = await sql`SELECT column_name FROM information_schema.columns WHERE table_name=${config_table} AND column_name!=${deploymentFKColumn};`
+  
+  const [config] = await sql<AbstractConfig[]>`
+    SELECT ${sql(cols.map((c) => c.column_name))} FROM ${sql(config_table)} WHERE ${sql(deploymentFKColumn)}=${deployment_id};
   `;
 
   return config;
