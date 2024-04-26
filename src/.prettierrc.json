@@ -8,5 +8,5 @@
   "importOrderSortSpecifiers": true,
   "language": "postgresql",
   "keywordCase": "upper",
-  "embeddedSqlIdentifiers": ["sql"]
+  "embeddedSqlTags": ["sql"]
 }
