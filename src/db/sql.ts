@@ -10,5 +10,6 @@ export const sql = postgres(config.POSTGRES_URI, {
   username             : config.POSTGRES_USER ? config.POSTGRES_USER : '',
   password             : config.POSTGRES_PASSWORD ? config.POSTGRES_PASSWORD : '',   
   ssl                  : config.POSTGRES_DISABLE_SSL ? false : { rejectUnauthorized: config.POSTGRES_REJECT_UNAUTHORIZED },
-  onnotice: (notice: postgres.Notice) => logger.info(notice.message)
+  onnotice: (notice: postgres.Notice) => logger.info(notice.message),
+  debug: process.env.LOG_LEVEL == "debug"
 });
