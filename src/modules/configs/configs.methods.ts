@@ -29,3 +29,27 @@ export async function getConfig(params: { deployment_id: string; config_table: s
 
   return config;
 }
+
+export async function createConfig(params: { deployment_id: string; config_table: string; config: AbstractConfig }, serverParams: IServerParams) {
+  const { sql } = serverParams.services;
+
+  const { deployment_id, config_table, config } = params;
+
+  // validate config schema
+  config["deployment_id"] = deployment_id;
+
+  const [keys, values] = [Object.keys(config), Object.values(config)];
+
+  console.log(keys, values);
+
+  const dbConfig = await sql`
+    INSERT INTO
+      ${sql(config_table)} (${sql(keys)})
+    VALUES
+      (${sql(values)})
+    RETURNING
+      *;
+  `;
+
+  return dbConfig;
+}
