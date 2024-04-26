@@ -1,10 +1,12 @@
 {
-  "plugins": ["@trivago/prettier-plugin-sort-imports", "prettier-plugin-sql"],
+  "plugins": ["@trivago/prettier-plugin-sort-imports", "prettier-plugin-sql", "prettier-plugin-embed"],
   "printWidth": 180,
   "semi": true,
   "trailingComma": "none",
   "importOrder": ["^[.]+/{0,1}"],
   "importOrderSeparation": true,
   "importOrderSortSpecifiers": true,
-  "language": "postgresql"
+  "language": "postgresql",
+  "keywordCase": "upper",
+  "embeddedSqlIdentifiers": ["sql"]
 }
