@@ -30,9 +30,11 @@ $BODY$;
 CREATE
 OR REPLACE PROCEDURE "windautomat".renameConstraintIfExists (tname text, knameold text, knamenew text) LANGUAGE plpgsql AS $$
 	BEGIN
-    IF windautomat.constraintExists(tname,knameold)
+    IF windautomat.constraintExists(tname,knameold) AND NOT windautomat.constraintExists(tname,knamenew)
     THEN
         EXECUTE FORMAT('ALTER TABLE windautomat.%I RENAME CONSTRAINT %I TO %I;', tname, knameold, knamenew);
+    ELSIF windautomat.constraintExists(tname,knameold) THEN
+        EXECUTE FORMAT('ALTER TABLE windautomat.%I DROP CONSTRAINT %I;', tname, knameold);
     END IF;
 	END $$;
 
