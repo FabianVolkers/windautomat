@@ -6,6 +6,10 @@ CREATE DB windautomat;
 CREATE SCHEMA AUTHORIZATION windautomat;
 ```
 
+```zsh
+bun db:migrate
+```
+
 # Schema
 
 ```mermaid
