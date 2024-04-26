@@ -21,7 +21,7 @@ CREATE OR REPLACE PROCEDURE "windautomat".renameColumnIfExists(tname text, cname
     END IF;
 	END $$;
 
-CREATE OR REPLACE FUNCTION "windautomat".keyExists(tname text, kname text)
+CREATE OR REPLACE FUNCTION "windautomat".constraintExists(tname text, kname text)
 	RETURNS boolean
 	LANGUAGE sql
 	STABLE STRICT
@@ -34,11 +34,11 @@ CREATE OR REPLACE FUNCTION "windautomat".keyExists(tname text, kname text)
 	);
 $BODY$;
 
-CREATE OR REPLACE PROCEDURE "windautomat".renameKeyIfExists(tname text, knameold text, knamenew text)
+CREATE OR REPLACE PROCEDURE "windautomat".renameConstraintIfExists(tname text, knameold text, knamenew text)
 	LANGUAGE plpgsql
 	AS $$
 	BEGIN
-    IF windautomat.keyExists(tname,knameold)
+    IF windautomat.constraintExists(tname,knameold)
     THEN
         EXECUTE FORMAT('ALTER TABLE windautomat.%I RENAME CONSTRAINT %I TO %I;', tname, knameold, knamenew);
     END IF;
