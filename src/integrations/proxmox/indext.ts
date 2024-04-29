@@ -113,6 +113,14 @@ export async function restoreBackup(backupUUID: string, vmid: number, pveHost: s
     return taskUpId
 }
 
+export async function getTaskStatus(upid: string, pveHost: string){
+    const response: any = await performApiCall("GET", `https://${pveHost}:8006/api2/json/nodes/${node}/tasks/${upid}/status`)
+
+    return response.data
+}
+
 // console.log(await createBackup(301, "10.25.0.24", pveBackupStorage));
 
-console.log(await restoreBackup("891d774a-d437-45fa-9676-860b0c1979dc", 301, "10.25.0.24", pveBackupStorage))
+// console.log(await restoreBackup("891d774a-d437-45fa-9676-860b0c1979dc", 301, "10.25.0.24", pveBackupStorage))
+
+console.log(await getTaskStatus("UPID:pve-a:0001A18B:0011ABF3:662FB058:vzdump:301:windautomat@pve!windautomat002:", "10.25.0.24"))
