@@ -4,6 +4,7 @@ const node = "pve-a"
 const pveTokenId = "windautomat@pve!windautomat002"
 const pveSecret = "39623459-28cc-40bf-805c-3ec3ac95b818"
 const pveBackupStorage = "PBS-oer";
+const pveRestoreStorage = "hddpool"
 
 async function performApiCall(method: "GET" | "POST", endpoint: string, requestBody?: any){
     logger.debug(`${method} ${endpoint}`)
@@ -57,22 +58,61 @@ export async function createSnapshot(vmid: number, pveHost: string){
 export async function createBackup(vmid: number, pveHost: string, backupStorage: string){
     // required permissions: VM.Backup /vmid, Datastore.AllocateSpace /storage/storageId
 
+    const backupUUID = crypto.randomUUID();
+
     const requestParams = {
         storage: backupStorage,
         vmid: `${vmid}`,
         mode: "stop",
         remove: 0,
         "notification-mode": "auto",
-        "notes-template": "windautomat {{node}} {{vmid}} {{guestname}}"
+        "notes-template": `windautomat {{node}} {{vmid}} {{guestname}} ${backupUUID}`
     }
 
     const requestParamsString = Object.entries(requestParams).map((e) => `${e[0]}=${e[1]}`).join("&");
 
     const response: any = await performApiCall("POST", `https://${pveHost}:8006/api2/json/nodes/${node}/vzdump?${encodeURI(requestParamsString)}`);
-
+    const taskUpId = response.data
     // returns: data: "UPID:pve-a:0001A18B:0011ABF3:662FB058:vzdump:301:windautomat@pve!windautomat002:"
-    console.log(response)
+
+    return [backupUUID, taskUpId]
 
 }
 
-await createBackup(301, "10.25.0.24", pveBackupStorage)
+async function getBackup(backupUUID: string, vmid: number, pveHost: string, backupStorage: string){
+
+    const response: any = await performApiCall("GET", `https://${pveHost}:8006/api2/json/nodes/pve-a/storage/${backupStorage}/content?content=backup&vmid=${vmid}`)
+
+    const [backup] = response.data.filter((backup: any) => backup.notes.endsWith(backupUUID))
+
+    // if(backups.length > 1){
+    //     logger.error(backups, `Found more than 1 backup with uuid ${backupUUID}`)
+    //     return
+    // }
+
+    return [backup.volid, backup.subtype]
+}
+
+export async function restoreBackup(backupUUID: string, vmid: number, pveHost: string, backupStorage: string){
+    // required permissions: Datastore.AllocateSpace /storage/hddpool
+    const [backupVolId, vmType] = await getBackup(backupUUID, vmid, pveHost, backupStorage);
+
+    const requestParams = {
+        vmid: "301",
+        force: 1,
+        storage: pveRestoreStorage,
+        ostemplate: backupVolId,
+        restore: 1
+    }
+
+    const requestParamsString = Object.entries(requestParams).map(e => `${e[0]}=${e[1]}`).join("&");
+
+    const response: any = await performApiCall("POST", `https://${pveHost}:8006/api2/json/nodes/${node}/${vmType}?${encodeURI(requestParamsString)}`)
+    const taskUpId = response.data
+
+    return taskUpId
+}
+
+// console.log(await createBackup(301, "10.25.0.24", pveBackupStorage));
+
+console.log(await restoreBackup("891d774a-d437-45fa-9676-860b0c1979dc", 301, "10.25.0.24", pveBackupStorage))
