@@ -15,7 +15,9 @@
     "@types/bun": "latest",
     "@types/figlet": "^1.5.8",
     "pino-pretty": "^11.0.0",
-    "prettier": "^3.2.5"
+    "prettier": "^3.2.5",
+    "prettier-plugin-embed": "^0.4.15",
+    "prettier-plugin-sql": "^0.18.0"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"
