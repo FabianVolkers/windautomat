@@ -23,6 +23,7 @@ async function performApiCall(method: "GET" | "POST", endpoint: string, requestB
 }
 
 async function isVMType(vmid: number, pveHost: string, vmType: "qemu" | "lxc"){
+    // required permissions: VM.Audit
 
     const response: any = await performApiCall("GET", `https://${pveHost}:8006/api2/json/nodes/${node}/${vmType}`)
 
@@ -40,6 +41,8 @@ async function determineVMType(vmid: number, pveHost: string){
 }
 
 export async function createSnapshot(vmid: number, pveHost: string){
+    // required permissions: VM.Snapshot
+
     const vmType = await determineVMType(vmid, pveHost);
 
     // POST 
