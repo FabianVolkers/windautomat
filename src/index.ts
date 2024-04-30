@@ -14,15 +14,16 @@ import figlet from "figlet";
 // }
 // const opnsense = modules["OPNsense"]
 // const config = await opnsense.loadConfig("opnsense.oer")
-import { config } from "./config";
+import { initialConfig } from "./config";
 import { startHttpServer } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger } from "./logger";
 import { OPNsense } from "./modules/applications/opnsense";
 
 console.log(figlet.textSync("WindAutomat"));
+console.log(initialConfig)
 
-const PORT = config.PORT || 8080;
+const PORT = initialConfig.PORT || 8080;
 logger.info(`Starting server on port ${PORT}...`);
 
 // client.start().then(() => logger.info("Matrix Client started!"));
