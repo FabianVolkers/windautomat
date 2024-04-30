@@ -36,6 +36,13 @@
             })
 
             const result = await response.json()
+            if(result.result === "success") {
+
+                alert("success")
+                window.location.replace("/")
+            } else {
+                alert("Incorrect ")
+            }
             console.log(result)
 
         })
