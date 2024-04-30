@@ -45,6 +45,7 @@ export const initialConfigSchema = z.object({
   .transform((v) => parseInt(v)).default("8000"),
   CORS_ORIGIN: z.string().optional(),
   ENCRYTPED_MASTER_KEY_FILE: z.string().default('./secret.txt'),
+  UNLOCKED: z.boolean().default(false)
 })
 
 export type InitialConfig = z.infer<typeof initialConfigSchema>;
