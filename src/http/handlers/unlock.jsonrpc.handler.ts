@@ -1,8 +1,6 @@
 import { json, send } from "@giesf/micro-slim";
 import type { JSONRPCRequest } from "json-rpc-2.0";
 
-import type { RequestHandler } from "..";
-
 import { cryptr } from "../../cryptr";
 import { handleRequest } from "../../rpc";
 
