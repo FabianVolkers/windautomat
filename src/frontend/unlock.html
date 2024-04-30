@@ -2,16 +2,45 @@
 <html>
     <head>
         <title>Unlock WindAutomat</title>
-        <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js" integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS" crossorigin="anonymous"></script>
+        <!-- <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js" integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS" crossorigin="anonymous"></script> -->
     </head>
 
     <body>
-        <button hx-post="/clicked"
-        hx-trigger="click"
-        hx-target="#parent-div"
-        hx-swap="outerHTML"
-    >
-        Click Me!
-    </button>
+        <form id="unlock-form">
+        <label for="master-password">Password</label>
+        <input id="master-password" type="password">
+        <button id="unlock-button" type="submit">Unlock</button>
+</form>
+    <script>
+        const unlockForm = document.getElementById("unlock-form");
+        unlockForm.addEventListener("submit", async e => {
+            e.preventDefault();
+
+            const password = document.getElementById("master-password").value;
+
+            if(password === ""){
+                alert("Password must not be empty")
+                return
+            }
+
+            const response = await fetch("/json-rpc", {
+                method: "POST",
+                body: JSON.stringify({
+                    "jsonrpc": "2.0",
+                    "method": "unlock",
+                    "params": {
+                            "password": password
+                    },
+                    "id": 3
+                })
+            })
+
+            const result = await response.json()
+            console.log(result)
+
+        })
+
+
+    </script>
     </body>
 </html>
