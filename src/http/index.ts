@@ -57,14 +57,20 @@ export const startUnlockServer = (port: number) => {
       const url = new URL(req.url);
 
       if(url.pathname === '/json-rpc' && req.method === "POST"){
-        // return await unlockJsonRpcHandler(req)
         const response = await unlockJsonRpcHandler(req)
         return new Response(JSON.stringify(response))
       }
+
       if(url.pathname === '/unlock'){
-        return new Response("Enter unlock password")
+        return new Response(Bun.file('./src/frontend/unlock.html'))
       }
-      return new Response("Hello World!");
+
+      if(req.method === "GET"){
+        logger.info(`Redirecting ${url.pathname} to /unlock`)
+        return Response.redirect("/unlock", 302);
+      }
+
+      return new Response("Page not found", {status: 404});
     },
     port: initialConfig.PORT 
   })
