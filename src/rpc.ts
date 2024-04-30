@@ -3,9 +3,10 @@ import { type JSONRPCRequest, JSONRPCServer } from "json-rpc-2.0";
 import { sql } from "./db/sql";
 import { loadConfig } from "./helpers";
 import { logger } from "./logger";
-import { registerMethods } from "./modules";
+import { registerMethods, registerUnlock } from "./modules";
 import { modules } from "./modules";
 import { cryptr } from "./cryptr";
+import { initialConfig } from "./config";
 
 // import { makeId } from "./utils";
 // import { exceptionMiddleware } from "./errors";
@@ -32,7 +33,11 @@ export const server = new JSONRPCServer<IServerParams>({
 });
 
 // server.applyMiddleware(exceptionMiddleware)
-registerMethods(server);
+// if(initialConfig.UNLOCKED) {
+//   registerMethods(server);
+// } else {
+//   registerUnlock(server);
+// }
 
 export const handleRequest = async (request: JSONRPCRequest, params: IServerParams) => {
   const jsonRPCResponse = await server.receive(request, params);
