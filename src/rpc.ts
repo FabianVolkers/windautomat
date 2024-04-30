@@ -5,6 +5,7 @@ import { loadConfig } from "./helpers";
 import { logger } from "./logger";
 import { registerMethods } from "./modules";
 import { modules } from "./modules";
+import { cryptr } from "./cryptr";
 
 // import { makeId } from "./utils";
 // import { exceptionMiddleware } from "./errors";
@@ -18,6 +19,7 @@ export interface IServerParams {
   services: {
     sql: typeof sql;
     loadConfig: typeof loadConfig;
+    cryptr: typeof cryptr
     // makeId: typeof makeId,
   };
   modules: typeof modules;
@@ -45,7 +47,7 @@ export const invokeManually = async (
 ) => {
   const user: IServerParams["user"] = { subjectId, role: "USER" };
   // const services = { ...{ sql, makeId, writeJsonRPCRequestTimer }, ...injectedServices }
-  const services = { ...{ sql, loadConfig }, ...injectedServices };
+  const services = { ...{ sql, loadConfig, cryptr }, ...injectedServices };
 
   try {
     const jsonRPCResponse = await server.receive(jsonRPCRequest, {
