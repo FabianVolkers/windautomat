@@ -13,6 +13,7 @@ export async function unlock(params: { password: string }, serverParams: IServer
     if(decrypted){
         process.env.MASTER_KEY = decrypted;
         logger.info("Successfully unlocked master key")
+        initialConfig.UNLOCKED = true;
         return "success"
     } else {
         logger.error("Unable to unlock master key")
