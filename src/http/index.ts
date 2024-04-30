@@ -5,6 +5,8 @@ import { corsWrapper } from "../cors";
 import { logger } from "../logger";
 import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
+import { initialConfig } from "../config";
+import { unlockJsonRpcHandler } from "./handlers/unlock.jsonrpc.handler";
 
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
@@ -15,7 +17,8 @@ export type RoutingTable = { [index: string]: RequestHandler };
 
 const routingTable: RoutingTable = {
   // '/metrics': metricsHandler,
-  "/json-rpc": jsonRPCHandler
+  "/json-rpc": jsonRPCHandler,
+  // "/": undefined
 };
 
 const server = new http.Server(
@@ -45,3 +48,27 @@ const server = new http.Server(
 );
 
 export const startHttpServer = (port: any) => server.listen(port);
+
+
+export const startUnlockServer = (port: number) => {
+
+  const unlockServer = Bun.serve({
+    async fetch(req){
+      const url = new URL(req.url);
+
+      if(url.pathname === '/json-rpc' && req.method === "POST"){
+        // return await unlockJsonRpcHandler(req)
+        const response = await unlockJsonRpcHandler(req)
+        return new Response(JSON.stringify(response))
+      }
+      if(url.pathname === '/unlock'){
+        return new Response("Enter unlock password")
+      }
+      return new Response("Hello World!");
+    },
+    port: initialConfig.PORT 
+  })
+
+  return unlockServer;
+}
+

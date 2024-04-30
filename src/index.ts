@@ -15,10 +15,12 @@ import figlet from "figlet";
 // const opnsense = modules["OPNsense"]
 // const config = await opnsense.loadConfig("opnsense.oer")
 import { initialConfig } from "./config";
-import { startHttpServer } from "./http";
+import { startHttpServer, startUnlockServer, } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger } from "./logger";
 import { OPNsense } from "./modules/applications/opnsense";
+import { registerMethods, registerUnlock } from "./modules";
+import { server } from "./rpc";
 
 console.log(figlet.textSync("WindAutomat"));
 console.log(initialConfig)
@@ -33,4 +35,30 @@ logger.info(`Starting server on port ${PORT}...`);
 // import { sendMessage } from "./integrations/matrix/message";
 // sendMessage("updateAvailable", {instance: "opnsense.oer", updateUrl: "https//:frontend.com"})
 
-startHttpServer(PORT);
+// before unlock
+logger.info("Starting unlock server")
+registerUnlock(server);
+const unlockServer = startUnlockServer(PORT);
+// start server
+
+let i = 0
+
+const intervalID = setInterval(() => {
+    i ++;
+    if(initialConfig.UNLOCKED){
+        // start server with all methods
+        logger.info("Starting full server")
+        startServer()
+    } else {
+        if(i%5 === 0) logger.info("Waiting for unlock")
+    }
+}, 1000)
+
+async function startServer(id: Timer = intervalID){
+    clearInterval(id);
+    unlockServer.stop();
+    registerMethods(server);
+    // register methods
+    startHttpServer(PORT);
+}
+
