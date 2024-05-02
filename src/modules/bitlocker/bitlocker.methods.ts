@@ -10,7 +10,7 @@ export async function unlock(params: { password: string }, serverParams: IServer
   const decrypted = await cryptr.decrypt(password);
 
   if (decrypted) {
-    const conf = config as ValidConfig
+    const conf = config as ValidConfig;
     conf.BITWARDEN_ACCESS_TOKEN = decrypted;
     logger.info("Successfully unlocked master key");
     config.UNLOCKED = true;
@@ -48,10 +48,10 @@ export async function lock(params: { oldPassword?: string; newPassword: string; 
   // encrypt secret with new password
   await cryptr.encrypt(newPassword, secret);
 
-  const conf = config as ValidConfig
+  const conf = config as ValidConfig;
 
   conf.BITWARDEN_ACCESS_TOKEN = secret;
-  conf.UNLOCKED = true
+  conf.UNLOCKED = true;
 
   return "success";
 }
