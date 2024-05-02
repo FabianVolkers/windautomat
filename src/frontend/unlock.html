@@ -8,11 +8,12 @@
 
     <body>
         <div class = "container">
+            <div id="form-area">            <h1>WindAutomat is Locked</h1>
         <form id="unlock-form">
-        <label for="master-password">Password</label>
-        <input id="master-password" type="password">
+        <!-- <label for="master-password">Password</label> -->
+        <input autofocus id="master-password" placeholder="Password" type="password">
         <button id="unlock-button" type="submit">Unlock</button>
-</form></div>
+</form></div></div>
     <script>
         const unlockForm = document.getElementById("unlock-form");
         unlockForm.addEventListener("submit", async e => {
