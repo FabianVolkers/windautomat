@@ -39,7 +39,20 @@ logger.info(`Starting server on port ${PORT}...`);
 logger.info("Starting unlock server")
 registerUnlock(server);
 const unlockServer = startUnlockServer(PORT);
-// start server
+
+if(initialConfig.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD){
+    await fetch(`http://localhost:${PORT}/json-rpc`, {
+        method: "POST",
+        body: JSON.stringify({
+            "jsonrpc": "2.0",
+            "method": "unlock",
+            "params": {
+                    "password": initialConfig.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD
+            },
+            "id": 3
+        })
+    })
+}
 
 let i = 0
 
