@@ -1,4 +1,3 @@
-import { json, send } from "@giesf/micro-slim";
 import type { JSONRPCRequest } from "json-rpc-2.0";
 
 import type { Handler, RequestHandler } from "..";
@@ -38,7 +37,6 @@ export const jsonRPCHandler: Handler = async (req: Request) => {
 
   // writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime)
 
-  // send(res, res.statusCode, jsonRPCResponse);
   logger.info(`${res.status} ${req.method} ${req.url} ${jsonRPCRequest.id} ${jsonRPCRequest.method}`);
 
   return res;

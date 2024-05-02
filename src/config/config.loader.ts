@@ -1,6 +1,5 @@
-// import { getSecret } from "../bitwarden";
 import { logger } from "../logger";
-import { fullConfigSchema, initialConfigSchema, secrets, type InitialConfig, type ValidConfig } from "./config.schema";
+import { fullConfigSchema, initialConfigSchema, secrets } from "./config.schema";
 
 export const loadConfig = async <ConfigSchema extends Object>(
   env: any,
