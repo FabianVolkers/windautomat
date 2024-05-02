@@ -3,10 +3,10 @@ import http, { IncomingMessage, ServerResponse } from "http";
 
 import { corsWrapper } from "../cors";
 import { logger } from "../logger";
-import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
+// import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
 import { config } from "../config";
-import { unlockJsonRpcHandler } from "./handlers/unlock.jsonrpc.handler";
+import { unlockHandler } from "./handlers/unlock.handler";
 import { router } from "./router";
 import { fileHandler } from "./handlers/file.handler";
 
@@ -19,7 +19,7 @@ export type RoutingTable = { [index: string]: RequestHandler };
 
 const routingTable: RoutingTable = {
   // '/metrics': metricsHandler,
-  "/json-rpc": jsonRPCHandler,
+  // "/json-rpc": jsonRPCHandler,
   // "/": undefined
 };
 
@@ -50,21 +50,21 @@ const server = new http.Server(
   )
 );
 
-export const startHttpServer = (port: any) => server.listen(port);
+export const startHttpServer = (port: any) => startUnlockServer(port);
 
 export type Handler = (req: Request, pathname: string) => Promise<Response>
 
 export const startUnlockServer = (port: number = config.PORT) => {
 
   const routes: ["GET"|"POST", RegExp, (req: Request, pathname?: string) => any][] = [
-    ["POST", /^\/json-rpc$/, unlockJsonRpcHandler],
+    ["POST", /^\/json-rpc$/, unlockHandler],
     ["GET", /^\/(?:unlock|assets\/\S+)$/, fileHandler],
     ["GET", /^\/\S*$/, () =>  Response.redirect("/unlock", 302)]
   ]
 
   const unlockServer = Bun.serve({
     async fetch(req){
-      const [url, handler] = router(req, routes)
+      const [url, handler] = router(req)
 
       if(handler){
 
