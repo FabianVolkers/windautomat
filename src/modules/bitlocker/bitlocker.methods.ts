@@ -30,8 +30,7 @@ export async function lock(params: { password: string; secret: string }, serverP
 
   if (await masterKeyFile.exists()) {
     logger.debug("Master key file already exists");
-    return "Not overwriting existing key, use updatePassword method"
-
+    return "Not overwriting existing key, use updatePassword method";
   }
 
   logger.info("Encrypting secret with new password");
@@ -47,20 +46,19 @@ export async function lock(params: { password: string; secret: string }, serverP
   return "success";
 }
 
-export async function updatePassword(params: {oldPassword: string, newPassword: string}, serverParams: IServerParams) {
+export async function updatePassword(params: { oldPassword: string; newPassword: string }, serverParams: IServerParams) {
   const { cryptr } = serverParams.services;
 
-  const { oldPassword, newPassword } = params
+  const { oldPassword, newPassword } = params;
 
   const secret = await cryptr.decrypt(oldPassword);
 
-  if(!(secret)){
+  if (!secret) {
     logger.warn("Invalid password");
-      return "invalid Password";
+    return "invalid Password";
   }
 
   await cryptr.encrypt(newPassword, secret);
 
-  return "success"
-
+  return "success";
 }
