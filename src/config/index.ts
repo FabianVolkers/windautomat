@@ -6,11 +6,10 @@ import { fullConfigSchema, initialConfigSchema, type InitialConfig, type ValidCo
 
 dotenv.config();
 
-
 async function loadInitialConfig(): Promise<InitialConfig> {
   return await loadConfig(process.env, initialConfigSchema, () => {
     process.exit(1);
-  })
+  });
 }
 
 async function loadFullConfig(): Promise<ValidConfig> {
@@ -19,10 +18,10 @@ async function loadFullConfig(): Promise<ValidConfig> {
   });
 }
 
-const initialConfig = await loadInitialConfig()
+const initialConfig = await loadInitialConfig();
 
-export let config: ValidConfig | InitialConfig = initialConfig
+export let config: ValidConfig | InitialConfig = initialConfig;
 
 export const reloadConfig = async () => {
-  config = config.MASTER_KEY ? {...await loadFullConfig(), ...config} : config
-}
+  config = config.MASTER_KEY ? { ...(await loadFullConfig()), ...config } : config;
+};

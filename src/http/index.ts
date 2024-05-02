@@ -6,40 +6,34 @@ import { router } from "./router";
 // import { writeHttpRequestTimer } from "../metrics";
 
 const headers = [
-  ['Access-Control-Allow-Origin', config.CORS_ORIGIN || "*"],
-  ['Access-Control-Allow-Methods', 'GET, POST, OPTIONS']
-]
+  ["Access-Control-Allow-Origin", config.CORS_ORIGIN || "*"],
+  ["Access-Control-Allow-Methods", "GET, POST, OPTIONS"]
+];
 
-export type Handler = (req: Request, pathname: string) => Promise<Response>
+export type Handler = (req: Request, pathname: string) => Promise<Response>;
 
 export const startHttpServer = (port: number = config.PORT) => {
-
   const unlockServer = Bun.serve({
-    async fetch(req){
-      let response: Response
-      const [url, handler] = router(req)
+    async fetch(req) {
+      let response: Response;
+      const [url, handler] = router(req);
 
-      if(handler){
-
-        response = await handler(req, url.pathname)
+      if (handler) {
+        response = await handler(req, url.pathname);
 
         // writeHttpRequestTimer(req, res, requestStartTime);
-        
       } else {
-        response = new Response("Page not found", {status: 404, })
+        response = new Response("Page not found", { status: 404 });
       }
 
+      headers.forEach(([name, value]) => response.headers.set(name, value));
 
-      headers.forEach(([name,value]) => response.headers.set(name,value))
-      
-      logger.info(`${response.status} ${req.method} ${url.pathname}`)
-        // writeHttpRequestTimer(req, res, requestStartTime);
-        return response
-
+      logger.info(`${response.status} ${req.method} ${url.pathname}`);
+      // writeHttpRequestTimer(req, res, requestStartTime);
+      return response;
     },
-    port: port 
-  })
+    port: port
+  });
 
   return unlockServer;
-}
-
+};

@@ -4,12 +4,10 @@ import { cryptr } from "../../cryptr";
 import { handleRequest } from "../../rpc";
 
 export const unlockHandler = async (req: Request) => {
+  const services = { cryptr };
 
-    const services = {cryptr};
+  const jsonRPCRequest = (await req.json()) as JSONRPCRequest;
+  const jsonRPCResponse = await handleRequest(jsonRPCRequest, { services });
 
-    const jsonRPCRequest = (await req.json()) as JSONRPCRequest;
-    const jsonRPCResponse = await handleRequest(jsonRPCRequest, {services})
-
-    return new Response(JSON.stringify(jsonRPCResponse))
-
-}
+  return new Response(JSON.stringify(jsonRPCResponse));
+};

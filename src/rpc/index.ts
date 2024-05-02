@@ -18,7 +18,7 @@ export interface IServerParams {
   services: {
     sql: Sql;
     loadConfig: typeof loadConfig;
-    cryptr: typeof cryptr
+    cryptr: typeof cryptr;
     // makeId: typeof makeId,
   };
   modules: typeof modules;

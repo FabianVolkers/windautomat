@@ -16,9 +16,7 @@ const accessToken = config.MATRIX_ACCESS_TOKEN || "1234";
 const storage = new SimpleFsStorageProvider("bot.json");
 const crypto = new RustSdkCryptoStorageProvider("crypto_sled", 0);
 
-
 export const client = new MatrixClient(homeserverUrl, accessToken, storage);
-
 
 // const joinedRooms = await client.getJoinedRooms();
 // await client.crypto.prepare(joinedRooms); // init crypto because we're doing things before the client is started
@@ -28,15 +26,14 @@ client.on("room.failed_decryption", async (roomId: string, event: any, e: Error)
 });
 
 export function setupMatrixIntegration() {
-  if(isFeatureEnabled("matrix")){
-
+  if (isFeatureEnabled("matrix")) {
     AutojoinRoomsMixin.setupOnClient(client);
     client.start().then(() => logger.info("Matrix Client started!"));
     client.getWhoAmI().then((whoami) => logger.debug(`Logged in to matrix as ${whoami.user_id} on device ${whoami.device_id}`));
-    
+
     registerMessageEvent(client);
   } else {
-    logger.info("Matrix feature is disabled by feature flag")
+    logger.info("Matrix feature is disabled by feature flag");
   }
 
   // sendMessage("updateAvailable", {instance: "opnsense.oer", updateUrl: "https//:frontend.com"})
