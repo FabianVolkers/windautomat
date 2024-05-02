@@ -20,33 +20,24 @@ export async function unlock(params: { password: string }, serverParams: IServer
   }
 }
 
-export async function lock(params: { oldPassword?: string; newPassword: string; secret: string }, serverParams: IServerParams) {
+export async function lock(params: { password: string; secret: string }, serverParams: IServerParams) {
   const { cryptr } = serverParams.services;
 
-  const { oldPassword, newPassword, secret } = params;
+  const { password, secret } = params;
 
   // check if secret file exists
   const masterKeyFile = Bun.file(config.ENCRYTPED_MASTER_KEY_FILE);
 
   if (await masterKeyFile.exists()) {
-    // try unlock with oldPassword
-    logger.debug("Master key file exists");
-    if (!oldPassword) {
-      const msg = "Cannot replace master key without old password";
-      logger.warn(msg);
-      return msg;
-    }
+    logger.debug("Master key file already exists");
+    return "Not overwriting existing key, use updatePassword method"
 
-    if (!(await cryptr.decrypt(oldPassword!))) {
-      logger.warn("Invalid password");
-      return "invalid Password";
-    }
   }
 
   logger.info("Encrypting secret with new password");
 
   // encrypt secret with new password
-  await cryptr.encrypt(newPassword, secret);
+  await cryptr.encrypt(password, secret);
 
   const conf = config as ValidConfig;
 
@@ -54,4 +45,22 @@ export async function lock(params: { oldPassword?: string; newPassword: string; 
   conf.UNLOCKED = true;
 
   return "success";
+}
+
+export async function updatePassword(params: {oldPassword: string, newPassword: string}, serverParams: IServerParams) {
+  const { cryptr } = serverParams.services;
+
+  const { oldPassword, newPassword } = params
+
+  const secret = await cryptr.decrypt(oldPassword);
+
+  if(!(secret)){
+    logger.warn("Invalid password");
+      return "invalid Password";
+  }
+
+  await cryptr.encrypt(newPassword, secret);
+
+  return "success"
+
 }
