@@ -21,6 +21,7 @@ import { logger } from "./logger";
 import { OPNsense } from "./modules/applications/opnsense";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
+import { registerRoutes } from "./http/router";
 
 console.log(figlet.textSync("WindAutomat"));
 
@@ -71,6 +72,7 @@ async function startServer(id: Timer = intervalID){
     unlockServer.stop(true);
     await reloadConfig()
     registerMethods(server);
+    await registerRoutes();
     // register methods
     startHttpServer(PORT);
 }
