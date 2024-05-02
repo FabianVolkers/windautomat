@@ -9,7 +9,7 @@ type RouterEntry = ["GET" | "POST" | "OPTIONS", RegExp, Handler];
 
 const defaultRoutes: RouterEntry[] = [["OPTIONS", /\/\S*/, optionsRequestHandler]];
 
-let enabledRoutes: RouterEntry[] = [...defaultRoutes]
+let enabledRoutes: RouterEntry[] = [...defaultRoutes];
 
 function registerRoute(route: RouterEntry) {
   const [method, path, handler] = route;
@@ -24,11 +24,11 @@ export async function registerRoutes() {
     const { jsonRPCHandler } = await import("./handlers/jsonrpc.handler");
     routes = [
       ["POST", /\/json-rpc/, jsonRPCHandler],
-      ["GET",  /^\/\S*$/, fileHandler]
+      ["GET", /^\/\S*$/, fileHandler]
     ];
   } else {
     const { unlockHandler } = await import("./handlers/unlock.handler");
-    const isEncrypted = await Bun.file(config.ENCRYTPED_MASTER_KEY_FILE).exists()
+    const isEncrypted = await Bun.file(config.ENCRYTPED_MASTER_KEY_FILE).exists();
     routes = [
       ["POST", /\/json-rpc$/, unlockHandler],
       ["GET", /^\/unlock$/, isEncrypted ? fileHandler : redirect("/lock", 302)],

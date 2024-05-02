@@ -12,7 +12,7 @@
         <h1>WindAutomat needs a master password</h1>
         <form id="unlock-form">
           <label for="bitwarden-access-token">Bitwarden Access Token</label>
-          <input autofocus id="bitwarden-access-token" type="password" placeholder="Bitwarden Access Token"/>
+          <input autofocus id="bitwarden-access-token" type="password" placeholder="Bitwarden Access Token" />
           <label for="master-password">Password</label>
           <input id="master-password" placeholder="Password" type="password" />
           <button id="unlock-button" type="submit">Set Password</button>
@@ -25,7 +25,7 @@
         e.preventDefault();
 
         const password = document.getElementById("master-password").value;
-        const bitwardenAccessToken = document.getElementById("bitwarden-access-token").value
+        const bitwardenAccessToken = document.getElementById("bitwarden-access-token").value;
 
         if (password === "" || bitwardenAccessToken === "") {
           alert("Fields must not be empty");
