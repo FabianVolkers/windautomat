@@ -30,6 +30,9 @@ export async function registerRoutes() {
     const { unlockHandler } = await import("./handlers/unlock.handler");
     const isEncrypted = await Bun.file(config.ENCRYTPED_MASTER_KEY_FILE).exists()
     routes = [
+      ["POST", /\/json-rpc$/, unlockHandler],
+      ["GET", /^\/unlock$/, isEncrypted ? fileHandler : redirect("/lock", 302)],
+      ["GET", /^\/(?:lock|assets\/\S+)$/, fileHandler],
       ["GET", /^\/\S*$/, isEncrypted ? redirect("/unlock", 302) : redirect("/lock", 302)]
     ];
   }

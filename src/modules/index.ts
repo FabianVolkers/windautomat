@@ -4,7 +4,7 @@ import { logger } from "../logger";
 import type { IServerParams } from "../rpc";
 import { enabledMethods } from "./enabledMethods";
 import { enabledModules } from "./enabledModules";
-import { unlock } from "./bitlocker/bitlocker.methods";
+import { lock, unlock } from "./bitlocker/bitlocker.methods";
 
 export const modules = enabledModules;
 
@@ -22,4 +22,5 @@ export const registerMethods = (server: JSONRPCServer<IServerParams>) => {
 export const registerUnlock = (server: JSONRPCServer<IServerParams>) => {
   logger.info("Enabling unlock...");
   server.addMethod("unlock", unlock);
+  server.addMethod("lock", lock);
 };

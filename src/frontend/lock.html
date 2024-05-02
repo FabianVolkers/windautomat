@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Unlock WindAutomat</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <!-- <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js" integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS" crossorigin="anonymous"></script> -->
+  </head>
+
+  <body>
+    <div class="container">
+      <div id="form-area">
+        <h1>WindAutomat needs a master password</h1>
+        <form id="unlock-form">
+          <label for="bitwarden-access-token">Bitwarden Access Token</label>
+          <input autofocus id="bitwarden-access-token" type="password" placeholder="Bitwarden Access Token"/>
+          <label for="master-password">Password</label>
+          <input id="master-password" placeholder="Password" type="password" />
+          <button id="unlock-button" type="submit">Set Password</button>
+        </form>
+      </div>
+    </div>
+    <script>
+      const unlockForm = document.getElementById("unlock-form");
+      unlockForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const password = document.getElementById("master-password").value;
+        const bitwardenAccessToken = document.getElementById("bitwarden-access-token").value
+
+        if (password === "" || bitwardenAccessToken === "") {
+          alert("Fields must not be empty");
+          return;
+        }
+
+        const response = await fetch("/json-rpc", {
+          method: "POST",
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            method: "lock",
+            params: {
+              newPassword: password,
+              secret: bitwardenAccessToken
+            },
+            id: 3
+          })
+        });
+
+        const result = await response.json();
+        if (result.result === "success") {
+          alert("success");
+          window.location.replace("/");
+        } else {
+          alert("Incorrect ");
+        }
+        console.log(result);
+      });
+    </script>
+  </body>
+</html>

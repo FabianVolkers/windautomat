@@ -51,6 +51,7 @@ export async function lock(params: { oldPassword?: string; newPassword: string; 
   const conf = config as ValidConfig
 
   conf.BITWARDEN_ACCESS_TOKEN = secret;
+  conf.UNLOCKED = true
 
-  return "Successfully created new encrypted master key";
+  return "success";
 }
