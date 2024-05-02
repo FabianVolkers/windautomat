@@ -6,7 +6,7 @@ import { router } from "./router";
 // import { writeHttpRequestTimer } from "../metrics";
 
 const headers = [
-  ['Access-Control-Allow-Origin', '*'],
+  ['Access-Control-Allow-Origin', config.CORS_ORIGIN || "*"],
   ['Access-Control-Allow-Methods', 'GET, POST, OPTIONS']
 ]
 
