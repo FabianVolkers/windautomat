@@ -13,7 +13,7 @@ const headers = [
 export type Handler = (req: Request, pathname: string) => Promise<Response>;
 
 export const startHttpServer = (port: number = config.PORT) => {
-  const unlockServer = Bun.serve({
+  const server = Bun.serve({
     async fetch(req) {
       let response: Response;
       const [url, handler] = router(req);
@@ -35,5 +35,5 @@ export const startHttpServer = (port: number = config.PORT) => {
     port: port
   });
 
-  return unlockServer;
+  return server;
 };
