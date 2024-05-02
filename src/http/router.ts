@@ -3,6 +3,7 @@ import { config } from "../config";
 import { logger } from "../logger";
 import { fileHandler } from "./handlers/file.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
+import { redirect } from "./handlers/redirect.handler";
 
 type RouterEntry = ["GET" | "POST" | "OPTIONS", RegExp, Handler];
 
@@ -27,10 +28,9 @@ export async function registerRoutes() {
     ];
   } else {
     const { unlockHandler } = await import("./handlers/unlock.handler");
+    const isEncrypted = await Bun.file(config.ENCRYTPED_MASTER_KEY_FILE).exists()
     routes = [
-      ["POST", /\/json-rpc/, unlockHandler],
-      ["GET", /^\/(?:unlock|assets\/\S+)$/, fileHandler],
-      ["GET", /^\/\S*$/, async () => Response.redirect("/unlock", 302)]
+      ["GET", /^\/\S*$/, isEncrypted ? redirect("/unlock", 302) : redirect("/lock", 302)]
     ];
   }
 
