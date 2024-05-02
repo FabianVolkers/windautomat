@@ -69,7 +69,7 @@ const intervalID = setInterval(() => {
 
 async function startServer(id: Timer = intervalID){
     clearInterval(id);
-    unlockServer.stop();
+    unlockServer.stop(true);
     registerMethods(server);
     // register methods
     startHttpServer(PORT);
