@@ -1,6 +1,7 @@
-import { lock, unlock } from "./bitlocker.methods";
+import { lock, unlock, updatePassword } from "./bitlocker.methods";
 
 export const bitlockerMethods = {
-  lock,
-  unlock
+  // lock,
+  // unlock,
+  updatePassword
 };
