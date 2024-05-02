@@ -8,7 +8,7 @@ type RouterEntry = ["GET" | "POST" | "OPTIONS", RegExp, Handler];
 
 const defaultRoutes: RouterEntry[] = [["OPTIONS", /\/\S*/, optionsRequestHandler]];
 
-let enabledRoutes: RouterEntry[] = defaultRoutes;
+let enabledRoutes: RouterEntry[] = [...defaultRoutes]
 
 function registerRoute(route: RouterEntry) {
   const [method, path, handler] = route;
@@ -17,13 +17,15 @@ function registerRoute(route: RouterEntry) {
 }
 
 export async function registerRoutes() {
-  enabledRoutes = defaultRoutes;
+  enabledRoutes = [...defaultRoutes];
   let routes: RouterEntry[];
   if (config.MASTER_KEY) {
     const { jsonRPCHandler } = await import("./handlers/jsonrpc.handler");
-    routes = [["POST", /\/json-rpc/, jsonRPCHandler]];
+    routes = [
+      ["POST", /\/json-rpc/, jsonRPCHandler],
+      ["GET",  /^\/\S*$/, fileHandler]
+    ];
   } else {
-    enabledRoutes = defaultRoutes;
     const { unlockHandler } = await import("./handlers/unlock.handler");
     routes = [
       ["POST", /\/json-rpc/, unlockHandler],
