@@ -1,9 +1,8 @@
-import { send } from "@giesf/micro-slim";
 
-import type { RequestHandler } from "..";
+import type { Handler } from "..";
 
-export const optionsRequestHandler: RequestHandler = async (req, res) => {
-  res.statusCode = 200;
-  send(res, res.statusCode, "ok!");
-  return res;
+export const optionsRequestHandler: Handler = async (req) => {
+
+  return new Response("ok!", {status: 200})
+
 };
