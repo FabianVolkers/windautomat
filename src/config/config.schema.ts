@@ -32,7 +32,6 @@ const configSchema = z.object({
   MATRIX_HOMESERVER_URL: z.string().url().optional(),
   MATRIX_ACCESS_TOKEN: z.string().optional(),
   MATRIX_ROOM_ID: z.string().optional(),
-  MASTER_KEY: z.string().optional()
 });
 
 // export type ValidConfig = z.infer<typeof configSchema>;
@@ -46,6 +45,7 @@ export const initialConfigSchema = z.object({
   CORS_ORIGIN: z.string().optional(),
   ENCRYTPED_MASTER_KEY_FILE: z.string().default('./secret.txt'),
   UNLOCKED: z.boolean().default(false),
+  MASTER_KEY: z.string().optional(),
   I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD: z.string().optional()
 })
 
