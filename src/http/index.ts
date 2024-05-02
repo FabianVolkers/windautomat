@@ -7,6 +7,8 @@ import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
 import { initialConfig } from "../config";
 import { unlockJsonRpcHandler } from "./handlers/unlock.jsonrpc.handler";
+import { router } from "./router";
+import { fileHandler } from "./handlers/file.handler";
 
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
@@ -49,32 +51,30 @@ const server = new http.Server(
 
 export const startHttpServer = (port: any) => server.listen(port);
 
+export type Handler = (req: Request, pathname: string) => Promise<Response>
 
 export const startUnlockServer = (port: number) => {
 
+  const routes: ["GET"|"POST", RegExp, (req: Request, pathname?: string) => any][] = [
+    ["POST", /^\/json-rpc$/, unlockJsonRpcHandler],
+    ["GET", /^\/(?:unlock|assets\/\S+)$/, fileHandler],
+    ["GET", /^\/\S*$/, () =>  Response.redirect("/unlock", 302)]
+  ]
+
   const unlockServer = Bun.serve({
     async fetch(req){
-      const url = new URL(req.url);
+      const [url, handler] = router(req, routes)
 
-      if(url.pathname === '/json-rpc' && req.method === "POST"){
-        const response = await unlockJsonRpcHandler(req)
-        return new Response(JSON.stringify(response))
-      }
+      if(handler){
 
-      if(url.pathname === '/unlock'){
-        return new Response(Bun.file('./src/frontend/unlock.html'))
-      }
+        const response = await handler(req, url.pathname)
 
-      if(url.pathname.startsWith("/assets/")){
-        return new Response(Bun.file(`./src/frontend${url.pathname}`))
-      }
-
-      if(req.method === "GET"){
-        logger.info(`Redirecting ${url.pathname} to /unlock`)
-        return Response.redirect("/unlock", 302);
+        return response
+        
       }
 
       return new Response("Page not found", {status: 404});
+
     },
     port: initialConfig.PORT 
   })
