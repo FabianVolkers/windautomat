@@ -11,7 +11,6 @@ export async function unlock(params: { password: string }, serverParams: IServer
 
   if (decrypted) {
     const conf = config as ValidConfig
-    // process.env.MASTER_KEY = decrypted;
     conf.BITWARDEN_ACCESS_TOKEN = decrypted;
     logger.info("Successfully unlocked master key");
     config.UNLOCKED = true;

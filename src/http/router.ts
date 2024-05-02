@@ -19,7 +19,7 @@ function registerRoute(route: RouterEntry) {
 export async function registerRoutes() {
   enabledRoutes = [...defaultRoutes];
   let routes: RouterEntry[];
-  if (config.MASTER_KEY) {
+  if (config.BITWARDEN_ACCESS_TOKEN) {
     const { jsonRPCHandler } = await import("./handlers/jsonrpc.handler");
     routes = [
       ["POST", /\/json-rpc/, jsonRPCHandler],
