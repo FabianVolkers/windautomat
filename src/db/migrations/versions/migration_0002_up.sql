@@ -10,7 +10,8 @@ DO $$ BEGIN
     END IF;
 END $$;
 
-ALTER TABLE IF EXISTS windautomat.instances RENAME TO deployments;
+ALTER TABLE IF EXISTS windautomat.instances
+RENAME TO deployments;
 
 DO $$ BEGIN
     IF EXISTS 
@@ -24,18 +25,20 @@ DO $$ BEGIN
     END IF;
 END $$;
 
-ALTER TABLE IF EXISTS windautomat.services RENAME TO applications;
+ALTER TABLE IF EXISTS windautomat.services
+RENAME TO applications;
 
-ALTER TABLE windautomat.applications ADD COLUMN  IF NOT EXISTS includes_os_upgrade BOOLEAN;
+ALTER TABLE windautomat.applications
+ADD COLUMN IF NOT EXISTS includes_os_upgrade BOOLEAN;
 
-CREATE TABLE IF NOT EXISTS windautomat.operating_systems(
-    id VARCHAR(36) PRIMARY KEY,
-    name VARCHAR(80),
-    version_available TEXT NOT NULL
+CREATE TABLE IF NOT EXISTS windautomat.operating_systems (
+  id VARCHAR(36) PRIMARY KEY,
+  name VARCHAR(80),
+  version_available TEXT NOT NULL
 );
 
-
-ALTER TABLE windautomat.deployments ADD COLUMN IF NOT EXISTS operating_system_id VARCHAR(36);
+ALTER TABLE windautomat.deployments
+ADD COLUMN IF NOT EXISTS operating_system_id VARCHAR(36);
 
 DO $$ BEGIN
     IF NOT EXISTS (

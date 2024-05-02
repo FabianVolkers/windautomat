@@ -1,56 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-    <head>
-        <title>Unlock WindAutomat</title>
-        <link rel="stylesheet" href="./assets/styles.css">
-        <!-- <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js" integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS" crossorigin="anonymous"></script> -->
-    </head>
+  <head>
+    <title>Unlock WindAutomat</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <!-- <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js" integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS" crossorigin="anonymous"></script> -->
+  </head>
 
-    <body>
-        <div class = "container">
-            <div id="form-area">            <h1>WindAutomat is Locked</h1>
+  <body>
+    <div class="container">
+      <div id="form-area">
+        <h1>WindAutomat is Locked</h1>
         <form id="unlock-form">
-        <!-- <label for="master-password">Password</label> -->
-        <input autofocus id="master-password" placeholder="Password" type="password">
-        <button id="unlock-button" type="submit">Unlock</button>
-</form></div></div>
+          <!-- <label for="master-password">Password</label> -->
+          <input autofocus id="master-password" placeholder="Password" type="password" />
+          <button id="unlock-button" type="submit">Unlock</button>
+        </form>
+      </div>
+    </div>
     <script>
-        const unlockForm = document.getElementById("unlock-form");
-        unlockForm.addEventListener("submit", async e => {
-            e.preventDefault();
+      const unlockForm = document.getElementById("unlock-form");
+      unlockForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-            const password = document.getElementById("master-password").value;
+        const password = document.getElementById("master-password").value;
 
-            if(password === ""){
-                alert("Password must not be empty")
-                return
-            }
+        if (password === "") {
+          alert("Password must not be empty");
+          return;
+        }
 
-            const response = await fetch("/json-rpc", {
-                method: "POST",
-                body: JSON.stringify({
-                    "jsonrpc": "2.0",
-                    "method": "unlock",
-                    "params": {
-                            "password": password
-                    },
-                    "id": 3
-                })
-            })
+        const response = await fetch("/json-rpc", {
+          method: "POST",
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            method: "unlock",
+            params: {
+              password: password
+            },
+            id: 3
+          })
+        });
 
-            const result = await response.json()
-            if(result.result === "success") {
-
-                alert("success")
-                window.location.replace("/")
-            } else {
-                alert("Incorrect ")
-            }
-            console.log(result)
-
-        })
-
-
+        const result = await response.json();
+        if (result.result === "success") {
+          alert("success");
+          window.location.replace("/");
+        } else {
+          alert("Incorrect ");
+        }
+        console.log(result);
+      });
     </script>
-    </body>
+  </body>
 </html>

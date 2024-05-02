@@ -5,7 +5,10 @@ export async function getApplications(params: {}, serverParams: IServerParams) {
   const { sql } = serverParams.services;
 
   const applications = await sql<Application[]>`
-    SELECT * FROM applications;
+    SELECT
+      *
+    FROM
+      applications;
   `;
 
   return applications;
@@ -15,7 +18,12 @@ export async function getApplication(params: { id: string }, serverParams: IServ
   const { sql } = serverParams.services;
 
   const [application] = await sql<Application[]>`
-    SELECT * FROM applications WHERE application.id = ${params.id};
+    SELECT
+      *
+    FROM
+      applications
+    WHERE
+      application.id = ${params.id};
   `;
 
   return application;

@@ -34,8 +34,7 @@ export const jsonRPCHandler: Handler = async (req: Request) => {
     modules
   });
 
-  const res = new Response(JSON.stringify(jsonRPCResponse), {status: jsonRPCResponse ? 200 : 204})
-
+  const res = new Response(JSON.stringify(jsonRPCResponse), { status: jsonRPCResponse ? 200 : 204 });
 
   // writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime)
 

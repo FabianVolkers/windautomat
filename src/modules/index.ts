@@ -20,6 +20,6 @@ export const registerMethods = (server: JSONRPCServer<IServerParams>) => {
 };
 
 export const registerUnlock = (server: JSONRPCServer<IServerParams>) => {
-  logger.info("Enabling unlock...")
-  server.addMethod("unlock", unlock)
-}
+  logger.info("Enabling unlock...");
+  server.addMethod("unlock", unlock);
+};
