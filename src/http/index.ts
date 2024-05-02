@@ -65,6 +65,10 @@ export const startUnlockServer = (port: number) => {
         return new Response(Bun.file('./src/frontend/unlock.html'))
       }
 
+      if(url.pathname.startsWith("/assets/")){
+        return new Response(Bun.file(`./src/frontend${url.pathname}`))
+      }
+
       if(req.method === "GET"){
         logger.info(`Redirecting ${url.pathname} to /unlock`)
         return Response.redirect("/unlock", 302);

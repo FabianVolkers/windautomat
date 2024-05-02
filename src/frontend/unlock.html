@@ -2,15 +2,17 @@
 <html>
     <head>
         <title>Unlock WindAutomat</title>
+        <link rel="stylesheet" href="./assets/styles.css">
         <!-- <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js" integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS" crossorigin="anonymous"></script> -->
     </head>
 
     <body>
+        <div class = "container">
         <form id="unlock-form">
         <label for="master-password">Password</label>
         <input id="master-password" type="password">
         <button id="unlock-button" type="submit">Unlock</button>
-</form>
+</form></div>
     <script>
         const unlockForm = document.getElementById("unlock-form");
         unlockForm.addEventListener("submit", async e => {
