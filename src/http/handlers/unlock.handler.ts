@@ -3,7 +3,7 @@ import type { JSONRPCRequest } from "json-rpc-2.0";
 import { cryptr } from "../../cryptr";
 import { handleRequest } from "../../rpc";
 
-export const unlockJsonRpcHandler = async (req: Request) => {
+export const unlockHandler = async (req: Request) => {
 
     const services = {cryptr};
 
