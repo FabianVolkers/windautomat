@@ -1,4 +1,3 @@
-import { json, send } from "@giesf/micro-slim";
 import type { JSONRPCRequest } from "json-rpc-2.0";
 
 import { cryptr } from "../../cryptr";
@@ -11,5 +10,6 @@ export const unlockJsonRpcHandler = async (req: Request) => {
     const jsonRPCRequest = (await req.json()) as JSONRPCRequest;
     const jsonRPCResponse = await handleRequest(jsonRPCRequest, {services})
 
-    return jsonRPCResponse
+    return new Response(JSON.stringify(jsonRPCResponse))
+
 }
