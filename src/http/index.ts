@@ -56,12 +56,6 @@ export type Handler = (req: Request, pathname: string) => Promise<Response>
 
 export const startUnlockServer = (port: number = config.PORT) => {
 
-  const routes: ["GET"|"POST", RegExp, (req: Request, pathname?: string) => any][] = [
-    ["POST", /^\/json-rpc$/, unlockHandler],
-    ["GET", /^\/(?:unlock|assets\/\S+)$/, fileHandler],
-    ["GET", /^\/\S*$/, () =>  Response.redirect("/unlock", 302)]
-  ]
-
   const unlockServer = Bun.serve({
     async fetch(req){
       const [url, handler] = router(req)
