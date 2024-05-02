@@ -5,11 +5,9 @@ import { router } from "./router";
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
 
-export const startHttpServer = (port: any) => startUnlockServer(port);
-
 export type Handler = (req: Request, pathname: string) => Promise<Response>
 
-export const startUnlockServer = (port: number = config.PORT) => {
+export const startHttpServer = (port: number = config.PORT) => {
 
   const unlockServer = Bun.serve({
     async fetch(req){

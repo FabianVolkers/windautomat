@@ -15,7 +15,7 @@ import figlet from "figlet";
 // const opnsense = modules["OPNsense"]
 // const config = await opnsense.loadConfig("opnsense.oer")
 import { config, reloadConfig } from "./config";
-import { startHttpServer, startUnlockServer, } from "./http";
+import { startHttpServer, startHttpServer, } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger } from "./logger";
 import { OPNsense } from "./modules/applications/opnsense";
@@ -38,7 +38,7 @@ logger.info(`Starting server on port ${PORT}...`);
 // before unlock
 logger.info("Starting unlock server")
 registerUnlock(server);
-const unlockServer = startUnlockServer(PORT);
+const unlockServer = startHttpServer(PORT);
 
 if(config.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD){
     await fetch(`http://localhost:${PORT}/json-rpc`, {
