@@ -38,6 +38,7 @@ const configSchema = z.object({
 // export type ValidConfig = z.infer<typeof configSchema>;
 
 export const initialConfigSchema = z.object({
+  BITWARDEN_ACCESS_TOKEN: z.string().optional(),
   PORT: z
     .string()
     .regex(/^\d+$/)
