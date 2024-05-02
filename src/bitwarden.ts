@@ -1,6 +1,7 @@
 import { BitwardenClient, DeviceType, LogLevel } from "@bitwarden/sdk-napi";
 import type { ClientSettings } from "@bitwarden/sdk-napi";
 import { isFeatureEnabled } from "./helpers/featureFlags";
+import { config } from "./config";
 
 const featureName = "bitwarden";
 
@@ -12,7 +13,7 @@ const settings: ClientSettings = {
   deviceType: DeviceType.SDK
 };
 
-const accessToken = process.env.BITWARDEN_SERVICE_ACCOUNT as string;
+const accessToken = config.BITWARDEN_ACCESS_TOKEN as string;
 
 const client = new BitwardenClient(settings);
 
@@ -36,8 +37,7 @@ export const getSecret = async (secretId: string) => {
   if (isFeatureEnabled(featureName)) {
     return await client.secrets().get(secretId);
   }
-
-  return Bun.env[secretId];
+  return secretId;
 };
 
 // export const updateSecret = async(secretId: string, secretValue: string) => {

@@ -1,4 +1,5 @@
 import { config } from "../../config";
+import type { ValidConfig } from "../../config/config.schema";
 import { logger } from "../../logger";
 import type { IServerParams } from "../../rpc";
 
@@ -9,8 +10,9 @@ export async function unlock(params: { password: string }, serverParams: IServer
   const decrypted = await cryptr.decrypt(password);
 
   if (decrypted) {
+    const conf = config as ValidConfig
     // process.env.MASTER_KEY = decrypted;
-    config.MASTER_KEY = decrypted;
+    conf.BITWARDEN_ACCESS_TOKEN = decrypted;
     logger.info("Successfully unlocked master key");
     config.UNLOCKED = true;
     return "success";
@@ -46,6 +48,10 @@ export async function lock(params: { oldPassword?: string; newPassword: string; 
 
   // encrypt secret with new password
   await cryptr.encrypt(newPassword, secret);
+
+  const conf = config as ValidConfig
+
+  conf.BITWARDEN_ACCESS_TOKEN = secret;
 
   return "Successfully created new encrypted master key";
 }

@@ -7,13 +7,13 @@ import { fullConfigSchema, initialConfigSchema, type InitialConfig, type ValidCo
 dotenv.config();
 
 async function loadInitialConfig(): Promise<InitialConfig> {
-  return await loadConfig(process.env, initialConfigSchema, () => {
+  return await loadConfig<InitialConfig>(process.env, initialConfigSchema, () => {
     process.exit(1);
   });
 }
 
 async function loadFullConfig(): Promise<ValidConfig> {
-  return await loadConfig(process.env, fullConfigSchema, () => {
+  return await loadConfig<ValidConfig>(process.env, fullConfigSchema, () => {
     process.exit(1);
   });
 }
@@ -23,5 +23,5 @@ const initialConfig = await loadInitialConfig();
 export let config: ValidConfig | InitialConfig = initialConfig;
 
 export const reloadConfig = async () => {
-  config = config.MASTER_KEY ? { ...(await loadFullConfig()), ...config } : config;
+  config = config.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...config } : config;
 };
