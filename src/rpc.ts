@@ -6,7 +6,6 @@ import { logger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { modules } from "./modules";
 import { cryptr } from "./cryptr";
-import { initialConfig } from "./config";
 
 // import { makeId } from "./utils";
 // import { exceptionMiddleware } from "./errors";

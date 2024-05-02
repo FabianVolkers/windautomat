@@ -5,7 +5,7 @@ import { corsWrapper } from "../cors";
 import { logger } from "../logger";
 import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
-import { initialConfig } from "../config";
+import { config } from "../config";
 import { unlockJsonRpcHandler } from "./handlers/unlock.jsonrpc.handler";
 import { router } from "./router";
 import { fileHandler } from "./handlers/file.handler";
@@ -37,6 +37,7 @@ const server = new http.Server(
 
       const handler: RequestHandler | undefined = routingTable[req.url || ""];
       if (handler) {
+        logger.debug(`Handling ${req.url} with ${handler.name}`)
         res = await handler(req, res);
       } else {
         res.statusCode = 404;
@@ -53,7 +54,7 @@ export const startHttpServer = (port: any) => server.listen(port);
 
 export type Handler = (req: Request, pathname: string) => Promise<Response>
 
-export const startUnlockServer = (port: number) => {
+export const startUnlockServer = (port: number = config.PORT) => {
 
   const routes: ["GET"|"POST", RegExp, (req: Request, pathname?: string) => any][] = [
     ["POST", /^\/json-rpc$/, unlockJsonRpcHandler],
@@ -76,7 +77,7 @@ export const startUnlockServer = (port: number) => {
       return new Response("Page not found", {status: 404});
 
     },
-    port: initialConfig.PORT 
+    port: port 
   })
 
   return unlockServer;

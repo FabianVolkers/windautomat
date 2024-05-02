@@ -1,4 +1,4 @@
-import { initialConfig } from "../../config";
+import { config } from "../../config";
 import { logger } from "../../logger";
 import type { IServerParams } from "../../rpc";
 
@@ -11,9 +11,10 @@ export async function unlock(params: { password: string }, serverParams: IServer
     const decrypted = await cryptr.decrypt(password);
 
     if(decrypted){
-        process.env.MASTER_KEY = decrypted;
+        // process.env.MASTER_KEY = decrypted;
+        config.MASTER_KEY = decrypted;
         logger.info("Successfully unlocked master key")
-        initialConfig.UNLOCKED = true;
+        config.UNLOCKED = true;
         return "success"
     } else {
         logger.error("Unable to unlock master key")
@@ -28,7 +29,7 @@ export async function lock(params: {oldPassword?: string, newPassword: string, s
     const {oldPassword, newPassword, secret} = params
 
     // check if secret file exists
-    const masterKeyFile = Bun.file(initialConfig.ENCRYTPED_MASTER_KEY_FILE);
+    const masterKeyFile = Bun.file(config.ENCRYTPED_MASTER_KEY_FILE);
 
     if(await masterKeyFile.exists()){
         // try unlock with oldPassword
