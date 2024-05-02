@@ -1,14 +1,6 @@
-import { send, serve } from "@giesf/micro-slim";
-import http, { IncomingMessage, ServerResponse } from "http";
-
-import { corsWrapper } from "../cors";
 import { logger } from "../logger";
-// import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
-import { optionsRequestHandler } from "./handlers/options.handler";
 import { config } from "../config";
-import { unlockHandler } from "./handlers/unlock.handler";
 import { router } from "./router";
-import { fileHandler } from "./handlers/file.handler";
 
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
