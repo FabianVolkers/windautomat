@@ -14,7 +14,7 @@ import figlet from "figlet";
 // }
 // const opnsense = modules["OPNsense"]
 // const config = await opnsense.loadConfig("opnsense.oer")
-import { initialConfig } from "./config";
+import { config, reloadConfig } from "./config";
 import { startHttpServer, startUnlockServer, } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger } from "./logger";
@@ -23,9 +23,8 @@ import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 
 console.log(figlet.textSync("WindAutomat"));
-console.log(initialConfig)
 
-const PORT = initialConfig.PORT || 8080;
+const PORT = config.PORT || 8080;
 logger.info(`Starting server on port ${PORT}...`);
 
 // client.start().then(() => logger.info("Matrix Client started!"));
@@ -40,14 +39,14 @@ logger.info("Starting unlock server")
 registerUnlock(server);
 const unlockServer = startUnlockServer(PORT);
 
-if(initialConfig.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD){
+if(config.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD){
     await fetch(`http://localhost:${PORT}/json-rpc`, {
         method: "POST",
         body: JSON.stringify({
             "jsonrpc": "2.0",
             "method": "unlock",
             "params": {
-                    "password": initialConfig.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD
+                    "password": config.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD
             },
             "id": 3
         })
@@ -58,7 +57,7 @@ let i = 0
 
 const intervalID = setInterval(() => {
     i ++;
-    if(initialConfig.UNLOCKED){
+    if(config.UNLOCKED){
         // start server with all methods
         logger.info("Starting full server")
         startServer()
@@ -70,6 +69,7 @@ const intervalID = setInterval(() => {
 async function startServer(id: Timer = intervalID){
     clearInterval(id);
     unlockServer.stop(true);
+    await reloadConfig()
     registerMethods(server);
     // register methods
     startHttpServer(PORT);
