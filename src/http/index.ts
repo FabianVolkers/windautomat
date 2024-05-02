@@ -70,10 +70,13 @@ export const startUnlockServer = (port: number = config.PORT) => {
 
         const response = await handler(req, url.pathname)
 
+        logger.info(`${response.status} ${req.method} ${url.pathname}`)
+        
         return response
         
       }
 
+      logger.info(`404 ${req.method} ${url.pathname}`)
       return new Response("Page not found", {status: 404});
 
     },
