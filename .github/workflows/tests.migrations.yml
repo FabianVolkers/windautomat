@@ -39,7 +39,6 @@ jobs:
       - id: check_version_changed
         run: |
           diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
-
           if echo $diff | grep "src/db/migrations/versions/"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo '### Changed Migration Files' >> $GITHUB_STEP_SUMMARY
