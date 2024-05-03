@@ -1,47 +1,39 @@
-import { send, serve } from "@giesf/micro-slim";
-import http, { IncomingMessage, ServerResponse } from "http";
-
-import { corsWrapper } from "../cors";
 import { logger } from "../logger";
-import { jsonRPCHandler } from "./handlers/jsonrpc.handler";
-import { optionsRequestHandler } from "./handlers/options.handler";
+import { config } from "../config";
+import { router } from "./router";
 
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
 
-export type RequestHandler = (req: IncomingMessage, res: ServerResponse<IncomingMessage>) => Promise<ServerResponse<IncomingMessage>>;
+const headers = [
+  ["Access-Control-Allow-Origin", config.CORS_ORIGIN || "*"],
+  ["Access-Control-Allow-Methods", "GET, POST, OPTIONS"]
+];
 
-export type RoutingTable = { [index: string]: RequestHandler };
+export type Handler = (req: Request, pathname: string) => Promise<Response>;
 
-const routingTable: RoutingTable = {
-  // '/metrics': metricsHandler,
-  "/json-rpc": jsonRPCHandler
-};
+export const startHttpServer = (port: number = config.PORT) => {
+  const server = Bun.serve({
+    async fetch(req) {
+      let response: Response;
+      const [url, handler] = router(req);
 
-const server = new http.Server(
-  serve(
-    corsWrapper(async (req: IncomingMessage, res: ServerResponse<IncomingMessage>) => {
-      const requestStartTime = Date.now();
-
-      if (req.method === "OPTIONS") {
-        res = await optionsRequestHandler(req, res);
-        // writeHttpRequestTimer(req, res, requestStartTime);
-        logger.info(`${res.statusCode} ${req.method} ${req.url}`);
-        return;
-      }
-
-      const handler: RequestHandler | undefined = routingTable[req.url || ""];
       if (handler) {
-        res = await handler(req, res);
+        response = await handler(req, url.pathname);
+
+        // writeHttpRequestTimer(req, res, requestStartTime);
       } else {
-        res.statusCode = 404;
-        send(res, res.statusCode, { error: "Not found" });
-        logger.info(`${res.statusCode} ${req.method} ${req.url}`);
+        response = new Response("Page not found", { status: 404 });
       }
 
-      // writeHttpRequestTimer(req, res, requestStartTime);
-    })
-  )
-);
+      headers.forEach(([name, value]) => response.headers.set(name, value));
 
-export const startHttpServer = (port: any) => server.listen(port);
+      logger.info(`${response.status} ${req.method} ${url.pathname}`);
+      // writeHttpRequestTimer(req, res, requestStartTime);
+      return response;
+    },
+    port: port
+  });
+
+  return server;
+};

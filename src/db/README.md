@@ -2,7 +2,9 @@
 
 ```sql
 CREATE USER windautomat;
+
 CREATE DB windautomat;
+
 CREATE SCHEMA AUTHORIZATION windautomat;
 ```
 
@@ -39,9 +41,9 @@ erDiagram
     }
     CONFIG_OPNSENSE {
         deployment_id varchar(36)
-        url varchar 
-        api_key_bitwarden_secret_id varchar 
-        secret_bitwarden_secret_id varchar 
+        url varchar
+        api_key_bitwarden_secret_id varchar
+        secret_bitwarden_secret_id varchar
     }
     DEPLOYMENT ||--|O CONFIG_OPNSENSE: "has config"
     CONFIG_DEBIAN {
