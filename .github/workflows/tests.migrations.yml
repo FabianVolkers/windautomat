@@ -28,7 +28,7 @@ jobs:
         - uses: actions/checkout@v4
         - id: check_version_changed
           run: |
-            diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
+            diff=$(git diff --name-only ${{ env.BASE_REF }} ${{ env.HEAD_REF }})
             migration_changes=$(echo $diff | grep src/db/migrations/versions/)
             if (( $(echo $migration_changes | wc -l) > 0 )); then
               echo "changed=true" >> "$GITHUB_OUTPUT"
