@@ -32,6 +32,7 @@ jobs:
             ref: ${{ env.HEAD_REF }}
         - id: check_version_changed
           run: |
+            git status
             git fetch origin ${{ env.BASE_REF }}
             diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
             migration_changes=$(echo $diff | grep src/db/migrations/versions/)
