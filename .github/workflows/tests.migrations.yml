@@ -40,6 +40,8 @@ jobs:
 
             if echo $diff | grep "src/db/migrations/versions/"; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo '### Changed Migration Files' >> $GITHUB_STEP_SUMMARY
+              echo $(echo $diff | grep "src/db/migrations/versions/") >> $GITHUB_STEP_SUMMARY
             else
               echo "changed=false" >> "$GITHUB_OUTPUT"
             fi
