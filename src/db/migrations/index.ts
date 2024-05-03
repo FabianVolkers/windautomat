@@ -42,7 +42,7 @@ export async function performMigration(direction: MigrationDirection, n: number)
     logger.debug(res);
   } catch (err) {
     logger.error(err, `Error performing migration ${n} ${direction}`);
-    process.exit();
+    process.exit(1);
   }
 }
 
