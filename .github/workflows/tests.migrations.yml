@@ -5,11 +5,12 @@ on:
         paths: 
           - "src/db/migrations/versions/**"
           - ".github/workflows/tests.migrations.yml"
-        branches:
-          - "db/**"
-          - "ci/**"
     pull_request:
-        branches: ["main"]
+        branches: 
+          - "main"
+        paths-ignore:
+          - "src/db/migrations/versions/**"
+          - ".github/workflows/tests.migrations.yml"
 
 env:
     POSTGRES_PASSWORD: windautomat
