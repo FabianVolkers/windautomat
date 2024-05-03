@@ -43,7 +43,7 @@ let i = 0;
 
 const intervalID = setInterval(() => {
   i++;
-  if (config.UNLOCKED) {
+  if (config.BITWARDEN_ACCESS_TOKEN) {
     // start server with all methods
     logger.info("Starting full server");
     startServer();

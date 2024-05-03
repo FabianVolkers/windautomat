@@ -31,7 +31,7 @@ export const server = new JSONRPCServer<IServerParams>({
 });
 
 // server.applyMiddleware(exceptionMiddleware)
-// if(initialConfig.UNLOCKED) {
+// if(initialConfig.BITWARDEN_ACCESS_TOKEN) {
 //   registerMethods(server);
 // } else {
 //   registerUnlock(server);
