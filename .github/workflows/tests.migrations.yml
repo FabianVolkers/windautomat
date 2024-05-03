@@ -2,7 +2,15 @@ name: 🧪 DB Migration Tests
 on:
     workflow_dispatch:
     push:
-        paths: ["src/db/migrations/versions/**"]
+        paths: 
+          - "src/db/migrations/versions/**"
+          - ".github/workflows/tests.migrations.yml"
+    pull_request:
+        branches: 
+          - "main"
+        paths-ignore:
+          - "src/db/migrations/versions/**"
+          - ".github/workflows/tests.migrations.yml"
 
 env:
     POSTGRES_PASSWORD: windautomat
@@ -12,12 +20,36 @@ env:
     MOD_DISABLE_BITWARDEN: YES
     MOD_DISABLE_MATRIX: YES
     LOG_LEVEL: debug
+    BASE_REF: ${{ github.base_ref || 'main' }}
+    HEAD_REF: ${{ github.head_ref || github.ref_name }}
 
 
 jobs:
+    check_files_changed:
+      name: Check for migration changes
+      runs-on: ubuntu-latest
+      outputs:
+        db_version_changed: ${{ steps.check_version_changed.outputs.changed }}
+      steps:
+        - uses: actions/checkout@v4
+          with:
+            fetch-depth: 0
+        - id: check_version_changed
+          run: |
+            diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
+
+            if echo $diff | grep "src/db/migrations/versions/"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo '### Changed Migration Files' >> $GITHUB_STEP_SUMMARY
+              echo $(echo $diff | grep "src/db/migrations/versions/") >> $GITHUB_STEP_SUMMARY
+            else
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+            fi
     bun-test:
       name: Test DB Migrations
       runs-on: ubuntu-latest
+      needs: [ check_files_changed ]
+      if: needs.check_files_changed.outputs.db_version_changed == 'true'
       services:
           postgres:
               image: postgres
