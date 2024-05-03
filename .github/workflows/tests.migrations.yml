@@ -6,7 +6,6 @@ on:
       - "src/db/**.ts"
       - "src/db/**.sql"
       - ".github/workflows/tests.migrations.yml"
-      -
   pull_request:
     branches:
       - "main"
