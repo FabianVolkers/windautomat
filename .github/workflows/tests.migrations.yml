@@ -1,78 +1,81 @@
 name: 🧪 DB Migration Tests
 on:
-    workflow_dispatch:
-    push:
-        paths: 
-          - "src/db/migrations/versions/**"
-          - ".github/workflows/tests.migrations.yml"
-    pull_request:
-        branches: 
-          - "main"
-        paths-ignore:
-          - "src/db/migrations/versions/**"
-          - ".github/workflows/tests.migrations.yml"
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/db/migrations/versions/**"
+      - ".github/workflows/tests.migrations.yml"
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - "!src/db/migrations/versions/**"
+      - "!.github/workflows/tests.migrations.yml"
+
+    paths-ignore:
+      - "src/db/migrations/versions/**"
+      - ".github/workflows/tests.migrations.yml"
 
 env:
-    POSTGRES_PASSWORD: windautomat
-    POSTGRES_USER: windautomat
-    POSTGRES_DATABASE: windautomat
-    POSTGRES_DISABLE_SSL: true
-    MOD_DISABLE_BITWARDEN: YES
-    MOD_DISABLE_MATRIX: YES
-    LOG_LEVEL: debug
-    BASE_REF: ${{ github.base_ref || 'main' }}
-    HEAD_REF: ${{ github.head_ref || github.ref_name }}
-
+  POSTGRES_PASSWORD: windautomat
+  POSTGRES_USER: windautomat
+  POSTGRES_DATABASE: windautomat
+  POSTGRES_DISABLE_SSL: true
+  MOD_DISABLE_BITWARDEN: YES
+  MOD_DISABLE_MATRIX: YES
+  LOG_LEVEL: debug
+  BASE_REF: ${{ github.base_ref || 'main' }}
+  HEAD_REF: ${{ github.head_ref || github.ref_name }}
 
 jobs:
-    check_files_changed:
-      name: Check for migration changes
-      runs-on: ubuntu-latest
-      outputs:
-        db_version_changed: ${{ steps.check_version_changed.outputs.changed }}
-      steps:
-        - uses: actions/checkout@v4
-          with:
-            fetch-depth: 0
-        - id: check_version_changed
-          run: |
-            diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
+  check_files_changed:
+    name: Check for migration changes
+    runs-on: ubuntu-latest
+    outputs:
+      db_version_changed: ${{ steps.check_version_changed.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: check_version_changed
+        run: |
+          diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
 
-            if echo $diff | grep "src/db/migrations/versions/"; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-              echo '### Changed Migration Files' >> $GITHUB_STEP_SUMMARY
-              echo $(echo $diff | grep "src/db/migrations/versions/") >> $GITHUB_STEP_SUMMARY
-            else
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-            fi
-    bun-test:
-      name: Test DB Migrations
-      runs-on: ubuntu-latest
-      needs: [ check_files_changed ]
-      if: needs.check_files_changed.outputs.db_version_changed == 'true'
-      services:
-          postgres:
-              image: postgres
-              env: 
-                POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
-                POSTGRES_DATABASE: ${{ env.POSTGRES_DATABASE }}
-                POSTGRES_USER: ${{ env.POSTGRES_USER }}
-              options: >-
-                  --health-cmd pg_isready
-                  --health-interval 10s
-                  --health-timeout 5s
-                  --health-retries 5
-              ports:
-                  # Maps tcp port 5432 on service container to the host
-                  - 5432:5432
-      steps:
-        - name: Init DB
-          run: |
-            PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
-              --username "${{ env.POSTGRES_USER }}" --no-password \
-              --dbname "${{ env.POSTGRES_DATABASE }}" \
-              -c 'CREATE SCHEMA AUTHORIZATION windautomat;'
-        - uses: actions/checkout@v4
-        - uses: oven-sh/setup-bun@v1
-        - run: bun install
-        - run: bun test src/db #| bun run pino-pretty
+          if echo $diff | grep "src/db/migrations/versions/"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo '### Changed Migration Files' >> $GITHUB_STEP_SUMMARY
+            echo $(echo $diff | grep "src/db/migrations/versions/") >> $GITHUB_STEP_SUMMARY
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+  bun-test:
+    name: Test DB Migrations
+    runs-on: ubuntu-latest
+    needs: [check_files_changed]
+    if: needs.check_files_changed.outputs.db_version_changed == 'true'
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
+          POSTGRES_DATABASE: ${{ env.POSTGRES_DATABASE }}
+          POSTGRES_USER: ${{ env.POSTGRES_USER }}
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          # Maps tcp port 5432 on service container to the host
+          - 5432:5432
+    steps:
+      - name: Init DB
+        run: |
+          PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
+            --username "${{ env.POSTGRES_USER }}" --no-password \
+            --dbname "${{ env.POSTGRES_DATABASE }}" \
+            -c 'CREATE SCHEMA AUTHORIZATION windautomat;'
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v1
+      - run: bun install
+      - run: bun test src/db #| bun run pino-pretty
