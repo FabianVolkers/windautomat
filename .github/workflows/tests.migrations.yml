@@ -2,7 +2,9 @@ name: 🧪 DB Migration Tests
 on:
     workflow_dispatch:
     push:
-        paths: ["src/db/migrations/versions/**"]
+        paths: 
+          - "src/db/migrations/versions/**"
+          - ".github/workflows/tests.migrations.yml"
     pull_request:
         branches: ["main"]
 
