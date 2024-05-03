@@ -14,6 +14,8 @@ env:
     MOD_DISABLE_BITWARDEN: YES
     MOD_DISABLE_MATRIX: YES
     LOG_LEVEL: debug
+    BASE_REF: ${{ github.base_ref || 'main' }}
+    HEAD_REF: ${{ github.head_ref || github.ref_name }}
 
 
 jobs:
@@ -25,7 +27,7 @@ jobs:
       steps:
         - id: check_version_changed
           run: |
-            diff=$(git diff --name-only origin/$GITHUB_BASE_REF origin/$GITHUB_HEAD_REF)
+            diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
             migration_changes=$(echo $diff | grep src/db/migrations/versions/)
             if (( $(echo $migration_changes | wc -l) > 0 )); then
               echo "changed=true" >> "$GITHUB_OUTPUT"
