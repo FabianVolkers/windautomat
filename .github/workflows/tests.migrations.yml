@@ -65,15 +65,14 @@ jobs:
               ports:
                   # Maps tcp port 5432 on service container to the host
                   - 5432:5432
-
-    steps:
-      - name: Init DB
-        run: |
-          PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
-            --username "${{ env.POSTGRES_USER }}" --no-password \
-            --dbname "${{ env.POSTGRES_DATABASE }}" \
-            -c 'CREATE SCHEMA AUTHORIZATION windautomat;'
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v1
-      - run: bun install
-      - run: bun test src/db #| bun run pino-pretty
+      steps:
+        - name: Init DB
+          run: |
+            PGPASSWORD=${{env.POSTGRES_PASSWORD}} psql -v ON_ERROR_STOP=1 --host localhost --port 5432 \
+              --username "${{ env.POSTGRES_USER }}" --no-password \
+              --dbname "${{ env.POSTGRES_DATABASE }}" \
+              -c 'CREATE SCHEMA AUTHORIZATION windautomat;'
+        - uses: actions/checkout@v4
+        - uses: oven-sh/setup-bun@v1
+        - run: bun install
+        - run: bun test src/db #| bun run pino-pretty
