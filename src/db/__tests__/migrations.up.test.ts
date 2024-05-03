@@ -1,8 +1,7 @@
-import { test, expect, afterEach, beforeEach } from "bun:test";
-import { sql } from "../sql";
-import { migrate, performMigration } from "../migrations";
-import postgres from "postgres";
-import { config } from "../../config";
+import { test, expect, afterEach, beforeEach, beforeAll } from "bun:test";
+import { type Sql } from "postgres";
+import { reloadConfig } from "../../config";
+import type { MigrationDirection } from "../migrations";
 
 const migrations: [number, number][] = [
   [2, 2]
@@ -10,6 +9,18 @@ const migrations: [number, number][] = [
   // [1, 4],
   // [1, 5],
 ];
+
+let sql: Sql;
+let migrate: (direction: MigrationDirection, startMigration?: number, endMigration?: number) => Promise<void>;
+let performMigration: (direction: MigrationDirection, n: number) => Promise<void>;
+
+beforeAll(async () => {
+  console.log("Unlocking...");
+  await reloadConfig();
+  sql = (await import("../sql")).sql;
+  migrate = (await import("../migrations")).migrate;
+  performMigration = (await import("../migrations")).performMigration;
+});
 
 beforeEach(async () => {
   console.log("Performing first migration");
