@@ -14,5 +14,6 @@ export const sql = postgres(conf.POSTGRES_URI, {
   password: conf.POSTGRES_PASSWORD ? conf.POSTGRES_PASSWORD : "",
   ssl: conf.POSTGRES_DISABLE_SSL ? false : { rejectUnauthorized: conf.POSTGRES_REJECT_UNAUTHORIZED },
   onnotice: (notice: postgres.Notice) => logger.info(notice.message),
-  debug: process.env.LOG_LEVEL == "debug"
+  debug: process.env.LOG_LEVEL == "debug",
+  connect_timeout: 20
 });
