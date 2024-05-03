@@ -16,6 +16,7 @@ on:
       - "!.github/workflows/tests.migrations.yml"
 
 env:
+  BITWARDEN_ACCESS_TOKEN: supersecret
   POSTGRES_PASSWORD: windautomat
   POSTGRES_USER: windautomat
   POSTGRES_DATABASE: windautomat
