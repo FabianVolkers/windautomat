@@ -13,7 +13,6 @@ export async function unlock(params: { password: string }, serverParams: IServer
     const conf = config as ValidConfig;
     conf.BITWARDEN_ACCESS_TOKEN = decrypted;
     logger.info("Successfully unlocked master key");
-    config.UNLOCKED = true;
     return "success";
   } else {
     logger.error("Unable to unlock master key");
@@ -41,7 +40,6 @@ export async function lock(params: { password: string; secret: string }, serverP
   const conf = config as ValidConfig;
 
   conf.BITWARDEN_ACCESS_TOKEN = secret;
-  conf.UNLOCKED = true;
 
   return "success";
 }
