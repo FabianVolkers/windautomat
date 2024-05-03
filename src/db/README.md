@@ -34,7 +34,6 @@ erDiagram
     DEPLOYMENT {
         id varchar(36)
         application_id varchar(36)
-        operating_system_id varchar(36)
         name string
         version_installed string
         auto_update bool
@@ -56,6 +55,27 @@ erDiagram
         host string
     }
     DEPLOYMENT ||--|O CONFIG_NIXOS: "has config"
-    APPLICATION ||--O{ DEPLOYMENT: "is deployed"
-    OPERATING_SYSTEM ||--O{ DEPLOYMENT: "is deployed"
+    APPLICATION ||--O{ DEPLOYMENT: "is deployed in"
+    OPERATING_SYSTEM ||--O{ MACHINE: "Has Base OS"
+
+    HYPERVISOR {
+        id varchar(36)
+        hostname text
+        proxmox_token_id text
+        proxmox_secret__bitwarden_secret_id text
+    }
+
+    MACHINE {
+        id number
+        type machine_type "baremetal | virtual"
+        operating_system_id varchar(36)
+        hypervisor_id varchar(36) "when machine type is virtual"
+    }
+    MACHINE }O--|| HYPERVISOR: "On"
+    DEPLOYMENT }O--|| MACHINE: "on"
+
+    MIGRATION {
+        id number
+        performed boolean
+    }
 ```
