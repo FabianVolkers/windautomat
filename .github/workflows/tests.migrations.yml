@@ -28,9 +28,11 @@ jobs:
         db_version_changed: ${{ steps.check_version_changed.outputs.changed }}
       steps:
         - uses: actions/checkout@v4
+          with:
+            ref: ${{ env.HEAD_REF }}
         - id: check_version_changed
           run: |
-            git fetch --all
+            git pull origin ${{ env.BASE_REF }}
             diff=$(git diff --name-only origin/${{ env.BASE_REF }} origin/${{ env.HEAD_REF }})
             migration_changes=$(echo $diff | grep src/db/migrations/versions/)
             if (( $(echo $migration_changes | wc -l) > 0 )); then
