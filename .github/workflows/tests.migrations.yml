@@ -49,7 +49,7 @@ jobs:
       name: Test DB Migrations
       runs-on: ubuntu-latest
       needs: [ check_files_changed ]
-      if: needs.check_files_changed.outputs.db_version_changed == 'true' || github.event_name == 'push'
+      if: needs.check_files_changed.outputs.db_version_changed == 'true'
       services:
           postgres:
               image: postgres
