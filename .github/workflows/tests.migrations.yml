@@ -3,13 +3,16 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "src/db/migrations/versions/**"
+      - "src/db/**.ts"
+      - "src/db/**.sql"
       - ".github/workflows/tests.migrations.yml"
+      -
   pull_request:
     branches:
       - "main"
     paths:
-      - "!src/db/migrations/versions/**"
+      - "!src/db/**.ts"
+      - "!src/db/**.sql"
       - "!.github/workflows/tests.migrations.yml"
 
 env:
