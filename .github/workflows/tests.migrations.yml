@@ -26,7 +26,7 @@ env:
 
 jobs:
     check_files_changed:
-      name: Check if src/db/migrations/versions/** changed
+      name: Check for migration changes
       runs-on: ubuntu-latest
       outputs:
         db_version_changed: ${{ steps.check_version_changed.outputs.changed }}
