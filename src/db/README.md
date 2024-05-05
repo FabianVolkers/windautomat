@@ -49,17 +49,13 @@ erDiagram
         secret__bitwarden_secret_id varchar
     }
     DEPLOYMENT ||--|O CONFIG_OPNSENSE: "has config"
-    CONFIG_DEBIAN {
+    CONFIG_UNIVENTION {
         deployment_id varchar(36)
-        host string
+        is_primary boolean
     }
-    DEPLOYMENT ||--|O CONFIG_DEBIAN: "has config"
-    CONFIG_NIXOS {
-        deployment_id varchar(36)
-        host string
-    }
+    DEPLOYMENT ||--|O CONFIG_UNIVENTION: "has config"
+
     APPLICATION ||--|| CONFIG_TABLE: "Has config schema"
-    DEPLOYMENT ||--|O CONFIG_NIXOS: "has config"
     APPLICATION ||--O{ DEPLOYMENT: "is deployed in"
     OPERATING_SYSTEM ||--O{ MACHINE: "Has Base OS"
 
