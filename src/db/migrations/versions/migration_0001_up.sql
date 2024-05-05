@@ -1,43 +1,55 @@
--- CREATE SCHEMA IF NOT EXISTS AUTHORIZATION windautomat;
-DO $$ BEGIN
-    IF to_regtype('windautomat.config_table') IS NULL THEN
-        CREATE TYPE windautomat.config_table AS ENUM ('config_opnsense', 'config_debian', 'config_nixos' );
-    END IF;
-END $$;
+CREATE TABLE windautomat.config_tables (name varchar(32) PRIMARY KEY);
 
--- CREATE TYPE IF NOT EXISTS windautomat.config_table AS ENUM ('config_opnsense', 'config_debian', 'config_nixos' );
-CREATE TABLE IF NOT EXISTS windautomat.services (
-  id VARCHAR(36) PRIMARY KEY,
-  name VARCHAR(80) UNIQUE NOT NULL,
-  version_available TEXT NOT NULL,
-  config_table config_table
+CREATE TABLE windautomat.applications (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
+  name VARCHAR(80),
+  version_available VARCHAR(80),
+  config_table VARCHAR(32) REFERENCES windautomat.config_tables (name),
+  includes_os_upgrade BOOLEAN DEFAULT FALSE
 );
 
-CREATE TABLE IF NOT EXISTS windautomat.instances (
-  id VARCHAR(36) PRIMARY KEY,
-  name VARCHAR(80) UNIQUE NOT NULL,
-  version_installed TEXT NOT NULL,
-  auto_update BOOLEAN NOT NULL DEFAULT FALSE,
-  service_id VARCHAR(36) NOT NULL,
-  FOREIGN KEY (service_id) REFERENCES services (id)
+CREATE TABLE windautomat.operating_systems (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
+  name VARCHAR(36) NOT NULL,
+  version_available VARCHAR(36)
 );
 
-/* Hosted Services */
-CREATE TABLE IF NOT EXISTS windautomat.config_opnsense (
-  instance_id VARCHAR(36) PRIMARY KEY,
-  FOREIGN KEY (instance_id) REFERENCES instances (id),
-  url VARCHAR UNIQUE NOT NULL,
-  bitwarden_secret_api_key VARCHAR(36) UNIQUE NOT NULL,
-  bitwarden_secret_api_secret VARCHAR(36) UNIQUE NOT NULL
+CREATE TABLE windautomat.hypervisors (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
+  FQDN VARCHAR(128) NOT NULL,
+  pve_token_id VARCHAR(64),
+  proxmox_secret__bitwarden_secret_id UUID
 );
 
-/* Operating Systems */
-CREATE TABLE IF NOT EXISTS windautomat.config_debian (
-  instance_id VARCHAR(36) PRIMARY KEY,
-  FOREIGN KEY (instance_id) REFERENCES instances (id)
+CREATE TYPE machine_type AS ENUM('virtual', 'baremetal');
+
+CREATE TABLE windautomat.machines (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
+  type machine_type NOT NULL,
+  operating_system_id UUID REFERENCES windautomat.operating_systems (id),
+  FQDN VARCHAR(128),
+  ssh_private_key__bitwarden_secret_id UUID,
+  ssh_private_key_password__bitwarden_secret_id UUID,
+  sudo_password__bitwarden_secret_id UUID
 );
 
-CREATE TABLE IF NOT EXISTS windautomat.config_nixos (
-  instance_id VARCHAR(36) PRIMARY KEY,
-  FOREIGN KEY (instance_id) REFERENCES instances (id)
+CREATE TABLE windautomat.virtual_machine_details (
+  id INTEGER PRIMARY KEY,
+  hypervisor_id UUID REFERENCES windautomat.hypervisors (id),
+  machine_id UUID REFERENCES windautomat.machines (id)
+);
+
+CREATE TABLE windautomat.deployments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
+  application_id UUID REFERENCES windautomat.applications (id),
+  version_installed VARCHAR(32),
+  auto_update BOOLEAN DEFAULT FALSE,
+  machine_id UUID REFERENCES windautomat.machines (id)
+);
+
+CREATE TABLE windautomat.config_opnsense (
+  deployment_id UUID REFERENCES windautomat.deployments (id),
+  url VARCHAR(128),
+  api_key__bitwarden_secret_id UUID,
+  secret__bitwarden_secret_id UUID
 );
