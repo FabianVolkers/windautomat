@@ -49,6 +49,8 @@ export async function performMigration(direction: MigrationDirection, n: number)
 export async function migrate(direction: MigrationDirection, startMigration: number = 1, endMigration: number = -1) {
   const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
 
+  await sql.file(`${__dirname}/migration_functions.sql`);
+
   if (direction === "up") {
     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
     for (let i = startMigration; i <= lastMigration; i++) {
