@@ -75,6 +75,9 @@ erDiagram
         type machine_type "baremetal | virtual"
         operating_system_id varchar(36)
         FQDN varchar
+        ssh_private_key__bitwarden_secret_id varchar
+        ssh_private_key_password__bitwarden_secret_id varchar
+        sudo_password__bitwarden_secret_id varchar
     }
 
     VIRTUAL_MACHINE_DETAILS {
