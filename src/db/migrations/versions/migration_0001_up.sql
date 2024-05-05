@@ -18,7 +18,8 @@ CREATE TABLE windautomat.hypervisors (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
   FQDN VARCHAR(128) NOT NULL,
   pve_token_id VARCHAR(64),
-  proxmox_secret__bitwarden_secret_id UUID
+  pve_secret__bitwarden_secret_id UUID,
+  pve_backup_storage VARCHAR(128)
 );
 
 CREATE TYPE machine_type AS ENUM('virtual', 'baremetal');
