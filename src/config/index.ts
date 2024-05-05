@@ -4,7 +4,12 @@ import * as process from "process";
 import { loadConfig } from "./config.loader";
 import { fullConfigSchema, initialConfigSchema, type InitialConfig, type ValidConfig } from "./config.schema";
 
-dotenv.config();
+let initialConfig: InitialConfig;
+export let config: ValidConfig | InitialConfig;
+
+export const reloadConfig = async () => {
+  config = config.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...config } : config;
+};
 
 async function loadInitialConfig(): Promise<InitialConfig> {
   return await loadConfig<InitialConfig>(process.env, initialConfigSchema, () => {
@@ -18,10 +23,12 @@ async function loadFullConfig(): Promise<ValidConfig> {
   });
 }
 
-const initialConfig = await loadInitialConfig();
+async function main() {
+  dotenv.config();
 
-export let config: ValidConfig | InitialConfig = initialConfig;
+  initialConfig = await loadInitialConfig();
+  config = initialConfig;
+  config = initialConfig.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...initialConfig } : initialConfig;
+}
 
-export const reloadConfig = async () => {
-  config = config.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...config } : config;
-};
+main();
