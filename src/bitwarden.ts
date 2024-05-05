@@ -17,14 +17,6 @@ const accessToken = config.BITWARDEN_ACCESS_TOKEN as string;
 
 const client = new BitwardenClient(settings);
 
-if (isFeatureEnabled(featureName)) {
-  // Authenticating using a service accounts access token
-  const result = await client.loginWithAccessToken(accessToken);
-  if (!result.success) {
-    throw Error("Authentication failed");
-  }
-}
-
 // List secrets
 //const secrets = await client.secrets().list(process.env.BITWARDEN_ORGANISATION_ID as string);
 //console.log(secrets.data)
