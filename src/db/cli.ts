@@ -1,7 +1,7 @@
 import { $ } from "bun";
 import { parseArgs } from "util";
 
-const supportedCommands = ["migrate"];
+const supportedCommands = ["migrate", "drop"];
 
 async function main() {
   const { values, positionals } = parseArgs({

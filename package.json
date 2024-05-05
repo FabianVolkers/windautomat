@@ -8,6 +8,7 @@
     "format:latex": "latexindent  -w -y=defaultIndent: '    ' -m -l latexindent.yaml",
     "matrix:login": "bun run src/integrations/matrix/auth.ts",
     "db:migrate": "bun run src/db/cli.ts migrate",
+    "db:drop": "bun run src/db/cli.ts drop",
     "db:generate-schema": "bun run pg_dump windautomat --schema-only > ",
     "compile": "bun build --compile --sourcemap --target=bun-darwin-arm64 src/index.ts --outfile windautomat-darwin-arm64",
     "bundle": "bun build --sourcemap --target bun src/index.ts --outdir dist",
