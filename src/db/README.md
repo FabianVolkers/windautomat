@@ -45,8 +45,8 @@ erDiagram
     CONFIG_OPNSENSE {
         deployment_id varchar(36)
         url varchar
-        api_key_bitwarden_secret_id varchar
-        secret_bitwarden_secret_id varchar
+        api_key__bitwarden_secret_id varchar
+        secret__bitwarden_secret_id varchar
     }
     DEPLOYMENT ||--|O CONFIG_OPNSENSE: "has config"
     CONFIG_DEBIAN {
