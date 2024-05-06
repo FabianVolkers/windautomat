@@ -9,7 +9,7 @@
     "matrix:login": "bun run src/integrations/matrix/auth.ts",
     "db:migrate": "bun run src/db/cli.ts migrate",
     "db:generate-schema": "bun run pg_dump windautomat --schema-only > ",
-    "build": "bun build --compile --sourcemap --target=bun-darwin-arm64 src/index.ts --outfile windautomat-darwin-arm64",
+    "compile": "bun build --compile --sourcemap --target=bun-darwin-arm64 src/index.ts --outfile windautomat-darwin-arm64",
     "bundle": "bun build --sourcemap --target bun src/index.ts --outdir dist"
   },
   "devDependencies": {
