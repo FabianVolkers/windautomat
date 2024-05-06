@@ -40,8 +40,6 @@ export async function registerRoutes() {
   routes?.forEach((route) => registerRoute(route));
 }
 
-registerRoutes();
-
 export function router(req: Request, routes = enabledRoutes): [URL, Handler] {
   const url = new URL(req.url);
   const [[, , handler]] = routes.filter(([method, route]) => req.method === method && route.test(url.pathname));

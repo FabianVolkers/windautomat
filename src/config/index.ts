@@ -11,10 +11,13 @@ export const reloadConfig = async () => {
   config = config.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...config } : config;
 };
 
-async function loadInitialConfig(): Promise<InitialConfig> {
-  return await loadConfig<InitialConfig>(process.env, initialConfigSchema, () => {
+export async function loadInitialConfig(): Promise<void> {
+  initialConfig = await loadConfig<InitialConfig>(process.env, initialConfigSchema, () => {
     process.exit(1);
   });
+  console.log("LOADED INITIAL CONFIG");
+  config = initialConfig;
+  config = initialConfig.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...initialConfig } : initialConfig;
 }
 
 async function loadFullConfig(): Promise<ValidConfig> {
@@ -22,13 +25,3 @@ async function loadFullConfig(): Promise<ValidConfig> {
     process.exit(1);
   });
 }
-
-async function main() {
-  dotenv.config();
-
-  initialConfig = await loadInitialConfig();
-  config = initialConfig;
-  config = initialConfig.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...initialConfig } : initialConfig;
-}
-
-main();
