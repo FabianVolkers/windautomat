@@ -5,14 +5,19 @@ import { router } from "./router";
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
 
-const headers = [
-  ["Access-Control-Allow-Origin", config.CORS_ORIGIN || "*"],
-  ["Access-Control-Allow-Methods", "GET, POST, OPTIONS"]
-];
+let headers: [string, string][] = [];
+
+function setHeaders() {
+  headers = [
+    ["Access-Control-Allow-Origin", config.CORS_ORIGIN || "*"],
+    ["Access-Control-Allow-Methods", "GET, POST, OPTIONS"]
+  ];
+}
 
 export type Handler = (req: Request, pathname: string) => Promise<Response>;
 
 export const startHttpServer = (port: number = config.PORT) => {
+  setHeaders();
   const server = Bun.serve({
     async fetch(req) {
       let response: Response;
