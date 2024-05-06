@@ -1,5 +1,3 @@
-import figlet from "figlet";
-
 import { config, loadInitialConfig, reloadConfig } from "./config";
 import { startHttpServer } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
@@ -31,8 +29,6 @@ async function startServer(id: Timer = intervalID) {
 async function main() {
   await loadInitialConfig();
   PORT = config.PORT || 8080;
-
-  console.log(figlet.textSync("WindAutomat"));
 
   // client.start().then(() => logger.info("Matrix Client started!"));
 
