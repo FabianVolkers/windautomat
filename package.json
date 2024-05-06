@@ -8,7 +8,8 @@
     "format:latex": "latexindent  -w -y=defaultIndent: '    ' -m -l latexindent.yaml",
     "matrix:login": "bun run src/integrations/matrix/auth.ts",
     "db:migrate": "bun run src/db/cli.ts migrate",
-    "db:generate-schema": "bun run pg_dump windautomat --schema-only > "
+    "db:generate-schema": "bun run pg_dump windautomat --schema-only > ",
+    "build": "bun build --compile --sourcemap --target=bun-darwin-arm64 src/index.ts --outfile windautomat-darwin-arm64"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
