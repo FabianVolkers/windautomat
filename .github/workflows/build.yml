@@ -1,0 +1,26 @@
+name: 🏗️ Bun Build
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/build.yml"]
+  pull_request:
+    branches: main
+    paths:
+      - "!.github/workflows/build.yml"
+jobs:
+  build:
+    name: Bun Build
+    runs-on: ubuntu-latest
+    steps:
+      # ...
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v1
+
+      # run any `bun` or `bunx` command
+      - run: bun install
+      - run: bun build --compile --sourcemap ${{ github.workspace }}/src/index.ts --outfile ${{ github.workspace }}/windautomat
+      - uses: actions/upload-artifact@v4
+        id: upload-artifact
+        with:
+          name: windautomat
+          path: ${{ github.workspace }}/windautomat
