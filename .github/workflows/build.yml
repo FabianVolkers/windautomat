@@ -1,4 +1,4 @@
-name: 🏗️ Bun Build
+name: 🏗️ Build & ⛵ Ship
 on:
   workflow_dispatch:
   push:
@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    name: Bun Build
+    name: 🏗️ Bun Build
     strategy:
       matrix:
         arch: [x64, arm64]
@@ -35,8 +35,8 @@ jobs:
           path: ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}*
 
   release:
-    name: Release Version
-    if: # startsWith(github.ref, 'refs/tags/v') || github.event_name == "workflow_dispatch"
+    name: ⛵ Create Release
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -45,13 +45,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: windautomat-linux-x64
-      # - id: bun-create-release
-      #   run: |
-      #     bun run scripts/createRelease.ts >> $GITHUB_OUTPUT
-      #   env:
-      #     REF_NAME: github.ref_name
-      #     GITHUB_TOKEN: github.token
-      #     GITHUB_REPOSITORY: github.repository
       - id: create-release
         run: |
           response=$(curl -L \
@@ -70,5 +63,5 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             -H "Content-Type: application/octet-stream" \
-            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ steps.create-release.outputs.release_id }}/assets?name=windautomat-linux-x64-${{ github.ref_name }}" \
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ steps.create-release.outputs.release_id }}/assets?name=windautomat-linux-x64-${{ github.ref_name }}.zip" \
             --data-binary "@${{ github.workspace }}/windautomat-linux-x64"
