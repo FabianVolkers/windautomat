@@ -32,3 +32,31 @@ jobs:
         with:
           name: windautomat-${{matrix.os}}-${{matrix.arch}}
           path: ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}*
+
+  release:
+    name: Release Version
+    if: # startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: windautomat-linux-x64
+      - id: bun-create-release
+        run: |
+          bun run scripts/createRelease.ts >> $GITHUB_OUTPUT
+        env:
+          REF_NAME: github.ref_name
+          GITHUB_TOKEN: github.token
+          GITHUB_REPOSITORY: github.repository
+      - id: upload-build-asset
+        run: |
+          curl -L \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "Content-Type: application/octet-stream" \
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ steps.bun-create-release.outputs.RELEASE_ID }}/assets?name=windautomat-linux-x64-${{ github.ref_name }}" \
+            --data-binary "@${{ github.workspace }}/windautomat-linux-x64"
