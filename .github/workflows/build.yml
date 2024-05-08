@@ -1,4 +1,4 @@
-name: 🏗️ Bun Build
+name: 🏗️ Build & ⛵ Ship
 on:
   workflow_dispatch:
   push:
@@ -8,16 +8,14 @@ on:
     paths:
       - "**"
       - "!.github/workflows/build.yml"
+
 jobs:
   build:
-    name: Bun Build
+    name: 🏗️ Bun Build
     strategy:
       matrix:
         arch: [x64, arm64]
-        os: [linux, darwin, windows]
-        exclude:
-          - os: windows
-            arch: arm64
+        os: [linux, darwin]
     runs-on: ubuntu-latest
     steps:
       # ...
@@ -27,8 +25,43 @@ jobs:
       # run any `bun` or `bunx` command
       - run: bun install
       - run: bun build --compile --sourcemap --target=bun-${{matrix.os}}-${{matrix.arch}} ${{ github.workspace }}/src/index.ts --outfile ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}
+      - run: tar -czf windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz -C ${{ github.workspace }} windautomat-${{matrix.os}}-${{matrix.arch}}
       - uses: actions/upload-artifact@v4
         id: upload-artifact
         with:
-          name: windautomat-${{matrix.os}}-${{matrix.arch}}
-          path: ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}*
+          name: windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz
+          path: ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz
+
+  release:
+    name: ⛵ Create Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windautomat-linux-x64.tar.gz
+      - run: mv ${{ github.workspace }}/windautomat-linux-x64.tar.gz ${{ github.workspace }}/windautomat-linux-x64-${{ github.ref_name }}.tar.gz
+      - id: create-release
+        run: |
+          response=$(curl -L \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/${{ github.repository }}/releases \
+            -d '{"tag_name":"${{ github.ref_name }}","name":"${{ github.ref_name }}","draft":true,"generate_release_notes":true}')
+          echo "release_id=$(echo $response | jq .id)" >> "$GITHUB_OUTPUT"
+          printf "### 🚀 Shipped new release\n\n $(echo $response | jq .html_url)" >> $GITHUB_STEP_SUMMARY
+      - id: upload-build-asset
+        run: |
+          curl -L \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "Content-Type: application/octet-stream" \
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ steps.create-release.outputs.release_id }}/assets?name=windautomat-linux-x64-${{ github.ref_name }}.tar.gz" \
+            --data-binary "@${{ github.workspace }}/windautomat-linux-x64-${{ github.ref_name }}.tar.gz"

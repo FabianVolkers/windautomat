@@ -1,0 +1,17 @@
+name: 🚀 Deploy
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: 🚀 Deploy to Test Instance
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v1
+      # Run deploy script
+      - run: bun run deploy --user github-actions-runner --target ${{ env.TARGET_SERVER }} --version ${{ env.VERSION }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_SERVER: "10.25.10.62"
+          VERSION: "latest"
