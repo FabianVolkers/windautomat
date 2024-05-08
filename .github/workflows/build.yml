@@ -15,10 +15,7 @@ jobs:
     strategy:
       matrix:
         arch: [x64, arm64]
-        os: [linux, darwin, windows]
-        exclude:
-          - os: windows
-            arch: arm64
+        os: [linux, darwin]
     runs-on: ubuntu-latest
     steps:
       # ...
@@ -28,11 +25,12 @@ jobs:
       # run any `bun` or `bunx` command
       - run: bun install
       - run: bun build --compile --sourcemap --target=bun-${{matrix.os}}-${{matrix.arch}} ${{ github.workspace }}/src/index.ts --outfile ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}
+      - run: tar -czf ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}
       - uses: actions/upload-artifact@v4
         id: upload-artifact
         with:
-          name: windautomat-${{matrix.os}}-${{matrix.arch}}
-          path: ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}*
+          name: windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz
+          path: ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz
 
   release:
     name: ⛵ Create Release
@@ -44,7 +42,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: windautomat-linux-x64
+          name: windautomat-linux-x64.tar.gz
       - id: create-release
         run: |
           response=$(curl -L \
@@ -64,5 +62,5 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             -H "Content-Type: application/octet-stream" \
-            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ steps.create-release.outputs.release_id }}/assets?name=windautomat-linux-x64-${{ github.ref_name }}.zip" \
-            --data-binary "@${{ github.workspace }}/windautomat-linux-x64"
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ steps.create-release.outputs.release_id }}/assets?name=windautomat-linux-x64-${{ github.ref_name }}.tar.gz" \
+            --data-binary "@${{ github.workspace }}/windautomat-linux-x64.tar.gz"
