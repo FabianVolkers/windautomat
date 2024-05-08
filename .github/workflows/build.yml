@@ -25,7 +25,7 @@ jobs:
       # run any `bun` or `bunx` command
       - run: bun install
       - run: bun build --compile --sourcemap --target=bun-${{matrix.os}}-${{matrix.arch}} ${{ github.workspace }}/src/index.ts --outfile ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}
-      - run: tar -czf ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}
+      - run: tar -czf windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz -C ${{ github.workspace }} windautomat-${{matrix.os}}-${{matrix.arch}}
       - uses: actions/upload-artifact@v4
         id: upload-artifact
         with:
