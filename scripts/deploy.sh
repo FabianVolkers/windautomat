@@ -71,7 +71,10 @@ asset=$(curl -fL \
 
 asset_url=$(echo $asset | jq -r .url)
 
-# if [ -eq ]
+if [[ -z $asset_url ]]; then
+    echo "Asset url not found, exiting" 
+    exit 1
+fi
 
 printf "\nDownloading windautomat binary from $asset_url\n"
 curl -fL \
