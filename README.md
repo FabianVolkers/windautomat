@@ -48,3 +48,19 @@ To fix change into the `node_modules/@matrix-org/matrix-sdk-crypto-nodejs` direc
 # Docs
 
 Docs written in latex can be formatted using `bun run format:latex $FILENAME`.
+
+## Actions
+
+### Deploy
+
+#### Running manually
+
+`bun run deploy --user github-actions-runner --target 10.25.10.62`
+
+configure passwordless sudo
+`sudo visudo`
+
+```
+github-actions-runner ALL=(ALL) NOPASSWD: ALL
+Defaults verifypw = any
+```
