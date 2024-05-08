@@ -1,10 +1,10 @@
-name: Deploy
+name: 🚀 Deploy
 on:
   workflow_dispatch:
 
 jobs:
   deploy:
-    name: 🚀 Deploy
+    name: 🚀 Deploy to Test Instance
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
