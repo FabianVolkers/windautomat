@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { schemaExtensions } from "../zodSchemaExtensions";
 
 export const applicationSchema = z.object({
   id: z.string().uuid(),
   name: z.string().max(80),
-  version_available: z.string().regex(/^v\d+\.\d+\.\d+/),
+  version_available: schemaExtensions.semver,
   config_table: z.string(), // TODO: change to enum from config_tables
   includes_os_upgrade: z.boolean().default(false)
 });
