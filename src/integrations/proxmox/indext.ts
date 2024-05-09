@@ -91,7 +91,7 @@ export async function restoreBackup(backupUUID: string, vmid: number, pve: Hyper
   const [backupVolId, vmType] = await getBackup(backupUUID, vmid, pve);
 
   const requestParams = {
-    vmid: "301",
+    vmid: `${vmid}`,
     force: 1,
     storage: pve.pve_storage_pool,
     ostemplate: backupVolId,
