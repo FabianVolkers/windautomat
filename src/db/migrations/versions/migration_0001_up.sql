@@ -17,6 +17,7 @@ CREATE TABLE windautomat.operating_systems (
 CREATE TABLE windautomat.hypervisors (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
   FQDN VARCHAR(128) NOT NULL,
+  node_name VARCHAR(128) NOT NULL,
   pve_token_id VARCHAR(64),
   pve_secret__bitwarden_secret_id UUID,
   pve_backup_storage VARCHAR(128)
