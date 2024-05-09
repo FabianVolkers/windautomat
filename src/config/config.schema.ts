@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const secrets = ["POSTGRES_URI", "MATRIX_ACCESS_TOKEN"];
+export const secrets = ["POSTGRES_URI", "MATRIX_ACCESS_TOKEN", "POSTGRES_PASSWORD", "POSTGRES_URI"];
 
 // configSchema.shape.MATRIX_ACCESS_TOKEN, configSchema.shape.POSTGRES_URI
 
