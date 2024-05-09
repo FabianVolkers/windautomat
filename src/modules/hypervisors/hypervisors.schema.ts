@@ -1,13 +1,25 @@
 import { z } from "zod";
 import { schemaExtensions } from "../zodSchemaExtensions";
 
-export const hypervisorSchema = z.object({
+const abstractHypervisorSchema = z.object({
   id: z.string().uuid(),
   fqdn: schemaExtensions.fqdn,
   node_name: z.string().max(128),
-  pve_token_id: z.string().max(64),
-  pve_secret__bitwarden_secret_id: z.string().uuid(),
-  pve_backup_storage: z.string().max(128)
+  pve_backup_storage: z.string().max(128),
+  pve_token_id: z.string().max(64)
 });
 
+export const hypervisorSchemaDB = abstractHypervisorSchema.merge(
+  z.object({
+    pve_secret__bitwarden_secret_id: z.string().uuid()
+  })
+);
+
+export const hypervisorSchema = abstractHypervisorSchema.merge(
+  z.object({
+    pve_secret: z.string().uuid()
+  })
+);
+
+export type HypervisorDB = z.infer<typeof hypervisorSchemaDB>;
 export type Hypervisor = z.infer<typeof hypervisorSchema>;
