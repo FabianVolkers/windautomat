@@ -1,12 +1,12 @@
 import { z } from "zod";
+import { schemaExtensions } from "../zodSchemaExtensions";
 
 export const deploymentSchema = z.object({
-  id: z.string(),
-  application_id: z.string(),
-  operating_system_id: z.string(),
-  name: z.string(),
-  version_installed: z.string(),
-  auto_update: z.boolean().default(false)
+  id: z.string().uuid(),
+  application_id: z.string().uuid(),
+  version_installed: schemaExtensions.semver,
+  auto_update: z.boolean().default(false),
+  machine_id: z.string().uuid()
 });
 
 export type Deployment = z.infer<typeof deploymentSchema>;
