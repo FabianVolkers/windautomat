@@ -20,7 +20,8 @@ CREATE TABLE windautomat.hypervisors (
   node_name VARCHAR(128) NOT NULL,
   pve_token_id VARCHAR(64),
   pve_secret__bitwarden_secret_id UUID,
-  pve_backup_storage VARCHAR(128)
+  pve_backup_storage VARCHAR(128),
+  pve_storage_pool VARCHAR(128)
 );
 
 CREATE TYPE machine_type AS ENUM('virtual', 'baremetal');

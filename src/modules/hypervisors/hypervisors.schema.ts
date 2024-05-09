@@ -6,6 +6,7 @@ const abstractHypervisorSchema = z.object({
   fqdn: schemaExtensions.fqdn,
   node_name: z.string().max(128),
   pve_backup_storage: z.string().max(128),
+  pve_storage_pool: z.string().max(128),
   pve_token_id: z.string().max(64)
 });
 

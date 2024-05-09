@@ -65,6 +65,7 @@ erDiagram
         pve_token_id VARCHAR(64)
         pve_secret__bitwarden_secret_id UUID
         pve_backup_storage VARCHAR(128)
+        pve_storage_pool VARCHAR(128)
     }
 
     MACHINE {
