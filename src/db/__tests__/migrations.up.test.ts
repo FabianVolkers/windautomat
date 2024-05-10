@@ -1,6 +1,6 @@
 import { test, expect, afterEach, beforeEach, beforeAll } from "bun:test";
 import { type Sql } from "postgres";
-import { reloadConfig } from "../../config";
+import { loadInitialConfig, reloadConfig } from "../../config";
 import type { MigrationDirection } from "../migrations";
 
 const migrations: [number, number][] = [
@@ -15,6 +15,7 @@ let migrate: (direction: MigrationDirection, startMigration?: number, endMigrati
 let performMigration: (direction: MigrationDirection, n: number) => Promise<void>;
 
 beforeAll(async () => {
+  await loadInitialConfig();
   console.log("Unlocking...");
   await reloadConfig();
   sql = (await import("../sql")).sql;
