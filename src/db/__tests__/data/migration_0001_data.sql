@@ -19,7 +19,8 @@ INSERT INTO
   windautomat.operating_systems
 VALUES
   (
-    '38ec4249-06ff-4ea2-b2e7-b8f867b7c501' 'Debian Bookworm',
+    '38ec4249-06ff-4ea2-b2e7-b8f867b7c501',
+    'Debian Bookworm',
     '12.5.0'
   );
 
@@ -27,7 +28,8 @@ INSERT INTO
   windautomat.hypervisors
 VALUES
   (
-    '5fb5001f-7ada-47ed-83aa-b181c204795c' 'pve-a.windreserve.de',
+    '5fb5001f-7ada-47ed-83aa-b181c204795c',
+    'pve-a.windreserve.de',
     'pve-a',
     'windautomat@pve!windautomat002',
     '2936be08-090a-46c8-b004-b16c009deb83',
