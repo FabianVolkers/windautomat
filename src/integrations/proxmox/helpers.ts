@@ -36,3 +36,13 @@ export async function determineVMType(vmid: number, pve: Hypervisor) {
     return "lxc";
   }
 }
+
+export async function getTaskStatus(upid: string, pve: Hypervisor) {
+  const response: any = await performApiCall("GET", `/tasks/${upid}/status`, pve);
+
+  if (!response) {
+    logger.error(`Could not get task status for task ${upid}`);
+    return;
+  }
+  return response.data;
+}
