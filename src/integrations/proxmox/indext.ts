@@ -1,41 +1,6 @@
 import { logger } from "../../logger";
 import type { Hypervisor } from "../../modules/hypervisors/hypervisors.schema";
-
-async function performApiCall(method: "GET" | "POST", endpoint: string, pve: Hypervisor, requestBody?: any) {
-  logger.debug(`${method} ${endpoint}`);
-  const response = await fetch(`https://${pve.fqdn}:8006/api2/json/nodes/${pve.node_name}${endpoint}`, {
-    method: method,
-    headers: {
-      Authorization: `PVEAPIToken=${pve.pve_token_id}=${pve.pve_secret}`
-    },
-    body: requestBody,
-    tls: { rejectUnauthorized: false }
-  });
-
-  if (response.status >= 400) {
-    logger.error(`${response.status} ${response.statusText}`);
-    response.json().then((data: any) => (data.errors ? logger.error(data.errors) : ""));
-    return;
-  }
-
-  return response.json();
-}
-
-async function isVMType(vmid: number, vmType: "qemu" | "lxc", pve: Hypervisor) {
-  // required permissions: VM.Audit
-
-  const response: any = await performApiCall("GET", `/${vmType}`, pve);
-
-  return response.data.filter((vm: any) => vm.vmid === vmid).length > 0;
-}
-
-async function determineVMType(vmid: number, pve: Hypervisor) {
-  if (await isVMType(vmid, "qemu", pve)) {
-    return "qemu";
-  } else if (await isVMType(vmid, "lxc", pve)) {
-    return "lxc";
-  }
-}
+import { determineVMType, performApiCall } from "./helpers";
 
 export async function createSnapshot(vmid: number, pve: Hypervisor) {
   // required permissions: VM.Snapshot
@@ -83,12 +48,22 @@ async function getBackup(backupUUID: string, vmid: number, pve: Hypervisor) {
   //     return
   // }
 
+  if (!backup) {
+    logger.error(`Could not find backup with id ${backupUUID}`);
+    return [];
+  }
+
   return [backup.volid, backup.subtype];
 }
 
 export async function restoreBackup(backupUUID: string, vmid: number, pve: Hypervisor) {
   // required permissions: Datastore.AllocateSpace /storage/hddpool
   const [backupVolId, vmType] = await getBackup(backupUUID, vmid, pve);
+
+  if (!(backupVolId && vmType)) {
+    logger.error(`Backup ${backupUUID} not found for ${vmid}. Aborting restore`);
+    return;
+  }
 
   const requestParams = {
     vmid: `${vmid}`,
@@ -111,6 +86,10 @@ export async function restoreBackup(backupUUID: string, vmid: number, pve: Hyper
 export async function getTaskStatus(upid: string, pve: Hypervisor) {
   const response: any = await performApiCall("GET", `/tasks/${upid}/status`, pve);
 
+  if (!response) {
+    logger.error(`Could not get task status for task ${upid}`);
+    return;
+  }
   return response.data;
 }
 
