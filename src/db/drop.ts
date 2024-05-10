@@ -1,6 +1,5 @@
 import { parseArgs } from "util";
-
-import { sql } from "./sql";
+import { loadInitialConfig, reloadConfig } from "../config";
 
 const { values, positionals } = parseArgs({
   args: Bun.argv,
@@ -17,6 +16,10 @@ const { values, positionals } = parseArgs({
 });
 
 const { start, end } = values;
+
+await loadInitialConfig();
+await reloadConfig();
+const { sql } = await import("./sql");
 
 // drop all tables in db
 console.log("Dropping all tables");
