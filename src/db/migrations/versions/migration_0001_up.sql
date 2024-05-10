@@ -51,8 +51,9 @@ CREATE TABLE windautomat.deployments (
 );
 
 CREATE TABLE windautomat.config_opnsense (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
   deployment_id UUID REFERENCES windautomat.deployments (id),
   url VARCHAR(128),
   api_key__bitwarden_secret_id UUID,
-  secret__bitwarden_secret_id UUID
+  api_secret__bitwarden_secret_id UUID
 );
