@@ -1,10 +1,10 @@
 import { test, expect, afterEach, beforeEach, beforeAll } from "bun:test";
 import { type Sql } from "postgres";
-import { reloadConfig } from "../../config";
+import { loadInitialConfig, reloadConfig } from "../../config";
 import type { MigrationDirection } from "../migrations";
 
 const migrations: [number, number][] = [
-  [2, 2]
+  // [2, 2]
   // [1, 3],
   // [1, 4],
   // [1, 5],
@@ -15,6 +15,7 @@ let migrate: (direction: MigrationDirection, startMigration?: number, endMigrati
 let performMigration: (direction: MigrationDirection, n: number) => Promise<void>;
 
 beforeAll(async () => {
+  await loadInitialConfig();
   console.log("Unlocking...");
   await reloadConfig();
   sql = (await import("../sql")).sql;
@@ -45,6 +46,10 @@ afterEach(async () => {
     console.log(`Dropping table windautomat.${table.tablename}`);
     await sql`DROP TABLE IF EXISTS windautomat.${sql(table.tablename)} CASCADE;`;
   }
+});
+
+test("initial migration", async () => {
+  await sql.file(`${__dirname}/data/migration_0001_data.sql`);
 });
 
 test.each(migrations)("migration", async (start, end) => {

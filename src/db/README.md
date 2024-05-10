@@ -20,42 +20,86 @@ title: WindAutomat Schema
 ---
 erDiagram
     APPLICATION {
-        id varchar(36)
-        name string
-        version_available string
-        config_table config_table
-        includes_os_upgrade bool
+        id UUID "DEFAULT gen_random_uuid ()"
+        name VARCHAR(80)
+        version_available VARCHAR(80)
+        config_table VARCHAR(32) "REFERENCES config_tables(name)"
+        includes_os_upgrade BOOLEAN "DEFAULT false"
+    }
+    CONFIG_TABLE {
+        name VARCHAR(32)
     }
     OPERATING_SYSTEM {
-        id varchar(36)
-        name string
-        version_available string
+        id UUID "DEFAULT gen_random_uuid ()"
+        name VARCHAR(36) "NOT NULL"
+        version_available VARCHAR(36)
     }
     DEPLOYMENT {
-        id varchar(36)
-        application_id varchar(36)
-        operating_system_id varchar(36)
-        name string
-        version_installed string
-        auto_update bool
+        id UUID "DEFAULT gen_random_uuid ()"
+        application_id UUID "REFERENCES applications(id)"
+        version_installed VARCHAR(32)
+        auto_update BOOLEAN "DEFAULT false"
+        machine_id UUID "REFERENCES machines(id)"
     }
     CONFIG_OPNSENSE {
-        deployment_id varchar(36)
-        url varchar
-        api_key_bitwarden_secret_id varchar
-        secret_bitwarden_secret_id varchar
+        deployment_id UUID "REFERENCES deployments(id)"
+        url VARCHAR(128)
+        api_key__bitwarden_secret_id UUID
+        secret__bitwarden_secret_id UUID
     }
     DEPLOYMENT ||--|O CONFIG_OPNSENSE: "has config"
-    CONFIG_DEBIAN {
+    CONFIG_UNIVENTION {
         deployment_id varchar(36)
-        host string
+        is_primary boolean
     }
-    DEPLOYMENT ||--|O CONFIG_DEBIAN: "has config"
-    CONFIG_NIXOS {
-        deployment_id varchar(36)
-        host string
+    DEPLOYMENT ||--|O CONFIG_UNIVENTION: "has config"
+
+    APPLICATION ||--|| CONFIG_TABLE: "Has config schema"
+    APPLICATION ||--O{ DEPLOYMENT: "is deployed in"
+    OPERATING_SYSTEM ||--O{ MACHINE: "Has Base OS"
+
+    HYPERVISOR {
+        id UUID "DEFAULT gen_random_uuid ()"
+        FQDN VARCHAR(128) "NOT NULL"
+        node_name VARCHAR(128)
+        pve_token_id VARCHAR(64)
+        pve_secret__bitwarden_secret_id UUID
+        pve_backup_storage VARCHAR(128)
+        pve_storage_pool VARCHAR(128)
     }
-    DEPLOYMENT ||--|O CONFIG_NIXOS: "has config"
-    APPLICATION ||--O{ DEPLOYMENT: "is deployed"
-    OPERATING_SYSTEM ||--O{ DEPLOYMENT: "is deployed"
+
+    MACHINE {
+        id UUID "DEFAULT gen_random_uuid (),"
+        type machine_type "baremetal | virtual"
+        operating_system_id UUID "REFERENCES operating_systems(id)"
+        FQDN VARCHAR(128)
+        ssh_private_key__bitwarden_secret_id UUID
+        ssh_private_key_password__bitwarden_secret_id UUID
+        sudo_password__bitwarden_secret_id UUID
+    }
+
+    VIRTUAL_MACHINE_DETAILS {
+        id INTEGER "proxmox vm id"
+        hypervisor_id UUID "REFERENCES hypervisors(id)"
+        machine_id UUID "REFERENCES machines(id)"
+    }
+
+    MACHINE ||--|| VIRTUAL_MACHINE_DETAILS: "Is"
+
+    VIRTUAL_MACHINE_DETAILS }O--|| HYPERVISOR: "On"
+    DEPLOYMENT }O--|| MACHINE: "on"
+
+    MIGRATION {
+        id number
+        performed boolean
+    }
+```
+
+## Views
+
+Deployment view showing machine details
+
+```sql
+SELECT machine_id from DEPLOYMENTS where id=$INPUT AS machine_id;
+SELECT * from VIRTUAL_MACHINES WHERE machine_id=machine_id;
 ```

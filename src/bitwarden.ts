@@ -29,7 +29,8 @@ export const getSecret = async (secretId: string) => {
   if (isFeatureEnabled(featureName)) {
     return await client.secrets().get(secretId);
   }
-  return secretId;
+
+  return Bun.env[secretId];
 };
 
 async function main() {
