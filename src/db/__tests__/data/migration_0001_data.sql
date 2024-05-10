@@ -8,7 +8,8 @@ INSERT INTO
   windautomat.applications
 VALUES
   (
-    '198be6e8-8dd3-4b15-b755-8f7aff1cef3e' 'opnsense',
+    '198be6e8-8dd3-4b15-b755-8f7aff1cef3e',
+    'opnsense',
     '24.1.6',
     'config_opnsense',
     TRUE
