@@ -24,7 +24,11 @@ CREATE TABLE windautomat.hypervisors (
   pve_storage_pool VARCHAR(128)
 );
 
-CREATE TYPE machine_type AS ENUM('virtual', 'baremetal');
+DO $$ BEGIN
+    IF to_regtype('windautomat.machine_type') IS NULL THEN
+    CREATE TYPE machine_type AS ENUM('virtual', 'baremetal');
+    END IF;
+END $$;
 
 CREATE TABLE windautomat.machines (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid (),

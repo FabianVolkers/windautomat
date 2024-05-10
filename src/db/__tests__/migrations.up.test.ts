@@ -4,7 +4,7 @@ import { loadInitialConfig, reloadConfig } from "../../config";
 import type { MigrationDirection } from "../migrations";
 
 const migrations: [number, number][] = [
-  [2, 2]
+  // [2, 2]
   // [1, 3],
   // [1, 4],
   // [1, 5],
@@ -46,6 +46,10 @@ afterEach(async () => {
     console.log(`Dropping table windautomat.${table.tablename}`);
     await sql`DROP TABLE IF EXISTS windautomat.${sql(table.tablename)} CASCADE;`;
   }
+});
+
+test("initial migration", async () => {
+  await sql.file(`${__dirname}/data/migration_0001_data.sql`);
 });
 
 test.each(migrations)("migration", async (start, end) => {

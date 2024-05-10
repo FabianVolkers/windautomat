@@ -1,8 +1,8 @@
 INSERT INTO
   windautomat.config_tables
 VALUES
-  (config_opnsense),
-  (config_univention);
+  ('config_opnsense'),
+  ('config_univention');
 
 INSERT INTO
   windautomat.applications
