@@ -1,18 +1,27 @@
 import { $ } from "bun";
 import type { Machine } from "../../machines/machines.schema";
 import { logger } from "../../../logger";
-import { getSecret } from "../../../bitwarden";
 
 function privateKeyFileName(machineId: string) {
   return `/tmp/${machineId}.privkey`;
 }
 
 async function createPrivateKeyFile(machine: Machine) {
-  const privkey = (await getSecret(machine.ssh_private_key__bitwarden_secret_id)) as string;
+  const { getSecret } = await import("../../../bitwarden");
 
-  const privkeyFile = Bun.file(privateKeyFileName(machine.id));
+  logger.debug(`Getting private key for machine ${machine.id} from bitwarden`);
+  let privateKey = (await getSecret(machine.ssh_private_key__bitwarden_secret_id)) as string;
 
-  await Bun.write(privateKeyFileName(machine.id), privkey);
+  if (!privateKey.endsWith("\n")) privateKey = privateKey + "\n";
+
+  const filename = privateKeyFileName(machine.id);
+
+  await $`touch ${filename} && chmod 0600 ${filename}`;
+  await Bun.write(filename, privateKey);
+
+  if (await Bun.file(filename).exists()) {
+    logger.debug(`Wrote private key from bitwarden to ${filename}`);
+  }
 }
 
 export async function sendCommandOverSsh(machine: Machine, command: string, screenSession?: string) {
@@ -24,11 +33,11 @@ export async function sendCommandOverSsh(machine: Machine, command: string, scre
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
-    logger.info(`Not private key found for machine ${machine.id}`);
+    logger.info(`No private key found for machine ${machine.id}`);
     await createPrivateKeyFile(machine);
   }
 
-  await $`ssh -i ${privateKeyFile} windautomat@${machine.fqdn} \
+  await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
         screen ${screenSession ? "-x" : "-S"} ${session} "${command}"`;
 
   return session;
