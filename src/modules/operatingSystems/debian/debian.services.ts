@@ -24,8 +24,8 @@ async function createPrivateKeyFile(machine: Machine) {
   }
 }
 
-export async function sendCommandOverSsh(machine: Machine, command: string, screenSession?: string) {
-  let session = screenSession;
+export async function sendCommandOverSsh(machine: Machine, args: string[], tmuxSession?: string) {
+  let session = tmuxSession;
   if (!session) {
     session = crypto.randomUUID();
   }
@@ -37,8 +37,14 @@ export async function sendCommandOverSsh(machine: Machine, command: string, scre
     await createPrivateKeyFile(machine);
   }
 
+  if (!tmuxSession) {
+    logger.debug(`Creating new tmux session ${session}`);
+    await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
+            tmux new-session -d -s ${session}`;
+  }
+
   await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
-        screen ${screenSession ? "-x" : "-S"} ${session} "${command}"`;
+    tmux send-keys -t ${session}.0 "${args.join(" Space ")}" ENTER`;
 
   return session;
 }
