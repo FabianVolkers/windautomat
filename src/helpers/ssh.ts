@@ -24,12 +24,26 @@ async function createPrivateKeyFile(machine: Machine) {
   }
 }
 
-export async function sendCommandOverSsh(machine: Machine, args: string[], tmuxSession?: string) {
+export async function sendTmuxCommand(machine: Machine, args: string[] | string, tmuxSession?: string) {
   let session = tmuxSession;
   if (!session) {
     session = crypto.randomUUID();
   }
 
+  if (!tmuxSession) {
+    logger.debug(`Creating new tmux session ${session}`);
+    await sendSshCommand(machine, `tmux new-session -d -s ${session}`);
+  }
+
+  await sendSshCommand(machine, `tmux send-keys -t ${session}.0 "${Array.isArray(args) ? args.join(" ") : args}" ENTER`);
+  // await sendSshCommand(machine, `tmux send-keys -t ${session}.0 "${args.join(" Space ")}" ENTER`)
+
+  logger.debug(`Sent command to tmux session ${session} on ${machine.id}`);
+
+  return session;
+}
+
+export async function sendSshCommand(machine: Machine, args: string[] | string): Promise<string> {
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
@@ -37,14 +51,8 @@ export async function sendCommandOverSsh(machine: Machine, args: string[], tmuxS
     await createPrivateKeyFile(machine);
   }
 
-  if (!tmuxSession) {
-    logger.debug(`Creating new tmux session ${session}`);
-    await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
-            tmux new-session -d -s ${session}`;
-  }
+  const response = await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
+      ${Array.isArray(args) ? args.join(" ") : args}`;
 
-  await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
-    tmux send-keys -t ${session}.0 "${args.join(" Space ")}" ENTER`;
-
-  return session;
+  return response.text();
 }
