@@ -15,7 +15,7 @@
     <div id="terminal"></div>
     <script>
       var term = new Terminal();
-      const socket = new WebSocket(`ws://${window.location.host}/websocket`);
+      const socket = new WebSocket(`ws://${window.location.host}/pty-socket?deployment=123`);
       socket.onmessage = (event) => {
         term.write(event.data);
       };
