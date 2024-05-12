@@ -26,7 +26,7 @@ logger.debug("starting websocket server on port 3000");
 //     }
 // })
 
-const shell = "zsh";
+const shell = "bash";
 
 export const getPtyProcess = (startupCmd?: string) =>
   spawn(

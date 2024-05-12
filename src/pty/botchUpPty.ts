@@ -30,8 +30,10 @@ export function spawn(
   let rows = options.rows;
   subprocess.stdin.write(`stty cols ${+cols}\n`);
   subprocess.stdin.write(`stty rows ${+rows}\n`);
-  if (startupCmd) subprocess.stdin.write(startupCmd);
-  //   subprocess.stdin.write(`stty echo\n`);
+  if (startupCmd) subprocess.stdin.write(`${startupCmd}\n`);
+  subprocess.stdin.flush();
+  // subprocess.stdin.write(`stty echo\n`);
+  // subprocess.stdin.write(`\n`);
   return {
     cols,
     rows,
