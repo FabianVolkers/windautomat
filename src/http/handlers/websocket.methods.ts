@@ -34,7 +34,7 @@ function close(ws: ServerWebSocket) {
   ptyProcess.kill();
 }
 
-export const websocketHandler = {
+export const websocketMethods = {
   open,
   message,
   close

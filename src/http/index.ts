@@ -1,7 +1,7 @@
 import { logger } from "../logger";
 import { config } from "../config";
 import { router } from "./router";
-import { websocketHandler } from "./handlers/websocket.handler";
+import { websocketMethods } from "./handlers/websocket.methods";
 import { machine } from "../modules/operatingSystems/debian";
 import type { Machine } from "../modules/machines/machines.schema";
 
@@ -57,7 +57,7 @@ export const startHttpServer = (port: number = config.PORT) => {
       return response;
     },
     port: port,
-    websocket: websocketHandler
+    websocket: websocketMethods
   });
 
   return server;
