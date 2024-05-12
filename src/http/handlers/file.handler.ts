@@ -1,13 +1,19 @@
 import lock from "../../frontend/lock.html" with { type: "file" };
 import unlock from "../../frontend/unlock.html" with { type: "file" };
 import updatePassword from "../../frontend/update-password.html" with { type: "file" };
+import deploymentPage from "../../frontend/deployment.html" with { type: "file" };
 import styles from "../../frontend/assets/styles.css" with { type: "file" };
 import openSans from "../../frontend/assets/OpenSans-VariableFont_wdth,wght.ttf" with { type: "file" };
+import xtermjs from "../../../node_modules/@xterm/xterm/lib/xterm.js" with { type: "file" };
+import xtermcss from "../../../node_modules/@xterm/xterm/css/xterm.css" with { type: "file" };
 
 const paths: any = {
   "/lock": lock,
   "/unlock": unlock,
   "/update-password": updatePassword,
+  "/deployment": deploymentPage,
+  "/assets/xterm.js": xtermjs,
+  "/assets/xterm.css": xtermcss,
   "/assets/styles.css": styles,
   "/assets/OpenSans-VariableFont_wdth,wght.ttf": openSans
 };
