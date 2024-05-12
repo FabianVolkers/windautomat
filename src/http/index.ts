@@ -4,6 +4,7 @@ import { router } from "./router";
 import { websocketMethods } from "./handlers/websocket.methods";
 import { machine } from "../modules/operatingSystems/debian";
 import type { Machine } from "../modules/machines/machines.schema";
+import type { Server } from "bun";
 
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
@@ -18,37 +19,24 @@ function setHeaders() {
   ];
 }
 
-export type Handler = (req: Request, pathname: string) => Promise<Response>;
+export type Handler = (req: Request, pathname: string, server?: Server) => Promise<Response | undefined>;
 
 export const startHttpServer = (port: number = config.PORT) => {
   setHeaders();
   const server = Bun.serve({
     async fetch(req, server) {
-      const serverUpgrade = () => {
-        const url = new URL(req.url);
-        const deploymentId = url.searchParams.get("deployment");
-        if (!deploymentId) return false;
-        return server.upgrade(req, {
-          data: {
-            deploymentId: deploymentId
-          }
-        });
-      };
-      if (serverUpgrade()) {
-        logger.debug("Upgrading to websocket");
-        socketMachine = machine;
-        return;
-      }
-      let response: Response;
+      let response: Response | undefined;
       const [url, handler] = router(req);
 
       if (handler) {
-        response = await handler(req, url.pathname);
+        response = await handler(req, url.pathname, server);
 
         // writeHttpRequestTimer(req, res, requestStartTime);
       } else {
         response = new Response("Page not found", { status: 404 });
       }
+
+      if (!response) return;
 
       headers.forEach(([name, value]) => response.headers.set(name, value));
 
