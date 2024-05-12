@@ -24,7 +24,17 @@ export const startHttpServer = (port: number = config.PORT) => {
   setHeaders();
   const server = Bun.serve({
     async fetch(req, server) {
-      if (server.upgrade(req)) {
+      const serverUpgrade = () => {
+        const url = new URL(req.url);
+        const deploymentId = url.searchParams.get("deployment");
+        if (!deploymentId) return false;
+        return server.upgrade(req, {
+          data: {
+            deploymentId: deploymentId
+          }
+        });
+      };
+      if (serverUpgrade()) {
         logger.debug("Upgrading to websocket");
         socketMachine = machine;
         return;
