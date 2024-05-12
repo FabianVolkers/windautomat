@@ -7,7 +7,7 @@
 
 export function spawn(
   shell: string,
-  args: [],
+  args: string[],
   options: {
     name?: "xterm-256color";
     cols: number;
@@ -15,7 +15,8 @@ export function spawn(
     cwd?: string | undefined;
     env?: NodeJS.ProcessEnv | undefined;
     encoding?: ConstructorParameters<typeof TextDecoder>[0] | undefined;
-  }
+  },
+  startupCmd?: string
 ) {
   console.log("spawn", shell, args);
   const subprocess = Bun.spawn(["unbuffer", "-p", shell, ...args], {
@@ -29,7 +30,8 @@ export function spawn(
   let rows = options.rows;
   subprocess.stdin.write(`stty cols ${+cols}\n`);
   subprocess.stdin.write(`stty rows ${+rows}\n`);
-  subprocess.stdin.write(`stty echo\n`);
+  if (startupCmd) subprocess.stdin.write(startupCmd);
+  //   subprocess.stdin.write(`stty echo\n`);
   return {
     cols,
     rows,

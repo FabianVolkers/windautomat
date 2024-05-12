@@ -3,12 +3,18 @@ import { logger } from "../../logger";
 // import { ptyProcess } from "../../pty";
 import { spawn } from "../../pty/botchUpPty";
 import { getPtyProcess } from "../../pty";
+import type { Machine } from "../../modules/machines/machines.schema";
+import { socketMachine } from "..";
 
 let ptyProcess: any;
 
+const privateKeyFile = "/tmp/a9b4c396-a5a9-41d9-9db4-b05a5b77b111.privkey";
+const fqdn = "10.25.10.67";
+
 function open(ws: ServerWebSocket) {
   logger.debug("Opened websocket");
-  ptyProcess = getPtyProcess();
+  ptyProcess = getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${fqdn} \
+  -t tmux a -t 6ea7f638-1426-4dd4-bdda-2ecd5740535e `);
   ptyProcess.onData((data: string) => {
     ws.send(data);
   });

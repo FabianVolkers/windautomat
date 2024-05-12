@@ -28,15 +28,20 @@ logger.debug("starting websocket server on port 3000");
 
 const shell = "zsh";
 
-export const getPtyProcess = () =>
-  spawn(shell, [], {
-    //   name: 'xterm-256color',
-    cols: 80,
-    rows: 30,
-    cwd: process.env.HOME,
-    env: process.env,
-    encoding: "utf-8"
-  });
+export const getPtyProcess = (startupCmd?: string) =>
+  spawn(
+    shell,
+    [],
+    {
+      //   name: 'xterm-256color',
+      cols: 80,
+      rows: 30,
+      cwd: process.env.HOME,
+      env: process.env,
+      encoding: "utf-8"
+    },
+    startupCmd
+  );
 
 // ptyProcess.onData((data) => {
 //     sendMessage()
