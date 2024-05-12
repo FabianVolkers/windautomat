@@ -18,7 +18,7 @@ function open(ws: ServerWebSocket<{ deploymentId: string }>) {
   }
   logger.debug(`Opened websocket for deployment ${ws.data.deploymentId}`);
   ptyProcess = getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${fqdn} \
-  -t tmux a -t 6ea7f638-1426-4dd4-bdda-2ecd5740535e `);
+  -t "tmux set -g status off; tmux a -t d3853be6-cb8e-4f03-b38d-199fa912ae4b" `);
   ptyProcess.onData((data: string) => {
     ws.send(data);
   });
