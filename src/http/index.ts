@@ -1,11 +1,15 @@
 import { logger } from "../logger";
 import { config } from "../config";
 import { router } from "./router";
+import { websocketHandler } from "./handlers/websocket.handler";
+import { machine } from "../modules/operatingSystems/debian";
+import type { Machine } from "../modules/machines/machines.schema";
 
 // import { metricsHandler } from "./handlers/metrics.handler";
 // import { writeHttpRequestTimer } from "../metrics";
 
 let headers: [string, string][] = [];
+export let socketMachine: Machine;
 
 function setHeaders() {
   headers = [
@@ -19,7 +23,12 @@ export type Handler = (req: Request, pathname: string) => Promise<Response>;
 export const startHttpServer = (port: number = config.PORT) => {
   setHeaders();
   const server = Bun.serve({
-    async fetch(req) {
+    async fetch(req, server) {
+      if (server.upgrade(req)) {
+        logger.debug("Upgrading to websocket");
+        socketMachine = machine;
+        return;
+      }
       let response: Response;
       const [url, handler] = router(req);
 
@@ -37,7 +46,8 @@ export const startHttpServer = (port: number = config.PORT) => {
       // writeHttpRequestTimer(req, res, requestStartTime);
       return response;
     },
-    port: port
+    port: port,
+    websocket: websocketHandler
   });
 
   return server;
