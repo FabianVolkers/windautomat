@@ -34,7 +34,6 @@
     "dotenv": "^16.4.5",
     "json-rpc-2.0": "^1.7.0",
     "matrix-bot-sdk": "^0.7.1",
-    "node-pty": "^1.0.0",
     "pino": "^8.19.0",
     "postgres": "^3.4.4",
     "prom-client": "^15.1.1",
