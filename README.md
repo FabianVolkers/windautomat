@@ -13,20 +13,34 @@
 # Structure
 
 ```
-integrations    3rd party integrations
-    bitwarden   bitwarden integration
-    matrix      matrix integration
-    proxmox     proxmox integration
+config                  application config
 
-methods         rpc methods
-    config      module config rpc methods
-    instances   instance rpc methods
-    services    module rpc methods
+db
+    migrations          db migrations and logic
 
-modules         os/app modules
-    config      module config
-    methods     module logic
-    services    module dependencies
+frontend                web frontend files
+
+helpers                 helper functions
+
+http                    http server
+
+integrations            3rd party integrations
+    bitwarden           bitwarden integration
+    matrix              matrix integration
+    proxmox             proxmox integration
+
+modules                 os/app modules
+    <module>.config     module config
+    <module>.methods    exposed module rpc methods (calling functions from <module>.logic)
+    <module>.logic      module logic
+    <module>.schema     Db schema and types for module
+    <module>.services   module dependencies
+
+pty                     web console backend
+
+rpc                     rpc logic
+
+types                   global types
 ```
 
 # Development
