@@ -46,8 +46,8 @@ export const startHttpServer = async (port: number = config.PORT) => {
   };
 
   if (config.BITWARDEN_ACCESS_TOKEN) {
-    const { websocketMethods } = await import("./handlers/websocket.methods");
-    serveOptions = { websocket: websocketMethods, ...serveOptions };
+    const { websocketHandler } = await import("./handlers/websocket.handler");
+    serveOptions = { websocket: websocketHandler, ...serveOptions };
   }
   setHeaders();
   const server = Bun.serve(serveOptions);

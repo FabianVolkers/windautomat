@@ -4,7 +4,7 @@ import { logger } from "../logger";
 import { fileHandler } from "./handlers/file.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
 import { redirect } from "./handlers/redirect.handler";
-import { websocketHandler } from "./handlers/websocket.handler";
+import { websocketUpgradeHandler } from "./handlers/websocketUpgrade.handler";
 
 type RouterEntry = ["GET" | "POST" | "OPTIONS", RegExp, Handler];
 
@@ -25,7 +25,7 @@ export async function registerRoutes() {
     const { jsonRPCHandler } = await import("./handlers/jsonrpc.handler");
     routes = [
       ["POST", /\/json-rpc/, jsonRPCHandler],
-      ["GET", /^\/pty-socket$/, websocketHandler],
+      ["GET", /^\/pty-socket$/, websocketUpgradeHandler],
       ["GET", /^\/\S*$/, fileHandler]
     ];
   } else {
