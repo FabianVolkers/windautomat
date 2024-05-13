@@ -1,32 +1,39 @@
 import type { ServerWebSocket } from "bun";
 import { logger } from "../../logger";
-// import { ptyProcess } from "../../pty";
-import { spawn } from "../../pty/botchUpPty";
 import { getPtyProcess } from "../../pty";
-import type { Machine } from "../../modules/machines/machines.schema";
-import { socketMachine } from "..";
+import { getMachineForDeployment } from "../../modules/machines/machines.logic";
+import { sql } from "../../db/sql";
+import { createPrivateKeyFile, privateKeyFileName } from "../../helpers/ssh";
 
 let ptyProcess: any;
 
-const privateKeyFile = "/tmp/a9b4c396-a5a9-41d9-9db4-b05a5b77b111.privkey";
-const fqdn = "10.25.10.67";
-
-function open(ws: ServerWebSocket<{ deploymentId: string }>) {
+async function open(ws: ServerWebSocket<{ deploymentId: string }>) {
   if (!ws.data) {
     ws.send("Needs deployment param");
     return;
   }
+
   logger.debug(`Opened websocket for deployment ${ws.data.deploymentId}`);
-  ptyProcess = getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${fqdn} \
+
+  const machine = await getMachineForDeployment(ws.data.deploymentId, { sql });
+
+  await createPrivateKeyFile(machine);
+
+  logger.info(`Connecting web terminal to machine ${machine.id} at ${machine.fqdn}`);
+  ptyProcess = getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFileName(machine.id)} windautomat@${machine.fqdn} \
   -t "tmux set -g status off; tmux a -t d3853be6-cb8e-4f03-b38d-199fa912ae4b" `);
+
   ptyProcess.onData((data: string) => {
     ws.send(data);
   });
 }
 
 function message(ws: ServerWebSocket, message: string | ArrayBuffer | Uint8Array) {
-  ptyProcess.write(message as string);
-  // ws.send(message)
+  if (!ptyProcess) {
+    logger.info("ptyProcess is not ready");
+  } else {
+    ptyProcess.write(message as string);
+  }
 }
 
 function close(ws: ServerWebSocket) {

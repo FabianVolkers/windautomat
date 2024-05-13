@@ -2,11 +2,11 @@ import { $ } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
 
-function privateKeyFileName(machineId: string) {
+export function privateKeyFileName(machineId: string) {
   return `/tmp/${machineId}.privkey`;
 }
 
-async function createPrivateKeyFile(machine: Machine) {
+export async function createPrivateKeyFile(machine: Machine) {
   const { getSecret } = await import("../bitwarden");
 
   logger.debug(`Getting private key for machine ${machine.id} from bitwarden`);
@@ -36,7 +36,6 @@ export async function sendTmuxCommand(machine: Machine, args: string[] | string,
   }
 
   await sendSshCommand(machine, `tmux send-keys -t ${session}.0 "${Array.isArray(args) ? args.join(" ") : args}" ENTER`);
-  // await sendSshCommand(machine, `tmux send-keys -t ${session}.0 "${args.join(" Space ")}" ENTER`)
 
   logger.debug(`Sent command to tmux session ${session} on ${machine.id}`);
 
