@@ -1,7 +1,6 @@
 import { logger } from "../logger";
 import { config } from "../config";
 import { router } from "./router";
-import { websocketMethods } from "./handlers/websocket.methods";
 import { machine } from "../modules/operatingSystems/debian";
 import type { Machine } from "../modules/machines/machines.schema";
 import type { Server } from "bun";
@@ -21,10 +20,9 @@ function setHeaders() {
 
 export type Handler = (req: Request, pathname: string, server?: Server) => Promise<Response | undefined>;
 
-export const startHttpServer = (port: number = config.PORT) => {
-  setHeaders();
-  const server = Bun.serve({
-    async fetch(req, server) {
+export const startHttpServer = async (port: number = config.PORT) => {
+  let serveOptions: any = {
+    async fetch(req: Request, server: Server) {
       let response: Response | undefined;
       const [url, handler] = router(req);
 
@@ -44,9 +42,15 @@ export const startHttpServer = (port: number = config.PORT) => {
       // writeHttpRequestTimer(req, res, requestStartTime);
       return response;
     },
-    port: port,
-    websocket: websocketMethods
-  });
+    port: port
+  };
+
+  if (config.BITWARDEN_ACCESS_TOKEN) {
+    const { websocketMethods } = await import("./handlers/websocket.methods");
+    serveOptions = { websocket: websocketMethods, ...serveOptions };
+  }
+  setHeaders();
+  const server = Bun.serve(serveOptions);
 
   return server;
 };

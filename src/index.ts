@@ -23,7 +23,7 @@ async function startServer(id: Timer = intervalID) {
   await registerRoutes();
 
   logger.info(`Starting full server on port ${PORT}...`);
-  startHttpServer(PORT);
+  await startHttpServer(PORT);
 }
 
 async function main() {
@@ -41,7 +41,7 @@ async function main() {
   logger.info(`Starting unlock server on port ${PORT}...`);
   registerUnlock(server);
   await registerRoutes();
-  unlockServer = startHttpServer(PORT);
+  unlockServer = await startHttpServer(PORT);
 
   if (config.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD) {
     logger.warn("Automatically unlocking full server");
