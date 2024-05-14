@@ -86,9 +86,16 @@ For the windautomat to access and control a machine, some steps are required in 
 1. Create user windautomat on machine
 2. Generate new ssh key pair
 3. ssh-copy-id public key to authorized keys
-4. Store private key in bitwarden (project = hostname/application name)
-5. Add machine to DB
-6. Configure passwordless sudo for windautomat user (only for required commands)
+4. disable ssh password auth for user windautomat
+5. Store private key in bitwarden (project = hostname/application name)
+6. Add machine to DB
+7. Configure passwordless sudo for windautomat user (only for required commands)
+
    1. apt udpate
    2. apt upgrade
    3. - others
+
+   ```
+   windautomat ALL=(ALL) NOPASSWD:/usr/bin/apt-get update, /usr/bin/apt-get upgrade -y
+   Defaults verifypw = any
+   ```

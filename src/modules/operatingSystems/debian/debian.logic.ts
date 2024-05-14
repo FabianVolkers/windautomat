@@ -1,6 +1,8 @@
 import type { Machine } from "../../machines/machines.schema";
-import { sendSshCommand, sendTmuxCommand, waitForTmuxSession } from "../../../helpers/ssh";
+import { sendSshCommand, sendTmuxCommand } from "../../../helpers/ssh";
 import { logger } from "../../../logger";
+
+const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
 export async function checkForUpdate(machine: Machine, services = { sendSshCommand }) {
   const { sendSshCommand } = services;
@@ -41,12 +43,9 @@ export async function checkForUpdate(machine: Machine, services = { sendSshComma
 }
 
 export async function updateRepositories(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {
-  const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
   // Update apt repositories
   const { sendTmuxCommand, sendSshCommand } = services;
 
-  const waitForSignal = "apt-update";
-  const exitCodeFile = `/tmp/${waitForSignal}`;
   const taskId = crypto.randomUUID();
   sendTmuxCommand(machine, `sudo apt-get update`, tmuxSession, (exitCode: number) => {
     console.log("Task get updates complete", taskId, exitCode);
@@ -63,4 +62,14 @@ export async function updateRepositories(machine: Machine, services = { sendTmux
   return taskId;
 }
 
-export async function performUpdate(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {}
+export async function performUpdate(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {
+  const { sendTmuxCommand, sendSshCommand } = services;
+
+  const taskId = crypto.randomUUID();
+
+  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, (exitCode: number) => {
+    console.log("Task upgrade complete", taskId, exitCode);
+  });
+
+  return taskId;
+}

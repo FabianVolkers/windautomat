@@ -16,4 +16,9 @@ export async function updateRepositories(params: { deploymentId: string }, serve
   return debian.updateRepositories(machine);
 }
 
-export async function performUpdate(params: { deploymentId: string }, serverParams: IServerParams) {}
+export async function performUpdate(params: { deploymentId: string }, serverParams: IServerParams) {
+  const { deploymentId } = params;
+  const { sql } = serverParams.services;
+  const machine = await getMachineForDeployment(deploymentId, { sql });
+  return debian.performUpdate(machine);
+}
