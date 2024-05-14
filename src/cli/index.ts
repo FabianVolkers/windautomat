@@ -5,7 +5,8 @@ import { config } from "../config";
 export async function cli(values: any, positionals: string[]) {
   if (!config.BITWARDEN_ACCESS_TOKEN) {
     process.stdout.write("Please enter the master password:");
-    let password;
+
+    let password: string;
     for await (const line of console) {
       password = line;
       if (await unlock({ password })) {
@@ -19,7 +20,7 @@ export async function cli(values: any, positionals: string[]) {
   }
 
   const cmd = getCommand(positionals.slice(2));
-  cmd();
+  if (cmd) cmd();
 }
 
 export function getCmdLineArgs() {
@@ -45,13 +46,14 @@ const commands: any = {
   }
 };
 
-export const getCommand = (args: string[], cmds = commands): Function => {
+export const getCommand = (args: string[], cmds = commands): Function | void => {
   if (args.length > 0 && cmds[args[0]]) {
     return getCommand(args.slice(1), cmds[args[0]]);
   }
 
-  if (cmds instanceof Object) {
+  if (!(cmds instanceof Function)) {
     console.log("error not found");
+    return;
   }
 
   return cmds;
