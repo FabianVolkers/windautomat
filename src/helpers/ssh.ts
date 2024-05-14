@@ -1,0 +1,82 @@
+import { $, ShellError, type ShellOutput } from "bun";
+import type { Machine } from "../modules/machines/machines.schema";
+import { logger } from "../logger";
+
+export function privateKeyFileName(machineId: string) {
+  return `/tmp/${machineId}.privkey`;
+}
+
+/**
+ * Load a private key from bitwarden secrets and store in local file
+ *
+ * @param machine Machine object
+ */
+export async function createPrivateKeyFile(machine: Machine) {
+  const { getSecret } = await import("../bitwarden");
+
+  logger.debug(`Getting private key for machine ${machine.id} from bitwarden`);
+  let privateKey = (await getSecret(machine.ssh_private_key__bitwarden_secret_id)) as string;
+
+  if (!privateKey.endsWith("\n")) privateKey = privateKey + "\n";
+
+  const filename = privateKeyFileName(machine.id);
+
+  await $`touch ${filename} && chmod 0600 ${filename}`;
+  await Bun.write(filename, privateKey);
+
+  if (await Bun.file(filename).exists()) {
+    logger.debug(`Wrote private key from bitwarden to ${filename}`);
+  }
+}
+
+export async function sendTmuxCommand(machine: Machine, args: string[] | string, tmuxSession?: string, callback?: Function) {
+  let session = tmuxSession;
+  if (!session) {
+    session = crypto.randomUUID();
+  }
+
+  if (!tmuxSession) {
+    logger.debug(`Creating new tmux session ${session}`);
+    await sendSshCommand(machine, `tmux new-session -d -s ${session}`);
+  }
+
+  const waitForSignal = crypto.randomUUID();
+  const exitCodeFile = `/tmp/${waitForSignal}`;
+
+  await sendSshCommand(
+    machine,
+    `tmux send-keys -t ${session}.0 "${Array.isArray(args) ? args.join(" ") : args}; \
+    echo $? > ${exitCodeFile}; tmux wait -S ${waitForSignal}" ENTER`
+  );
+
+  logger.debug(`Sent command to tmux session ${session} on ${machine.id}`);
+
+  if (callback) {
+    logger.debug(`Waiting for tmux to send signal ${waitForSignal}`);
+    const result = await sendSshCommand(machine, `tmux wait ${waitForSignal}; exit $(cat ${exitCodeFile})`);
+    if (result) {
+      logger.debug(`Executing callback with exitcode ${result.exitCode}`);
+      callback(result.exitCode);
+    }
+  }
+
+  return session;
+}
+
+export async function sendSshCommand(machine: Machine, args: string[] | string, timeout?: number): Promise<ShellOutput | void> {
+  const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
+
+  if (!(await privateKeyFile.exists())) {
+    logger.info(`No private key found for machine ${machine.id}`);
+    await createPrivateKeyFile(machine);
+  }
+
+  try {
+    const response = await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
+      ${timeout ? `timeout ${timeout}` : ""} ${Array.isArray(args) ? args.join(" ") : args}`.quiet();
+
+    return response;
+  } catch (err: any) {
+    logger.error(err, `ssh command failed with exit code ${err.exitCode}`);
+  }
+}

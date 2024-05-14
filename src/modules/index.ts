@@ -2,7 +2,6 @@ import { JSONRPCServer } from "json-rpc-2.0/dist/server";
 
 import { logger } from "../logger";
 import type { IServerParams } from "../rpc";
-import { enabledMethods } from "./enabledMethods";
 import { enabledModules } from "./enabledModules";
 import { lock, unlock } from "./bitlocker/bitlocker.methods";
 
@@ -12,7 +11,8 @@ export type AbstractConfig = {
   [index: string]: any;
 };
 
-export const registerMethods = (server: JSONRPCServer<IServerParams>) => {
+export const registerMethods = async (server: JSONRPCServer<IServerParams>) => {
+  const { enabledMethods } = await import("./enabledMethods");
   for (const methodName in enabledMethods) {
     logger.info("Enabling " + methodName + "...");
     server.addMethod(methodName, enabledMethods[methodName]);
