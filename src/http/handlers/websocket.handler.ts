@@ -8,20 +8,23 @@ import { createPrivateKeyFile, privateKeyFileName } from "../../helpers/ssh";
 let ptyProcess: any;
 
 async function open(ws: ServerWebSocket<{ deploymentId: string }>) {
-  if (!ws.data) {
+  const { deploymentId } = ws.data;
+  if (!deploymentId) {
     ws.send("Needs deployment param");
     return;
   }
 
-  logger.debug(`Opened websocket for deployment ${ws.data.deploymentId}`);
+  logger.debug(`Opened websocket for deployment ${deploymentId}`);
 
-  const machine = await getMachineForDeployment(ws.data.deploymentId, { sql });
+  const machine = await getMachineForDeployment(deploymentId, { sql });
+
+  // const tmuxSession = await getActiveTmuxSessionForMachine(machine.id);
 
   await createPrivateKeyFile(machine);
 
   logger.info(`Connecting web terminal to machine ${machine.id} at ${machine.fqdn}`);
   ptyProcess = getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFileName(machine.id)} windautomat@${machine.fqdn} \
-  -t "tmux set -g status off; tmux a -t d3853be6-cb8e-4f03-b38d-199fa912ae4b" `);
+  -t "tmux set -g status off; tmux a -t 62638922-5d2f-42af-989b-d21c86fe93f3" `);
 
   ptyProcess.onData((data: string) => {
     ws.send(data);
