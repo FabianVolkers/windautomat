@@ -1,4 +1,4 @@
-import { $ } from "bun";
+import { $, ShellError, type ShellOutput } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
 
@@ -47,7 +47,13 @@ export async function sendTmuxCommand(machine: Machine, args: string[] | string,
   return session;
 }
 
-export async function sendSshCommand(machine: Machine, args: string[] | string): Promise<string> {
+export async function waitForTmuxSession(machine: Machine, waitForSignal: string, exitCodeFile: string, callback: Function) {
+  const result = await sendSshCommand(machine, `tmux wait ${waitForSignal}; exit $(cat ${exitCodeFile})`);
+
+  if (result) callback(result.exitCode);
+}
+
+export async function sendSshCommand(machine: Machine, args: string[] | string): Promise<ShellOutput | void> {
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
@@ -55,8 +61,12 @@ export async function sendSshCommand(machine: Machine, args: string[] | string):
     await createPrivateKeyFile(machine);
   }
 
-  const response = await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
-      ${Array.isArray(args) ? args.join(" ") : args}`;
+  try {
+    const response = await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
+      ${Array.isArray(args) ? args.join(" ") : args}`.quiet();
 
-  return response.text();
+    return response;
+  } catch (err: any) {
+    logger.error(err, `ssh command failed with exit code ${err.exitCode}`);
+  }
 }
