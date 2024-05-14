@@ -29,7 +29,7 @@ export async function createPrivateKeyFile(machine: Machine) {
   }
 }
 
-export async function sendTmuxCommand(machine: Machine, args: string[] | string, tmuxSession?: string) {
+export async function sendTmuxCommand(machine: Machine, args: string[] | string, tmuxSession?: string, callback?: Function) {
   let session = tmuxSession;
   if (!session) {
     session = crypto.randomUUID();
@@ -40,17 +40,27 @@ export async function sendTmuxCommand(machine: Machine, args: string[] | string,
     await sendSshCommand(machine, `tmux new-session -d -s ${session}`);
   }
 
-  await sendSshCommand(machine, `tmux send-keys -t ${session}.0 "${Array.isArray(args) ? args.join(" ") : args}" ENTER`);
+  const waitForSignal = crypto.randomUUID();
+  const exitCodeFile = `/tmp/${waitForSignal}`;
+
+  await sendSshCommand(
+    machine,
+    `tmux send-keys -t ${session}.0 "${Array.isArray(args) ? args.join(" ") : args}; \
+    echo $? > ${exitCodeFile}; tmux wait -S ${waitForSignal}" ENTER`
+  );
 
   logger.debug(`Sent command to tmux session ${session} on ${machine.id}`);
 
+  if (callback) {
+    logger.debug(`Waiting for tmux to send signal ${waitForSignal}`);
+    const result = await sendSshCommand(machine, `tmux wait ${waitForSignal}; exit $(cat ${exitCodeFile})`);
+    if (result) {
+      logger.debug(`Executing callback with exitcode ${result.exitCode}`);
+      callback(result.exitCode);
+    }
+  }
+
   return session;
-}
-
-export async function waitForTmuxSession(machine: Machine, waitForSignal: string, exitCodeFile: string, callback: Function) {
-  const result = await sendSshCommand(machine, `tmux wait ${waitForSignal}; exit $(cat ${exitCodeFile})`);
-
-  if (result) callback(result.exitCode);
 }
 
 export async function sendSshCommand(machine: Machine, args: string[] | string): Promise<ShellOutput | void> {

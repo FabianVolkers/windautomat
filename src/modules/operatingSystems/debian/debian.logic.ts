@@ -48,12 +48,13 @@ export async function updateRepositories(machine: Machine, services = { sendTmux
   const waitForSignal = "apt-update";
   const exitCodeFile = `/tmp/${waitForSignal}`;
   const taskId = crypto.randomUUID();
-  sendTmuxCommand(machine, [`sudo apt-get update && echo 0 > ${exitCodeFile} || echo 1 > ${exitCodeFile}; tmux wait -S ${waitForSignal}`], tmuxSession);
-
-  // wait for command to finish
-  waitForTmuxSession(machine, waitForSignal, exitCodeFile, (exitCode: number) => {
+  sendTmuxCommand(machine, `sudo apt-get update`, tmuxSession, (exitCode: number) => {
     console.log("Task get updates complete", taskId, exitCode);
   });
+
+  // wait for command to finish
+  //   waitForTmuxSession(machine, waitForSignal, exitCodeFile, (exitCode: number) => {
+  //   });
   // this will likely need to be implemented by writing a file once the update command has succeeded
   // something like readDetachedSessionSuccess(machine, $filename)
 
