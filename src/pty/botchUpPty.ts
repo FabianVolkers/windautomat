@@ -5,6 +5,8 @@
 // Licensed under AGPL-3.0: https://github.com/C-H-F/hyparvisor/blob/main/LICENSE
 // https://github.com/C-H-F/hyparvisor/blob/main/application/backend/src/botchUpPty.ts
 
+import { logger } from "../logger";
+
 export function spawn(
   shell: string,
   args: string[],
@@ -18,7 +20,7 @@ export function spawn(
   },
   startupCmd?: string
 ) {
-  console.log("spawn", shell, args);
+  logger.debug(`spawn ${shell} ${args}`);
   const subprocess = Bun.spawn(["unbuffer", "-p", shell, ...args], {
     stdin: "pipe",
     stdout: "pipe",
