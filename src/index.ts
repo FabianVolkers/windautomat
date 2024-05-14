@@ -9,13 +9,11 @@ import { getCommand, getCmdLineArgs, cli } from "./cli";
 import { unlock } from "./modules/bitlocker/bitlocker.logic";
 import { startFullServer, startUnlockServer } from "./server";
 
-let PORT: number;
 let unlockServer: any;
 let intervalID: Timer;
 
 async function main() {
   await loadInitialConfig();
-  PORT = config.PORT || 8080;
 
   const { values, positionals } = getCmdLineArgs();
 
