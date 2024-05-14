@@ -78,3 +78,17 @@ configure passwordless sudo
 github-actions-runner ALL=(ALL) NOPASSWD: ALL
 Defaults verifypw = any
 ```
+
+## Bootstrapping machines
+
+For the windautomat to access and control a machine, some steps are required in preparation. (This should be automated eventually).
+
+1. Create user windautomat on machine
+2. Generate new ssh key pair
+3. ssh-copy-id public key to authorized keys
+4. Store private key in bitwarden (project = hostname/application name)
+5. Add machine to DB
+6. Configure passwordless sudo for windautomat user (only for required commands)
+   1. apt udpate
+   2. apt upgrade
+   3. - others
