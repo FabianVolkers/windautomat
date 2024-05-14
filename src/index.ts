@@ -5,6 +5,7 @@ import { logger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerRoutes } from "./http/router";
+import { getCommand, getCmdLineArgs } from "./cli";
 
 let PORT: number;
 let unlockServer: any;
@@ -29,6 +30,28 @@ async function startServer(id: Timer = intervalID) {
 async function main() {
   await loadInitialConfig();
   PORT = config.PORT || 8080;
+
+  const { values, positionals } = getCmdLineArgs();
+
+  if (!positionals[1].endsWith("index.ts")) {
+    logger.debug("Running from single executable");
+  }
+
+  if (positionals.length > 2) {
+    logger.debug("Commandline args detected, starting CLI interface");
+    const cmd = getCommand(positionals.slice(2));
+    cmd();
+    process.stdout.write("Please enter the master password: ");
+    let masterPassword;
+    for await (const line of console) {
+      masterPassword = line;
+      break;
+    }
+
+    //start cli
+    // after cli process is finished, return
+    return;
+  }
 
   // client.start().then(() => logger.info("Matrix Client started!"));
 
