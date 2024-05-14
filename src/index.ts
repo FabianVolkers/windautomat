@@ -6,6 +6,7 @@ import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerRoutes } from "./http/router";
 import { getCommand, getCmdLineArgs } from "./cli";
+import { unlock } from "./modules/bitlocker/bitlocker.logic";
 
 let PORT: number;
 let unlockServer: any;
@@ -68,17 +69,7 @@ async function main() {
 
   if (config.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD) {
     logger.warn("Automatically unlocking full server");
-    await fetch(`http://localhost:${PORT}/json-rpc`, {
-      method: "POST",
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        method: "unlock",
-        params: {
-          password: config.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD
-        },
-        id: 3
-      })
-    });
+    unlock({ password: config.I_AM_STUPID_AND_I_DONT_WANT_ENCRYPTION_AT_REST_SO_HERE_IS_THE_MASTER_PASWORD });
   }
 
   let i = 0;
