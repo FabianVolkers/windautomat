@@ -6,6 +6,11 @@ export function privateKeyFileName(machineId: string) {
   return `/tmp/${machineId}.privkey`;
 }
 
+/**
+ * Load a private key from bitwarden secrets and store in local file
+ *
+ * @param machine Machine object
+ */
 export async function createPrivateKeyFile(machine: Machine) {
   const { getSecret } = await import("../bitwarden");
 
