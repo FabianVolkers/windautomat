@@ -6,7 +6,7 @@ export async function checkForUpdate(params: { deploymentId: string }, serverPar
   const { deploymentId } = params;
   const { sql } = serverParams.services;
   const machine = await getMachineForDeployment(deploymentId, { sql });
-  debian.checkForUpdate(machine);
+  return debian.checkForUpdate(machine);
 }
 
 export async function performUpdate(params: { deploymentId: string }, serverParams: IServerParams) {}
