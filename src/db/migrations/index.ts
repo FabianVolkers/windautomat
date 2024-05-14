@@ -46,7 +46,11 @@ export async function performMigration(direction: MigrationDirection, n: number)
   }
 }
 
-export async function migrate(direction: MigrationDirection, startMigration: number = 1, endMigration: number = -1) {
+export async function migrate(
+  direction: MigrationDirection,
+  startMigration: number = 1,
+  endMigration: number = -1
+) {
   const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
 
   await sql.file(`${__dirname}/migration_functions.sql`);

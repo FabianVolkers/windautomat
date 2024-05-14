@@ -23,7 +23,8 @@ async function open(ws: ServerWebSocket<{ deploymentId: string }>) {
   await createPrivateKeyFile(machine);
 
   logger.info(`Connecting web terminal to machine ${machine.id} at ${machine.fqdn}`);
-  ptyProcess = getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFileName(machine.id)} windautomat@${machine.fqdn} \
+  ptyProcess =
+    getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFileName(machine.id)} windautomat@${machine.fqdn} \
   -t "tmux set -g status off; tmux a -t 62638922-5d2f-42af-989b-d21c86fe93f3" `);
 
   ptyProcess.onData((data: string) => {

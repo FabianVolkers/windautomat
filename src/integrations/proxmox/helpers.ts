@@ -1,7 +1,12 @@
 import { logger } from "../../logger";
 import type { Hypervisor } from "../../modules/hypervisors/hypervisors.schema";
 
-export async function performApiCall(method: "GET" | "POST", endpoint: string, pve: Hypervisor, requestBody?: any) {
+export async function performApiCall(
+  method: "GET" | "POST",
+  endpoint: string,
+  pve: Hypervisor,
+  requestBody?: any
+) {
   logger.debug(`${method} ${endpoint}`);
   const response = await fetch(`https://${pve.fqdn}:8006/api2/json/nodes/${pve.node_name}${endpoint}`, {
     method: method,

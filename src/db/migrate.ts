@@ -21,7 +21,11 @@ async function main() {
 
   const direction = positionals[2];
 
-  await migrate(direction as MigrationDirection, start !== undefined ? parseInt(start) : 1, end !== undefined ? parseInt(end) : -1);
+  await migrate(
+    direction as MigrationDirection,
+    start !== undefined ? parseInt(start) : 1,
+    end !== undefined ? parseInt(end) : -1
+  );
 
   process.exit();
 }

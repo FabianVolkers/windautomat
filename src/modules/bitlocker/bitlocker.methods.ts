@@ -44,7 +44,10 @@ export async function lock(params: { password: string; secret: string }, serverP
   return "success";
 }
 
-export async function updatePassword(params: { oldPassword: string; newPassword: string }, serverParams: IServerParams) {
+export async function updatePassword(
+  params: { oldPassword: string; newPassword: string },
+  serverParams: IServerParams
+) {
   const { cryptr } = serverParams.services;
 
   const { oldPassword, newPassword } = params;

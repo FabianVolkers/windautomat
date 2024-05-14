@@ -29,7 +29,12 @@ export async function createPrivateKeyFile(machine: Machine) {
   }
 }
 
-export async function sendTmuxCommand(machine: Machine, args: string[] | string, tmuxSession?: string, callback?: Function) {
+export async function sendTmuxCommand(
+  machine: Machine,
+  args: string[] | string,
+  tmuxSession?: string,
+  callback?: Function
+) {
   let session = tmuxSession;
   if (!session) {
     session = crypto.randomUUID();
@@ -63,7 +68,11 @@ export async function sendTmuxCommand(machine: Machine, args: string[] | string,
   return session;
 }
 
-export async function sendSshCommand(machine: Machine, args: string[] | string, timeout?: number): Promise<ShellOutput | void> {
+export async function sendSshCommand(
+  machine: Machine,
+  args: string[] | string,
+  timeout?: number
+): Promise<ShellOutput | void> {
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
@@ -72,7 +81,8 @@ export async function sendSshCommand(machine: Machine, args: string[] | string, 
   }
 
   try {
-    const response = await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
+    const response =
+      await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
       ${timeout ? `timeout ${timeout}` : ""} ${Array.isArray(args) ? args.join(" ") : args}`.quiet();
 
     return response;

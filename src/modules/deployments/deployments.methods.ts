@@ -31,7 +31,10 @@ async function getDeploymentUpdate(params: { id: string }, serverParams: IServer
 
   if (!module) throw new Error(`Module ${application.application_module} does not exist`);
 
-  const moduleConfig = await getConfig({ deployment_id: deployment.id, config_table: application.config_table }, serverParams);
+  const moduleConfig = await getConfig(
+    { deployment_id: deployment.id, config_table: application.config_table },
+    serverParams
+  );
   const config = loadConfig(moduleConfig);
 
   const udpdateAvailable = await module.checkForUpdate(config);

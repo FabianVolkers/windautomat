@@ -17,7 +17,9 @@ export async function loadInitialConfig(): Promise<void> {
   });
   console.log("LOADED INITIAL CONFIG");
   config = initialConfig;
-  config = initialConfig.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...initialConfig } : initialConfig;
+  config = initialConfig.BITWARDEN_ACCESS_TOKEN
+    ? { ...(await loadFullConfig()), ...initialConfig }
+    : initialConfig;
 }
 
 async function loadFullConfig(): Promise<ValidConfig> {
