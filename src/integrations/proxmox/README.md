@@ -28,13 +28,13 @@ DELETE {vmid}/snapshot/{snapname}
 https://pve.proxmox.com/pve-docs/api-viewer/index.html#/nodes/{node}/lxc/{vmid}/snapshot/{snapname}/rollback
 
 ### QEMU VM Snapshot
-https://pve.proxmox.com/pve-docs/api-viewer/index.html#/nodes/{node}/qemu/{vmid}/snapshot/{snapname}/rollback
 
+https://pve.proxmox.com/pve-docs/api-viewer/index.html#/nodes/{node}/qemu/{vmid}/snapshot/{snapname}/rollback
 
 ## Proxmox Permissions
 
 - Create user windautomat@pve using the Proxmox VE Authentication server
 - Create API token
-    > Disable privilege separation
+  > Disable privilege separation
 - Add user permissions
   - VM Audit on /vms

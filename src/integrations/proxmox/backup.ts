@@ -39,7 +39,11 @@ export async function createBackup(vmid: number, pve: Hypervisor) {
 }
 
 export async function getBackup(backupUUID: string, vmid: number, pve: Hypervisor) {
-  const response: any = await performApiCall("GET", `/storage/${pve.pve_backup_storage}/content?content=backup&vmid=${vmid}`, pve);
+  const response: any = await performApiCall(
+    "GET",
+    `/storage/${pve.pve_backup_storage}/content?content=backup&vmid=${vmid}`,
+    pve
+  );
 
   const [backup] = response.data.filter((backup: any) => backup.notes.endsWith(backupUUID));
 

@@ -29,12 +29,22 @@ const jsonRPCRequestTimer = new promClient.Histogram({
   buckets: [0.1, 5, 15, 50, 100, 200, 300, 400, 500, 1000]
 });
 
-export const writeHttpRequestTimer = (req: IncomingMessage, res: ServerResponse<IncomingMessage>, startTime: number) => {
+export const writeHttpRequestTimer = (
+  req: IncomingMessage,
+  res: ServerResponse<IncomingMessage>,
+  startTime: number
+) => {
   logger.debug("Writing metrics for ", req.method, req.url || "", res.statusCode.toString());
-  httpRequestTimer.labels(req.method || "", req.url || "", res.statusCode.toString()).observe(Date.now() - startTime);
+  httpRequestTimer
+    .labels(req.method || "", req.url || "", res.statusCode.toString())
+    .observe(Date.now() - startTime);
 };
 
-export const writeJsonRPCRequestTimer = (req: JSONRPCRequest, res: JSONRPCResponse | null, startTime: number) => {
+export const writeJsonRPCRequestTimer = (
+  req: JSONRPCRequest,
+  res: JSONRPCResponse | null,
+  startTime: number
+) => {
   const result = res?.result ? "SUCCESS" : "FAIL";
   const errorCode = res?.error?.code ? String(res.error.code) : undefined;
   logger.debug("Writing metrics for ", req.method, result, errorCode || "");

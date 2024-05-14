@@ -3,7 +3,10 @@ import type { IServerParams } from "../../rpc";
 
 const deploymentFKColumn = "instance_id"; // TODO: change to deployment_id
 
-export async function getConfig(params: { deployment_id: string; config_table: string }, serverParams: IServerParams) {
+export async function getConfig(
+  params: { deployment_id: string; config_table: string },
+  serverParams: IServerParams
+) {
   const { sql } = serverParams.services;
 
   const { deployment_id, config_table } = params;
@@ -30,7 +33,10 @@ export async function getConfig(params: { deployment_id: string; config_table: s
   return config;
 }
 
-export async function createConfig(params: { deployment_id: string; config_table: string; config: AbstractConfig }, serverParams: IServerParams) {
+export async function createConfig(
+  params: { deployment_id: string; config_table: string; config: AbstractConfig },
+  serverParams: IServerParams
+) {
   const { sql } = serverParams.services;
 
   const { deployment_id, config_table, config } = params;

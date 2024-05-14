@@ -1,4 +1,9 @@
-import { AutojoinRoomsMixin, MatrixClient, RustSdkCryptoStorageProvider, SimpleFsStorageProvider } from "matrix-bot-sdk";
+import {
+  AutojoinRoomsMixin,
+  MatrixClient,
+  RustSdkCryptoStorageProvider,
+  SimpleFsStorageProvider
+} from "matrix-bot-sdk";
 
 import { config } from "../../config";
 import { logger } from "../../logger";
@@ -29,7 +34,11 @@ export function setupMatrixIntegration() {
   if (isFeatureEnabled("matrix")) {
     AutojoinRoomsMixin.setupOnClient(client);
     client.start().then(() => logger.info("Matrix Client started!"));
-    client.getWhoAmI().then((whoami) => logger.debug(`Logged in to matrix as ${whoami.user_id} on device ${whoami.device_id}`));
+    client
+      .getWhoAmI()
+      .then((whoami) =>
+        logger.debug(`Logged in to matrix as ${whoami.user_id} on device ${whoami.device_id}`)
+      );
 
     registerMessageEvent(client);
   } else {

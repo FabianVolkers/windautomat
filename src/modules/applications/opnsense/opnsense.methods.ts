@@ -11,7 +11,10 @@ export const loadConfig: (serviceName: string) => Promise<OPNsenseConfig> = asyn
   };
 };
 
-export const checkForUpdate = async (config: OPNsenseConfig, services: OPNsenseServices = opnsenseServices) => {
+export const checkForUpdate = async (
+  config: OPNsenseConfig,
+  services: OPNsenseServices = opnsenseServices
+) => {
   const { performApiCall } = services;
 
   const data: any = await performApiCall("/api/core/firmware/status", config);
@@ -24,7 +27,10 @@ export const checkForUpdate = async (config: OPNsenseConfig, services: OPNsenseS
   return false;
 };
 
-export const performUpdate = async (config: OPNsenseConfig, services: OPNsenseServices = opnsenseServices) => {
+export const performUpdate = async (
+  config: OPNsenseConfig,
+  services: OPNsenseServices = opnsenseServices
+) => {
   const { performApiCall } = services;
 
   const data: any = await performApiCall("/api/core/firmware/upgrade", config);
