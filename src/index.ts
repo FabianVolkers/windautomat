@@ -18,7 +18,7 @@ async function startServer(id: Timer = intervalID) {
 
   await reloadConfig();
 
-  registerMethods(server);
+  await registerMethods(server);
 
   await registerRoutes();
 

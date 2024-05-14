@@ -1,8 +1,12 @@
-import type { Machine } from "../../machines/machines.schema";
+import type { IServerParams } from "../../../rpc";
+import { getMachineForDeployment } from "../../machines/machines.logic";
+import * as debian from "./debian.logic";
 
-export async function checkForUpdate(machine: Machine) {
-  // apt update
-  // apt list --upgradable
+export async function checkForUpdate(params: { deploymentId: string }, serverParams: IServerParams) {
+  const { deploymentId } = params;
+  const { sql } = serverParams.services;
+  const machine = await getMachineForDeployment(deploymentId, { sql });
+  debian.checkForUpdate(machine);
 }
 
-export async function performUpdate(machine: Machine) {}
+export async function performUpdate(params: { deploymentId: string }, serverParams: IServerParams) {}

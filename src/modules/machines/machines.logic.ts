@@ -1,7 +1,7 @@
-import type { sql } from "../../db/sql";
+import { sql } from "../../db/sql";
 import type { Machine } from "./machines.schema";
 
-export async function getMachineForDeployment(deploymentId: string, services: { sql: typeof sql }) {
+export async function getMachineForDeployment(deploymentId: string, services = { sql }) {
   const { sql } = services;
 
   const [machine] = await sql<Machine[]>`
