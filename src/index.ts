@@ -5,7 +5,7 @@ import { logger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerRoutes } from "./http/router";
-import { getCommand, getCmdLineArgs } from "./cli";
+import { getCommand, getCmdLineArgs, cli } from "./cli";
 import { unlock } from "./modules/bitlocker/bitlocker.logic";
 import { startFullServer, startUnlockServer } from "./server";
 
@@ -26,16 +26,9 @@ async function main() {
   if (positionals.length > 2) {
     logger.debug("Commandline args detected, starting CLI interface");
     // hand off to cli/index.ts
-    const cmd = getCommand(positionals.slice(2));
-    cmd();
-    process.stdout.write("Please enter the master password: ");
-    let masterPassword;
-    for await (const line of console) {
-      masterPassword = line;
-      break;
-    }
-
     //start cli
+    await cli(values, positionals);
+
     // after cli process is finished, return
     return;
   }
