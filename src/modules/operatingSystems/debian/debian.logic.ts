@@ -30,7 +30,7 @@ export async function checkForUpdate(machine: Machine, services = { sendSshComma
     const nUpdates = packages.length;
     logger.debug(`Found ${nUpdates} packages to be upgraded on machine ${machine.id}`);
 
-    const updatesAvailable = Number(nUpdates) > 0;
+    const updatesAvailable = nUpdates > 0;
 
     return {
       updatesAvailable,
