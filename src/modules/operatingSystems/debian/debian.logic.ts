@@ -2,7 +2,8 @@ import type { Machine } from "../../machines/machines.schema";
 import { sendSshCommand, sendTmuxCommand, waitForTmuxSession } from "../../../helpers/ssh";
 import { logger } from "../../../logger";
 
-export async function checkForUpdate(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {
+export async function checkForUpdate(machine: Machine, services = { sendSshCommand }) {
+  const { sendSshCommand } = services;
   const res = await sendSshCommand(machine, "apt list --upgradable");
   const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
