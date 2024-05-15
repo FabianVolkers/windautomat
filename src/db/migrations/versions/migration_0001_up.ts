@@ -1,6 +1,6 @@
 import { sql } from "../../sql";
 
-export async function migration0001Up() {
+export async function migration_0001_up() {
   await sql` CREATE TABLE windautomat.config_tables (name varchar(32) PRIMARY KEY); `;
 
   await sql`
