@@ -3,7 +3,7 @@ import { parseArgs } from "util";
 import { unlock } from "../modules/bitlocker/bitlocker.logic";
 import { config } from "../config";
 import { logger } from "../logger";
-import { dbCliOptions } from "../db/db.cli";
+import { enabledOptions } from "./enabledCommands";
 
 export let { values, positionals }: { values: any; positionals: string[] } = { values: {}, positionals: [] };
 
@@ -13,7 +13,7 @@ export let { values, positionals }: { values: any; positionals: string[] } = { v
 export function loadCmdLineArgs() {
   const args = parseArgs({
     args: Bun.argv,
-    options: { ...dbCliOptions },
+    options: enabledOptions,
     strict: true,
     allowPositionals: true
   });
