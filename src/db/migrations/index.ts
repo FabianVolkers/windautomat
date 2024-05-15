@@ -12,7 +12,6 @@ function getMigrationFilenpath(direction: MigrationDirection, migrationNumber: n
 
 export async function filterMigrationDirection(direction: MigrationDirection) {
   const migrations = [];
-
   for await (const line of $`ls -l ${migrationsDir}`.lines()) {
     if (line.endsWith(`${direction}.sql`)) {
       migrations.push(line);
@@ -20,17 +19,6 @@ export async function filterMigrationDirection(direction: MigrationDirection) {
   }
 
   return migrations;
-}
-
-function filterMigrationStart(migrations: string[], direction: MigrationDirection, startMigration: number) {
-  let firstMigration = `migration_${startMigration.toString().padStart(4, "0")}_${direction}.sql`;
-
-  let i = 0;
-  while (migrations[i] != firstMigration) {
-    i++;
-  }
-
-  return migrations.slice(i);
 }
 
 export async function performMigration(direction: MigrationDirection, n: number) {
