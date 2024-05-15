@@ -44,7 +44,7 @@ export async function migrate(
 ) {
   const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
 
-  await sql.file(`${__dirname}/migrations/migration_functions.sql`);
+  await sql.file(`${__dirname}/migrations/utils/migration_functions.sql`);
 
   if (direction === "up") {
     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
