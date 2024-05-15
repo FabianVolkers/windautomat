@@ -1,10 +1,18 @@
+// @ts-ignore
 import lock from "../../frontend/lock.html" with { type: "file" };
+// @ts-ignore
 import unlock from "../../frontend/unlock.html" with { type: "file" };
+// @ts-ignore
 import updatePassword from "../../frontend/update-password.html" with { type: "file" };
+// @ts-ignore
 import deploymentPage from "../../frontend/deployment.html" with { type: "file" };
+// @ts-ignore
 import styles from "../../frontend/assets/styles.css" with { type: "file" };
+// @ts-ignore
 import openSans from "../../frontend/assets/OpenSans-VariableFont_wdth,wght.ttf" with { type: "file" };
+// @ts-ignore
 import xtermjs from "../../../node_modules/@xterm/xterm/lib/xterm.js" with { type: "file" };
+// @ts-ignore
 import xtermcss from "../../../node_modules/@xterm/xterm/css/xterm.css" with { type: "file" };
 
 const paths: any = {
