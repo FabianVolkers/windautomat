@@ -1,12 +1,6 @@
-import { config, loadInitialConfig, reloadConfig } from "./config";
-import { startHttpServer } from "./http";
+import { loadInitialConfig } from "./config";
 import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger, setLogger } from "./logger";
-import { registerMethods, registerUnlock } from "./modules";
-import { server } from "./rpc";
-import { registerRoutes } from "./http/router";
-import { unlock } from "./modules/bitlocker/bitlocker.logic";
-import { startFullServer, startUnlockServer } from "./server";
 import { serverEntrypoint } from "./entrypoint.server";
 import { cliEntrypoint } from "./entrypoint.cli";
 import { parseArgs } from "util";
