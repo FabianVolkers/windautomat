@@ -6,10 +6,21 @@ const migrationsDir = `${__dirname}/versions`;
 
 export type MigrationDirection = "up" | "down";
 
+/**
+ * Get the filepath of the specified migration
+ * @param direction
+ * @param migrationNumber
+ * @returns filepath
+ */
 function getMigrationFilenpath(direction: MigrationDirection, migrationNumber: number) {
   return `${migrationsDir}/migration_${migrationNumber.toString().padStart(4, "0")}_${direction}.sql`;
 }
 
+/**
+ * Get all migrations for the specified direction
+ * @param direction
+ * @returns
+ */
 export async function filterMigrationDirection(direction: MigrationDirection) {
   const migrations = [];
   for await (const line of $`ls -l ${migrationsDir}`.lines()) {
@@ -21,6 +32,11 @@ export async function filterMigrationDirection(direction: MigrationDirection) {
   return migrations;
 }
 
+/**
+ * Apply a single migration
+ * @param direction migration direction
+ * @param n migration number
+ */
 export async function performMigration(direction: MigrationDirection, n: number) {
   const migrationPath = getMigrationFilenpath(direction, n);
   try {
