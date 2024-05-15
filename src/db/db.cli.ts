@@ -3,15 +3,10 @@ import * as db from "./db.logic";
 import { parseArgs } from "util";
 import type { MigrationDirection } from "./migrations";
 
-export const dbCliOptions: ParseArgsConfig["options"] = {
-  force: {
-    type: "boolean",
-    default: false
-  }
-};
+export const dbCliOptions: ParseArgsConfig["options"] = {};
 
 function migrate() {
-  const { values, positionals } = parseArgs({
+  const { values } = parseArgs({
     args: Bun.argv,
     options: {
       start: {
@@ -36,10 +31,24 @@ function migrate() {
   db.migrate(direction as MigrationDirection, parseInt(start as string), parseInt(end as string));
 }
 
+function drop() {
+  const { values } = parseArgs({
+    args: Bun.argv,
+    options: {
+      force: {
+        type: "boolean",
+        default: false
+      }
+    },
+    strict: true,
+    allowPositionals: true
+  });
+
+  db.drop(values.force);
+}
+
 export const dbMethods = {
   migrate,
   init: (options: any) => console.log("init"),
-  drop: (options: any) => {
-    db.drop(options.force);
-  }
+  drop
 };
