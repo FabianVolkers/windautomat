@@ -1,6 +1,7 @@
 import { $ } from "bun";
 import { logger } from "../../logger";
 import { sql } from "../sql";
+import { upVersions, downVersions } from "./versions";
 
 const migrationsDir = `${__dirname}/versions`;
 
@@ -38,7 +39,9 @@ export async function filterMigrationDirection(direction: MigrationDirection) {
  * @param n migration number
  */
 export async function performMigration(direction: MigrationDirection, n: number) {
-  const migrationPath = getMigrationFilenpath(direction, n);
+  // const migrationPath = getMigrationFilenpath(direction, n);
+  const versions = direction === "up" ? upVersions : downVersions;
+  const migrationPath = versions[n - 1];
   try {
     logger.info(`Performing migration ${n} ${direction}`);
     logger.debug(`Migration Path: ${migrationPath}`);

@@ -1,6 +1,9 @@
 import { logger } from "../logger";
-import { filterMigrationDirection, performMigration, type MigrationDirection } from "./migrations";
+import { performMigration, type MigrationDirection } from "./migrations";
+import { downVersions, upVersions } from "./migrations/versions";
 import { sql } from "./sql";
+// @ts-ignore
+import migration_functions from "./migrations/utils/migration_functions.sql" with { type: "file" };
 
 export async function drop(force = false) {
   if (!force) {
@@ -42,9 +45,10 @@ export async function migrate(
   startMigration: number = 1,
   endMigration: number = -1
 ) {
-  const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
+  const versions = direction === "up" ? upVersions : downVersions;
+  const nMigrationsAvaible = versions.length;
 
-  await sql.file(`${__dirname}/migrations/utils/migration_functions.sql`);
+  await sql.file(migration_functions);
 
   if (direction === "up") {
     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
