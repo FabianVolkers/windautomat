@@ -1,4 +1,4 @@
-import { values, positionals, getCommand, registerCommands } from "./cli";
+import { values, positionals, getCommand, registerCommands, loadCmdLineArgs } from "./cli";
 import { config } from "./config";
 import { unlock } from "./modules/bitlocker/bitlocker.logic";
 
@@ -19,8 +19,10 @@ export async function cliEntrypoint(options = values, args = positionals) {
     console.log("Already unlocked, proceeding");
   }
 
+  loadCmdLineArgs();
+
   await registerCommands();
 
   const cmd = getCommand(args.slice(2));
-  if (cmd) cmd(values);
+  if (cmd) cmd();
 }
