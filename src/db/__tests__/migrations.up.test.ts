@@ -1,6 +1,6 @@
 import { test, afterEach, beforeAll } from "bun:test";
 import { loadInitialConfig, reloadConfig } from "../../config";
-import type { MigrationDirection } from "../migrations";
+import type { MigrationDirection } from "../db.logic";
 
 import type postgres from "postgres";
 import { logger, setLogger } from "../../logger";

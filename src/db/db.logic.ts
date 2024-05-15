@@ -1,5 +1,4 @@
 import { logger } from "../logger";
-import { type MigrationDirection } from "./migrations";
 import { downVersions, upVersions } from "./migrations/versions";
 import { sql } from "./sql";
 import { utils } from "./migrations/utils";
@@ -36,6 +35,8 @@ export async function drop(force = false) {
     await sql`DROP TABLE IF EXISTS windautomat.${sql(table.tablename)} CASCADE;`;
   }
 }
+
+export type MigrationDirection = "up" | "down";
 
 export async function migrate(
   direction: MigrationDirection,
