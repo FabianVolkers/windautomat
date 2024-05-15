@@ -5,14 +5,14 @@ import { logger, setLogger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerRoutes } from "./http/router";
-import { getCommand, loadCmdLineArgs, values, positionals } from "./cli";
 import { unlock } from "./modules/bitlocker/bitlocker.logic";
 import { startFullServer, startUnlockServer } from "./server";
 import { serverEntrypoint } from "./entrypoint.server";
 import { cliEntrypoint } from "./entrypoint.cli";
+import { parseArgs } from "util";
 
 function detectEnv() {
-  loadCmdLineArgs();
+  let { positionals } = parseArgs({ args: Bun.argv, strict: false, allowPositionals: true });
   return positionals.length > 2 ? "cli" : "server";
 }
 
@@ -23,10 +23,6 @@ async function main() {
   logger.debug(`Detected execution environment ${runningEnv}`);
 
   await loadInitialConfig();
-
-  if (!positionals[1].endsWith("index.ts")) {
-    logger.debug("Running from compiled executable");
-  }
 
   if (runningEnv === "cli") {
     logger.debug("Starting CLI...");
