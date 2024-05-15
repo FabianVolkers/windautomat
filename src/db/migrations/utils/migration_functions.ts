@@ -2,13 +2,15 @@ import { sql } from "../../sql";
 
 export async function migration_functions() {
   await sql`
-    CREATE TABLE windautomat.config_opnsense (
-      id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      deployment_id UUID REFERENCES windautomat.deployments (id),
-      url VARCHAR(128),
-      api_key__bitwarden_secret_id UUID,
-      api_secret__bitwarden_secret_id UUID
-    );
+    CREATE
+    OR REPLACE FUNCTION windautomat.columnexists (tname text, cname text) RETURNS boolean LANGUAGE 'sql' COST 100 STABLE STRICT PARALLEL UNSAFE AS $BODY$
+        SELECT EXISTS(
+        SELECT NULL FROM information_schema.columns
+        WHERE table_name = tname
+        AND column_name = cname
+        AND table_schema = 'windautomat'
+        );
+    $BODY$;
   `;
 
   await sql` ALTER FUNCTION windautomat.columnexists (text, text) OWNER TO windautomat; `;
