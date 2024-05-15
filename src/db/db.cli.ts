@@ -1,9 +1,6 @@
-import type { ParseArgsConfig } from "util";
 import * as db from "./db.logic";
 import { parseArgs } from "util";
 import type { MigrationDirection } from "./migrations";
-
-export const dbCliOptions: ParseArgsConfig["options"] = {};
 
 function migrate() {
   const { values } = parseArgs({
