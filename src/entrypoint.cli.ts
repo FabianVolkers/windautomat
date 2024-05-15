@@ -20,6 +20,9 @@ export async function cliEntrypoint(options = values, args = positionals) {
   }
 
   loadCmdLineArgs();
+  if (args.length == 0) {
+    args = positionals;
+  }
 
   await registerCommands();
 
