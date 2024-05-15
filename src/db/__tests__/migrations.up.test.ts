@@ -21,7 +21,6 @@ let upVersions: (() => Promise<void>)[];
 beforeAll(async () => {
   setLogger("test");
   await loadInitialConfig();
-  console.log("Unlocking...");
   await reloadConfig();
   sql = (await import("../sql")).sql;
   migrate = (await import("../db.logic")).migrate;
