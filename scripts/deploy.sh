@@ -117,8 +117,12 @@ else
     sudo -u postgres psql windautomat -tXAc "CREATE SCHEMA AUTHORIZATION windautomat;"
 fi
 
-echo "Performing database migrations"
-$WINDAUTOMAT_PATH db migrate
+
+printf "\n\n#################################################################################\n\n"
+echo "Database migrations are not performed automatically"
+echo "To apply them manually, login to the server and run windautomat db migrate"
+printf "\n\n#################################################################################\n\n"
+
 
 echo "Creating systemd service file"
 
