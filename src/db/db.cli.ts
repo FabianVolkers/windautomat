@@ -8,7 +8,7 @@ function migrate() {
     options: {
       start: {
         type: "string",
-        default: "1"
+        default: "0"
       },
       end: {
         type: "string",
