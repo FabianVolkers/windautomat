@@ -1,5 +1,5 @@
 import { logger } from "../logger";
-import { performMigration, type MigrationDirection } from "./migrations";
+import { type MigrationDirection } from "./migrations";
 import { downVersions, upVersions } from "./migrations/versions";
 import { sql } from "./sql";
 import { utils } from "./migrations/utils";
@@ -21,7 +21,7 @@ export async function drop(force = false) {
   }
 
   // drop all tables in db
-  console.log("Dropping all tables");
+  logger.info("Dropping all tables");
   const tableNames = await sql`
     SELECT
       tablename
@@ -32,16 +32,14 @@ export async function drop(force = false) {
   `;
 
   for (const table of tableNames) {
-    console.log(`Dropping table windautomat.${table.tablename}`);
+    logger.info(`Dropping table windautomat.${table.tablename}`);
     await sql`DROP TABLE IF EXISTS windautomat.${sql(table.tablename)} CASCADE;`;
   }
-
-  process.exit();
 }
 
 export async function migrate(
   direction: MigrationDirection,
-  startMigration: number = 1,
+  startMigration: number = 0,
   endMigration: number = -1
 ) {
   const versions = direction === "up" ? upVersions : downVersions;
@@ -51,15 +49,14 @@ export async function migrate(
 
   if (direction === "up") {
     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
-    for (let i = startMigration; i <= lastMigration; i++) {
-      await versions[i - 1]();
-      // await performMigration(direction, i);
+    for (let i = startMigration; i < lastMigration; i++) {
+      const migration = versions[i];
+      await migration();
       logger.info(`Successfully performed migration ${i}, ${direction}`);
     }
   } else {
     const lastMigration = endMigration !== -1 ? endMigration : 1;
     for (let i = startMigration; i >= lastMigration; i--) {
-      // await performMigration(direction, i);
       await versions[i - 1]();
       logger.info(`Successfully performed migration ${i}, ${direction}`);
     }
