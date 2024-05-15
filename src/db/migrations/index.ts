@@ -10,7 +10,7 @@ function getMigrationFilenpath(direction: MigrationDirection, migrationNumber: n
   return `${migrationsDir}/migration_${migrationNumber.toString().padStart(4, "0")}_${direction}.sql`;
 }
 
-async function filterMigrationDirection(direction: MigrationDirection) {
+export async function filterMigrationDirection(direction: MigrationDirection) {
   const migrations = [];
 
   for await (const line of $`ls -l ${migrationsDir}`.lines()) {
@@ -46,49 +46,49 @@ export async function performMigration(direction: MigrationDirection, n: number)
   }
 }
 
-export async function migrate(
-  direction: MigrationDirection,
-  startMigration: number = 1,
-  endMigration: number = -1
-) {
-  const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
+// export async function migrate(
+//   direction: MigrationDirection,
+//   startMigration: number = 1,
+//   endMigration: number = -1
+// ) {
+//   const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
 
-  await sql.file(`${__dirname}/migration_functions.sql`);
+//   await sql.file(`${__dirname}/migration_functions.sql`);
 
-  if (direction === "up") {
-    const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
-    for (let i = startMigration; i <= lastMigration; i++) {
-      await performMigration(direction, i);
-      logger.info(`Successfully performed migration ${i}, ${direction}`);
-    }
-  } else {
-    const lastMigration = endMigration !== -1 ? endMigration : 1;
-    for (let i = startMigration; i >= lastMigration; i--) {
-      await performMigration(direction, i);
-      logger.info(`Successfully performed migration ${i}, ${direction}`);
-    }
-  }
+//   if (direction === "up") {
+//     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
+//     for (let i = startMigration; i <= lastMigration; i++) {
+//       await performMigration(direction, i);
+//       logger.info(`Successfully performed migration ${i}, ${direction}`);
+//     }
+//   } else {
+//     const lastMigration = endMigration !== -1 ? endMigration : 1;
+//     for (let i = startMigration; i >= lastMigration; i--) {
+//       await performMigration(direction, i);
+//       logger.info(`Successfully performed migration ${i}, ${direction}`);
+//     }
+//   }
 
-  logger.info("Successfully applied migrations");
+//   logger.info("Successfully applied migrations");
 
-  // let migrations = await filterMigrationDirection(direction);
+//   // let migrations = await filterMigrationDirection(direction);
 
-  // migrations.sort();
-  // if (direction === "down") migrations.reverse();
+//   // migrations.sort();
+//   // if (direction === "down") migrations.reverse();
 
-  // migrations = filterMigrationStart(migrations, direction, startMigration);
+//   // migrations = filterMigrationStart(migrations, direction, startMigration);
 
-  // logger.debug(`Migrations to perform: ${migrations}`);
+//   // logger.debug(`Migrations to perform: ${migrations}`);
 
-  // try {
-  //     for (const migration of migrations) {
-  //         const migrationPath = `${__dirname}/${migrationsDir}/${migration}`;
+//   // try {
+//   //     for (const migration of migrations) {
+//   //         const migrationPath = `${__dirname}/${migrationsDir}/${migration}`;
 
-  //         await sql.file(migrationPath);
-  //     }
-  //     logger.info(`Successfully performed ${migrations.length} migration${migrations.length != 1 ? "s" : ""}`);
-  // } catch (err) {
-  //     logger.error(err);
-  //     return;
-  // }
-}
+//   //         await sql.file(migrationPath);
+//   //     }
+//   //     logger.info(`Successfully performed ${migrations.length} migration${migrations.length != 1 ? "s" : ""}`);
+//   // } catch (err) {
+//   //     logger.error(err);
+//   //     return;
+//   // }
+// }

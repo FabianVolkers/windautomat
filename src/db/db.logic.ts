@@ -1,4 +1,6 @@
 import { logger } from "../logger";
+import { filterMigrationDirection, performMigration, type MigrationDirection } from "./migrations";
+import { sql } from "./sql";
 
 export async function drop(force = false) {
   if (!force) {
@@ -35,4 +37,30 @@ export async function drop(force = false) {
   }
 
   process.exit();
+}
+
+export async function migrate(
+  direction: MigrationDirection,
+  startMigration: number = 1,
+  endMigration: number = -1
+) {
+  const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
+
+  await sql.file(`${__dirname}/migration_functions.sql`);
+
+  if (direction === "up") {
+    const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
+    for (let i = startMigration; i <= lastMigration; i++) {
+      await performMigration(direction, i);
+      logger.info(`Successfully performed migration ${i}, ${direction}`);
+    }
+  } else {
+    const lastMigration = endMigration !== -1 ? endMigration : 1;
+    for (let i = startMigration; i >= lastMigration; i--) {
+      await performMigration(direction, i);
+      logger.info(`Successfully performed migration ${i}, ${direction}`);
+    }
+  }
+
+  logger.info("Successfully applied migrations");
 }
