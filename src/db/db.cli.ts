@@ -1,4 +1,5 @@
 import type { ParseArgsConfig } from "util";
+import { drop } from "./db.logic";
 
 export const dbCliOptions: ParseArgsConfig["options"] = {
   start: {
@@ -12,5 +13,5 @@ export const dbCliOptions: ParseArgsConfig["options"] = {
 export const dbMethods = {
   migrate: () => console.log("migrate"),
   init: () => console.log("init"),
-  drop: () => console.log("drop")
+  drop: drop
 };
