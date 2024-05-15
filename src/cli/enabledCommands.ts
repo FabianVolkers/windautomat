@@ -1,9 +1,7 @@
+import { dbMethods } from "../db/db.cli";
+
 export const enabledCommands: any = {
-  db: {
-    migrate: () => console.log("migrate"),
-    init: () => console.log("init"),
-    drop: () => console.log("drop")
-  },
+  db: dbMethods,
   matrix: {
     auth: () => console.log("auth")
   }
