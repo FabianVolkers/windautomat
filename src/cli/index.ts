@@ -1,6 +1,8 @@
 import { parseArgs } from "util";
+
 import { unlock } from "../modules/bitlocker/bitlocker.logic";
 import { config } from "../config";
+import { logger } from "../logger";
 
 export let { values, positionals }: { values: any; positionals: string[] } = { values: {}, positionals: [] };
 
@@ -19,16 +21,15 @@ export function loadCmdLineArgs() {
   positionals = args.positionals;
 }
 
-const commands: any = {
-  db: {
-    migrate: () => console.log("migrate"),
-    init: () => console.log("init"),
-    drop: () => console.log("drop")
-  },
-  matrix: {
-    auth: () => console.log("auth")
+const commands: { [key: string]: any } = {};
+
+export async function registerCommands() {
+  const { enabledCommands } = await import("./enabledCommands");
+  for (const moduleName in enabledCommands) {
+    logger.info(`Enabling commands for ${moduleName}...`);
+    commands[moduleName] = enabledCommands[moduleName];
   }
-};
+}
 
 /**
  * Recursively traverses the cmds object until it finds a command
