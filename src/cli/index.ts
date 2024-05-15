@@ -23,6 +23,9 @@ export function loadCmdLineArgs() {
 
 const commands: { [key: string]: any } = {};
 
+/**
+ * Load enabled commands into commands object
+ */
 export async function registerCommands() {
   const { enabledCommands } = await import("./enabledCommands");
   for (const moduleName in enabledCommands) {
