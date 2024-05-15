@@ -5,10 +5,11 @@ import { logger, setLogger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerRoutes } from "./http/router";
-import { getCommand, loadCmdLineArgs, cli, values, positionals } from "./cli";
+import { getCommand, loadCmdLineArgs, values, positionals } from "./cli";
 import { unlock } from "./modules/bitlocker/bitlocker.logic";
 import { startFullServer, startUnlockServer } from "./server";
 import { serverEntrypoint } from "./entrypoint.server";
+import { cliEntrypoint } from "./entrypoint.cli";
 
 function detectEnv() {
   loadCmdLineArgs();
@@ -30,7 +31,7 @@ async function main() {
   if (runningEnv === "cli") {
     logger.debug("Starting CLI...");
 
-    await cli(values, positionals);
+    await cliEntrypoint();
 
     return;
   }
