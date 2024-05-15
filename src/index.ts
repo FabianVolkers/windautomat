@@ -1,35 +1,43 @@
 import { config, loadInitialConfig, reloadConfig } from "./config";
 import { startHttpServer } from "./http";
 import { setupMatrixIntegration } from "./integrations/matrix";
-import { logger } from "./logger";
+import { logger, setLogger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerRoutes } from "./http/router";
-import { getCommand, getCmdLineArgs, cli } from "./cli";
+import { getCommand, loadCmdLineArgs, cli, values, positionals } from "./cli";
 import { unlock } from "./modules/bitlocker/bitlocker.logic";
 import { startFullServer, startUnlockServer } from "./server";
 
 let unlockServer: any;
 let intervalID: Timer;
 
+function detectEnv() {
+  loadCmdLineArgs();
+  return positionals.length > 2 ? "cli" : "server";
+}
+
 async function main() {
+  const runningEnv = detectEnv();
+  setLogger(runningEnv);
+
+  logger.debug(`Detected execution environment ${runningEnv}`);
+
   await loadInitialConfig();
 
-  const { values, positionals } = getCmdLineArgs();
-
   if (!positionals[1].endsWith("index.ts")) {
-    logger.debug("Running from single executable");
+    logger.debug("Running from compiled executable");
   }
 
-  if (positionals.length > 2) {
-    logger.debug("Commandline args detected, starting CLI interface");
-    // hand off to cli/index.ts
-    //start cli
+  if (runningEnv === "cli") {
+    logger.debug("Starting CLI...");
+
     await cli(values, positionals);
 
-    // after cli process is finished, return
     return;
   }
+
+  logger.debug("Starting server...");
 
   // client.start().then(() => logger.info("Matrix Client started!"));
 

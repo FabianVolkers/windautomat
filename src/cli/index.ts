@@ -2,7 +2,21 @@ import { parseArgs } from "util";
 import { unlock } from "../modules/bitlocker/bitlocker.logic";
 import { config } from "../config";
 
-export async function cli(values: any, positionals: string[]) {
+export let { values, positionals }: { values: any; positionals: string[] } = { values: {}, positionals: [] };
+
+export function loadCmdLineArgs() {
+  const args = parseArgs({
+    args: Bun.argv,
+    options: {},
+    strict: true,
+    allowPositionals: true
+  });
+
+  values = args.values;
+  positionals = args.positionals;
+}
+
+export async function cli(options = values, args = positionals) {
   if (!config.BITWARDEN_ACCESS_TOKEN) {
     process.stdout.write("Please enter the master password:");
 
@@ -19,20 +33,8 @@ export async function cli(values: any, positionals: string[]) {
     console.log("Already unlocked, proceeding");
   }
 
-  const cmd = getCommand(positionals.slice(2));
+  const cmd = getCommand(args.slice(2));
   if (cmd) cmd();
-}
-
-export function getCmdLineArgs() {
-  const { values, positionals } = parseArgs({
-    args: Bun.argv,
-    options: {},
-    strict: true,
-    allowPositionals: true
-  });
-
-  console.log(values);
-  return { values, positionals };
 }
 
 const commands: any = {
