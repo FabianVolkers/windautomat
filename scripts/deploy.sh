@@ -93,11 +93,32 @@ echo "Ensure $WINDAUTOMAT_WORKING_DIR exists"
 sudo mkdir -p $WINDAUTOMAT_WORKING_DIR
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_PATH
 
-printf "\n\n#################################################################################\n\n"
-echo "The database is not automatically initialised"
-echo "Please perform migrations manually"
-echo "Check https://github.com/FabianVolkers/windautomat/tree/main/src/db for details"
-printf "\n\n#################################################################################\n\n"
+echo "Checking if postgres user windautomat exists"
+if sudo -u postgres psql postgres -tXAc "SELECT 1 FROM pg_roles WHERE rolname='windautomat'" | grep -q 1; then
+    echo "posrtgres user windautomat already exists"
+else
+    echo "Creating postgres user windautomat"
+    sudo -u postgres createuser windautomat
+fi
+
+echo "Checking if database windautomat exists"
+if sudo -u postgres psql -lqt | cut -d \| -f 1 | grep -qw windautomat; then
+    echo "Found database windautomat"
+else
+    echo "Creating database windautomat"
+    sudo -u postgres createdb --owner windautomat windautomat
+fi
+
+echo "Checking if schema windautomat exists"
+if sudo -u postgres psql windautomat -tXAc "SELECT 1 FROM information_schema.schemata WHERE schema_name = 'windautomat';" | grep -q 1; then
+    echo "Schema windautomat already exists"
+else
+    echo "Creating schema windautomat"
+    sudo -u postgres psql windautomat -tXAc "CREATE SCHEMA AUTHORIZATION windautomat;"
+fi
+
+echo "Performing database migrations"
+$WINDAUTOMAT_PATH db migrate
 
 echo "Creating systemd service file"
 
