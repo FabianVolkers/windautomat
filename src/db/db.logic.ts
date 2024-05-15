@@ -18,8 +18,6 @@ export async function drop(force = false) {
     }
   }
 
-  const { sql } = await import("./sql");
-
   // drop all tables in db
   console.log("Dropping all tables");
   const tableNames = await sql`
@@ -46,7 +44,7 @@ export async function migrate(
 ) {
   const nMigrationsAvaible = (await filterMigrationDirection(direction)).length;
 
-  await sql.file(`${__dirname}/migration_functions.sql`);
+  await sql.file(`${__dirname}/migrations/migration_functions.sql`);
 
   if (direction === "up") {
     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
