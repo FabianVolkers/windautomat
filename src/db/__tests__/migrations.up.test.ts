@@ -1,4 +1,4 @@
-import { test, expect, afterEach, beforeEach, beforeAll } from "bun:test";
+import { test, afterEach, beforeAll } from "bun:test";
 import { loadInitialConfig, reloadConfig } from "../../config";
 import type { MigrationDirection } from "../migrations";
 
