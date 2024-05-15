@@ -3,7 +3,7 @@ import { parseArgs } from "util";
 import { unlock } from "../modules/bitlocker/bitlocker.logic";
 import { config } from "../config";
 import { logger } from "../logger";
-import { enabledOptions } from "./enabledCommands";
+// import { enabledOptions } from "./enabledCommands";
 
 export let { values, positionals }: { values: any; positionals: string[] } = { values: {}, positionals: [] };
 
@@ -13,8 +13,8 @@ export let { values, positionals }: { values: any; positionals: string[] } = { v
 export function loadCmdLineArgs() {
   const args = parseArgs({
     args: Bun.argv,
-    options: enabledOptions,
-    strict: true,
+    // options: enabledOptions,
+    strict: false,
     allowPositionals: true
   });
 
@@ -47,7 +47,7 @@ export const getCommand = (args: string[], cmds = commands): Function | void => 
   }
 
   if (!(cmds instanceof Function)) {
-    console.log("error not found");
+    logger.error(`Command not found while evaluating "${positionals.slice(2).join(" ")}"`);
     return;
   }
 
