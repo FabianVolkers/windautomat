@@ -2,8 +2,7 @@ import { logger } from "../logger";
 import { performMigration, type MigrationDirection } from "./migrations";
 import { downVersions, upVersions } from "./migrations/versions";
 import { sql } from "./sql";
-// @ts-ignore
-import migration_functions from "./migrations/utils/migration_functions.sql" with { type: "file" };
+import { utils } from "./migrations/utils";
 
 export async function drop(force = false) {
   if (!force) {
@@ -48,18 +47,20 @@ export async function migrate(
   const versions = direction === "up" ? upVersions : downVersions;
   const nMigrationsAvaible = versions.length;
 
-  await sql.file(migration_functions);
+  await utils.migration_functions();
 
   if (direction === "up") {
     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
     for (let i = startMigration; i <= lastMigration; i++) {
-      await performMigration(direction, i);
+      await versions[i - 1]();
+      // await performMigration(direction, i);
       logger.info(`Successfully performed migration ${i}, ${direction}`);
     }
   } else {
     const lastMigration = endMigration !== -1 ? endMigration : 1;
     for (let i = startMigration; i >= lastMigration; i--) {
-      await performMigration(direction, i);
+      // await performMigration(direction, i);
+      await versions[i - 1]();
       logger.info(`Successfully performed migration ${i}, ${direction}`);
     }
   }
