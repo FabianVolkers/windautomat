@@ -1,7 +1,7 @@
 import { values, positionals, getCommand, registerCommands, loadCmdLineArgs } from "./cli";
 import { config, reloadConfig } from "./config";
 import { logger } from "./logger";
-import { unlock } from "./modules/bitlocker/bitlocker.logic";
+import { unlock } from "./modules/encryption/encryption.logic";
 
 export async function cliEntrypoint(options = values, args = positionals) {
   if (!config.BITWARDEN_ACCESS_TOKEN) {

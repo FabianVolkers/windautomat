@@ -3,7 +3,7 @@ import { JSONRPCServer } from "json-rpc-2.0/dist/server";
 import { logger } from "../logger";
 import type { IServerParams } from "../rpc";
 import { enabledModules } from "./enabledModules";
-import { lock, unlock } from "./bitlocker/bitlocker.methods";
+import { lock, unlock } from "./encryption/encryption.methods";
 
 export const modules = enabledModules;
 
