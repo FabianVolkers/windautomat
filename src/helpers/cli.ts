@@ -1,10 +1,9 @@
-export async function getUserInput(prompt: string) {
-  process.stdout.write(prompt);
-  let value = "";
-  for await (const line of console) {
-    value = line;
-    break;
-  }
+import { question } from "readline-sync";
+
+export async function getUserInput(prompt: string, password = false) {
+  const value = question(prompt, {
+    hideEchoBack: password
+  });
 
   return value;
 }
