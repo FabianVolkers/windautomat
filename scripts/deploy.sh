@@ -91,6 +91,7 @@ rm /tmp/$NAME*
 
 echo "Ensure $WINDAUTOMAT_WORKING_DIR exists"
 sudo mkdir -p $WINDAUTOMAT_WORKING_DIR
+sudo chown -R $WINDAUTOMAT_WORKING_DIR
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_PATH
 
 # Write ENV vars starting with WINDAUTOMAT_ to .env file
