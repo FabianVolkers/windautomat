@@ -93,6 +93,13 @@ echo "Ensure $WINDAUTOMAT_WORKING_DIR exists"
 sudo mkdir -p $WINDAUTOMAT_WORKING_DIR
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_PATH
 
+# Write ENV vars starting with WINDAUTOMAT_ to .env file
+env | grep ^WINDAUTOMAT_ | sed "s/WINDAUTOMAT_//g" > $WINDAUTOMAT_WORKING_DIR/.env
+
+##################
+# Database setup #
+##################
+
 echo "Checking if postgres user windautomat exists"
 if sudo -u postgres psql postgres -tXAc "SELECT 1 FROM pg_roles WHERE rolname='windautomat'" | grep -q 1; then
     echo "posrtgres user windautomat already exists"
