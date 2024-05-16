@@ -4,6 +4,17 @@ import { logger } from "./logger";
 import { unlock } from "./modules/encryption/encryption.logic";
 
 export async function cliEntrypoint(options = values, args = positionals) {
+  loadCmdLineArgs();
+  if (args.length == 0) {
+    args = positionals;
+  }
+
+  if (positionals[2] === "encryption" && positionals[3] === "lock") {
+    const { lock } = await import("./modules/encryption/encryption.cli");
+    await lock();
+
+    return;
+  }
   if (!config.BITWARDEN_ACCESS_TOKEN) {
     process.stdout.write("Please enter the master password:");
 
@@ -21,11 +32,6 @@ export async function cliEntrypoint(options = values, args = positionals) {
   }
 
   await reloadConfig();
-
-  loadCmdLineArgs();
-  if (args.length == 0) {
-    args = positionals;
-  }
 
   await registerCommands();
 
