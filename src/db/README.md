@@ -19,6 +19,7 @@ bun db:migrate
 title: WindAutomat Schema
 ---
 erDiagram
+
     APPLICATION {
         id UUID "DEFAULT gen_random_uuid ()"
         name VARCHAR(80)
@@ -86,8 +87,15 @@ erDiagram
 
     MACHINE ||--|| VIRTUAL_MACHINE_DETAILS: "Is"
 
+    TMUX_SESSION }O--|| MACHINE: "On"
     VIRTUAL_MACHINE_DETAILS }O--|| HYPERVISOR: "On"
     DEPLOYMENT }O--|| MACHINE: "on"
+
+    TMUX_SESSION {
+        id UUID
+        machine_id UUID "References machines(id)"
+    }
+
 
     MIGRATION {
         id number
