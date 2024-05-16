@@ -1,0 +1,8 @@
+import { z } from "zod";
+
+const tmuxSessionSchema = z.object({
+  id: z.string().uuid(),
+  machine_id: z.string().uuid()
+});
+
+export type TmuxSession = z.infer<typeof tmuxSessionSchema>;
