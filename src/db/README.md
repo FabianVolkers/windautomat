@@ -56,6 +56,7 @@ erDiagram
     DEPLOYMENT ||--|O CONFIG_UNIVENTION: "has config"
 
     APPLICATION ||--|| CONFIG_TABLE: "Has config schema"
+    TASK }O--|| DEPLOYMENT: "Belongs to"
     APPLICATION ||--O{ DEPLOYMENT: "is deployed in"
     OPERATING_SYSTEM ||--O{ MACHINE: "Has Base OS"
 
@@ -89,11 +90,21 @@ erDiagram
 
     TMUX_SESSION }O--|| MACHINE: "On"
     VIRTUAL_MACHINE_DETAILS }O--|| HYPERVISOR: "On"
+
     DEPLOYMENT }O--|| MACHINE: "on"
 
     TMUX_SESSION {
         id UUID
         machine_id UUID "References machines(id)"
+    }
+
+    TASK }O--|| TMUX_SESSION: "Runs in"
+
+    TASK {
+        id UUID
+        status string "scheduled|running|success|failed"
+        deployment_id UUID "References deployments(id)"
+        tmux_session_id UUID "References tmux_sessions(id)"
     }
 
 
