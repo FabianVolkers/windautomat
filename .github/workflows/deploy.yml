@@ -8,6 +8,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get install -y unzip
       - uses: oven-sh/setup-bun@v1
       # Run deploy script
       - run: bun run deploy --user github-actions-runner --target ${{ env.TARGET_SERVER }} --version ${{ env.VERSION }}

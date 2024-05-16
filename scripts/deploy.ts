@@ -55,14 +55,13 @@ async function main() {
 
   const configVars = Object.entries(Bun.env)
     .filter(([k, v]) => k.startsWith(envVarPrefix))
-    .map(([k, v]) => [k.replace(envVarPrefix, ""), v])
     .map(([k, v]) => `export ${k}=${v};`)
     .join(" ");
 
   await $`cat scripts/deploy.sh | ${{ raw: sshCommand }} \
           "export VERSION=${version}; \
           export GITHUB_TOKEN=${githubToken}; \
-          ${{ raw: configVars }}
+          ${{ raw: configVars }} \
           bash -"`;
 }
 
