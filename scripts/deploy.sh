@@ -94,7 +94,7 @@ sudo mkdir -p $WINDAUTOMAT_WORKING_DIR
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_PATH
 
 # Write ENV vars starting with WINDAUTOMAT_ to .env file
-env | grep ^WINDAUTOMAT_ | sed "s/WINDAUTOMAT_//g" > $WINDAUTOMAT_WORKING_DIR/.env
+env | grep ^WINDAUTOMAT_ | sed "s/WINDAUTOMAT_//g" | sudo -u windautomat tee > $WINDAUTOMAT_WORKING_DIR/.env
 
 ##################
 # Database setup #
