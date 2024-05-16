@@ -1,22 +1,10 @@
 import { cryptr } from "../../cryptr";
+import { getUserInput } from "../../helpers/cli";
 import * as encryption from "./encryption.logic";
 
 export async function lock(services = { cryptr }) {
-  process.stdout.write("Please enter the secret to be encrypted: ");
-
-  let secret = "";
-  for await (const line of console) {
-    secret = line;
-    break;
-  }
-
-  process.stdout.write("Please enter the master password: ");
-
-  let password = "";
-  for await (const line of console) {
-    password = line;
-    break;
-  }
+  const secret = await getUserInput("Please enter the secret to be encrypted:\n");
+  const password = await getUserInput("Please enter the master password:\n");
 
   if (password !== "" && secret !== "") {
     await encryption.lock({ password, secret }, services);
