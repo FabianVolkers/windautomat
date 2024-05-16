@@ -1,6 +1,5 @@
 import * as db from "./db.logic";
 import { parseArgs } from "util";
-import type { MigrationDirection } from "./migrations";
 
 function migrate() {
   const { values } = parseArgs({
@@ -25,7 +24,7 @@ function migrate() {
 
   const { direction, start, end } = values;
 
-  db.migrate(direction as MigrationDirection, parseInt(start as string), parseInt(end as string));
+  db.migrate(direction as db.MigrationDirection, parseInt(start as string), parseInt(end as string));
 }
 
 function drop() {

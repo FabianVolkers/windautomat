@@ -1,6 +1,6 @@
 import { parseArgs } from "util";
 
-import { unlock } from "../modules/bitlocker/bitlocker.logic";
+import { unlock } from "../modules/encryption/encryption.logic";
 import { config } from "../config";
 import { logger } from "../logger";
 // import { enabledOptions } from "./enabledCommands";

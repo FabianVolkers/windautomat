@@ -1,31 +1,34 @@
 import { values, positionals, getCommand, registerCommands, loadCmdLineArgs } from "./cli";
 import { config, reloadConfig } from "./config";
+import { getUserInput } from "./helpers/cli";
 import { logger } from "./logger";
-import { unlock } from "./modules/bitlocker/bitlocker.logic";
+import { unlock } from "./modules/encryption/encryption.logic";
 
 export async function cliEntrypoint(options = values, args = positionals) {
-  if (!config.BITWARDEN_ACCESS_TOKEN) {
-    process.stdout.write("Please enter the master password:");
+  loadCmdLineArgs();
+  if (args.length == 0) {
+    args = positionals;
+  }
 
-    let password: string;
-    for await (const line of console) {
-      password = line;
+  if (positionals[2] === "encryption" && positionals[3] === "lock") {
+    const { lock } = await import("./modules/encryption/encryption.cli");
+    await lock();
+
+    return;
+  }
+  if (!config.BITWARDEN_ACCESS_TOKEN) {
+    let password = await getUserInput("Please enter the master password: ", true);
+    while (true) {
       if (await unlock({ password })) {
         break;
-      } else {
-        process.stdout.write("Incorrect password, try again:");
       }
+      password = await getUserInput("Invalid password, please try again: ", true);
     }
   } else {
     console.log("Already unlocked, proceeding");
   }
 
   await reloadConfig();
-
-  loadCmdLineArgs();
-  if (args.length == 0) {
-    args = positionals;
-  }
 
   await registerCommands();
 

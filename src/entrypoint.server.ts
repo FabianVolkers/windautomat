@@ -1,6 +1,6 @@
 import { config } from "./config";
 import { logger } from "./logger";
-import { unlock } from "./modules/bitlocker/bitlocker.logic";
+import { unlock } from "./modules/encryption/encryption.logic";
 import { startFullServer, startUnlockServer } from "./server";
 
 export async function serverEntrypoint() {

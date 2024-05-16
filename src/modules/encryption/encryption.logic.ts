@@ -6,6 +6,14 @@ export async function unlock(params: { password: string }, services = { cryptr }
   const { password } = params;
   const { cryptr } = services;
 
+  // check if secret file exists
+  const masterKeyFile = Bun.file(config.ENCRYTPED_MASTER_KEY_FILE);
+
+  if (!(await masterKeyFile.exists())) {
+    logger.error("Master password does not exist, create one using the lock method");
+    return false;
+  }
+
   const decrypted = await cryptr.decrypt(password);
 
   if (decrypted) {

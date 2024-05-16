@@ -1,11 +1,11 @@
 import { applicationMethods } from "./applications";
-import { bitlockerMethods } from "./bitlocker";
+import { encryptionMethods } from "./encryption";
 import { configMethods } from "./configs";
 import { debianMethods } from "./operatingSystems/debian";
 
 export const enabledMethods: any = {
   ...applicationMethods,
   ...configMethods,
-  ...bitlockerMethods,
+  ...encryptionMethods,
   ...debianMethods
 };
