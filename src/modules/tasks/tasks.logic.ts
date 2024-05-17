@@ -28,7 +28,7 @@ export async function scheduleTask(params: { command: string; deploymentId: stri
 export async function startTask(params: { task: Task }, services = { sql }) {
   const { task } = params;
   console.log(task);
-  switch (task.command) {
+  switch (task.options.command) {
     case "checkForUpdate":
       // application.CheckForUpdate OR operatingSystem.checkForUpdate
       // checkForUpdate
@@ -43,6 +43,6 @@ export async function startTask(params: { task: Task }, services = { sql }) {
       // restoreBackup()
       break;
     default:
-      logger.error(`Unknown command ${task.command} for task ${task.id}`);
+      logger.error(`Unknown command ${task.options.command} for task ${task.id}`);
   }
 }
