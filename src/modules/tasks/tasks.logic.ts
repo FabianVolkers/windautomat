@@ -26,6 +26,7 @@ export async function scheduleTask(params: { command: string; deploymentId: stri
 }
 
 export async function getNextTaskForMachine(params: { machineId: string }, services = { sql }) {
+  // TODO: needs to check whether task_needed is success
   const { machineId } = params;
   const { sql } = services;
   const [nextTask] = await sql<Task[]>`
