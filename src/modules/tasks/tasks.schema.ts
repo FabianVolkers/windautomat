@@ -1,11 +1,19 @@
 import { z } from "zod";
 
+const taskOptionsSchema = z.object({
+  command: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
+  deployment_id: z.string().uuid().optional(),
+  tmux_session_id: z.string().uuid().optional()
+});
+
+export type TaskOptions = z.infer<typeof taskOptionsSchema>;
+
 const taskSchema = z.object({
   id: z.string().uuid(),
-  command: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
+  needs_task: z.string().uuid(),
+  machine_id: z.string().uuid(),
+  options: taskOptionsSchema,
   status: z.enum(["scheduled", "running", "success", "failed"]),
-  deployment_id: z.string().uuid(),
-  tmux_session_id: z.string().uuid(),
   scheduled_at: z.date(),
   finished_at: z.date().optional()
 });
