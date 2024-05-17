@@ -16,3 +16,5 @@ export async function getActiveTmuxSessionForMachine(params: { machineId: string
 
   return tmuxSession;
 }
+
+// TODO: add sync tmux sessions function
