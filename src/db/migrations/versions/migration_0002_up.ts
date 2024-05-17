@@ -8,18 +8,6 @@ export async function migration_0002_up() {
     );
   `;
 
-  await sql`CREATE TABLE windautomat.commands (name VARCHAR(128) PRIMARY KEY DEFAULT 'command');`;
-
-  await sql`
-    INSERT INTO
-      windautomat.commands
-    VALUES
-      ('checkForUpdate'),
-      ('performUpdate'),
-      ('createBackup'),
-      ('restoreBackup');
-  `;
-
   await sql`CREATE TYPE status AS ENUM('scheduled', 'running', 'success', 'failed')`;
   await sql`CREATE TYPE update_target AS ENUM('application', 'operating_system')`;
 
@@ -28,7 +16,6 @@ export async function migration_0002_up() {
       id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
       needs_task UUID REFERENCES windautomat.tasks (id),
       machine_id UUID REFERENCES windautomat.machines (id),
-      command VARCHAR(128) REFERENCES windautomat.commands (name),
       options JSONB,
       status status NOT NULL DEFAULT 'scheduled',
       scheduled_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
