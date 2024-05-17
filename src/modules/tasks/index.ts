@@ -1,39 +1,41 @@
 import { logger } from "../../logger";
-import { startTask } from "./tasks.logic";
 import type { NotifyPayload, Task } from "./tasks.schema";
 
 export async function registerTaskListener() {
   const { sql } = await import("../../db/sql");
+  const { startTask } = await import("./tasks.logic");
 
   await sql.listen("tasks", async (value: string) => {
     const payload: NotifyPayload = JSON.parse(value);
 
-    logger.debug(`Received notify event ${payload.status}`);
+    const { timestamp, data } = payload;
+
+    logger.debug(`Received notify event at ${timestamp} with status ${data.status}`);
 
     let runningTaskExists = false;
-    if (payload.status === "scheduled") {
+    if (data.status === "scheduled") {
       const [runningTask] = await sql<Task[]>`
         SELECT
           *
         FROM
           windautomat.tasks
         WHERE
-          machine_id = ${payload.machineId}
-          AND status = "running";
+          machine_id = ${data.machine_id}
+          AND status = 'running';
       `;
       runningTaskExists = runningTask !== undefined;
     }
     // check if running task exists for machine
     // if not or if task complete
-    if (!runningTaskExists && payload.status === "success") {
+    if (!runningTaskExists && data.status === "success") {
       const [nextTask] = await sql<Task[]>`
         SELECT
           *
         FROM
           windautomat.tasks
         WHERE
-          machine_id = ${payload.machineId}
-          AND status = "scheduled"
+          machine_id = ${data.machine_id}
+          AND status = 'scheduled'
         ORDER BY
           scheduled_at ASC;
       `;
@@ -42,6 +44,11 @@ export async function registerTaskListener() {
         await startTask({ task: nextTask });
         // start next task
       }
+    }
+
+    if (data.status === "failed") {
+      logger.warn(`Task ${data.id} failed`);
+      // send matrix notification
     }
 
     //

@@ -5,35 +5,32 @@ import { getMachineForDeployment } from "../machines/machines.logic";
 import { getActiveTmuxSessionForMachine } from "../tmuxSessions/tmuxSessions.logic";
 import type { Task } from "./tasks.schema";
 
-export async function scheduleTask(params: { deploymentId: string }, services = { sql }) {
-  const { deploymentId } = params;
+export async function scheduleTask(params: { command: string; deploymentId: string }, services = { sql }) {
+  const { command, deploymentId } = params;
   const { sql } = services;
-  const taskId = crypto.randomUUID();
 
   const machine = await getMachineForDeployment(deploymentId);
 
-  const tmuxSession = await getActiveTmuxSessionForMachine({ machineId: machine.id });
-
   await sql`
     INSERT INTO
-      windautomat.tasks
+      windautomat.tasks (command, machine_id)
     VALUES
       (
-        ${taskId},
-        "scheduled",
-        ${deploymentId},
-        ${tmuxSession.id}
+        ${command},
+        ${machine.id}
       );
   `;
 
-  const notifyPayload = { taskId, status: "scheduled" };
-  await sql.notify("tasks", JSON.stringify(notifyPayload));
+  // const notifyPayload = { taskId, status: "scheduled" };
+  // await sql.notify("tasks", JSON.stringify(notifyPayload));
 }
 
 export async function startTask(params: { task: Task }, services = { sql }) {
   const { task } = params;
-  switch (task.type) {
+  console.log(task);
+  switch (task.command) {
     case "checkForUpdate":
+      // application.CheckForUpdate OR operatingSystem.checkForUpdate
       // checkForUpdate
       break;
     case "performUpdate":
@@ -46,6 +43,6 @@ export async function startTask(params: { task: Task }, services = { sql }) {
       // restoreBackup()
       break;
     default:
-      logger.error("Unknown command");
+      logger.error(`Unknown command ${task.command} for task ${task.id}`);
   }
 }

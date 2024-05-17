@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const taskSchema = z.object({
   id: z.string().uuid(),
-  type: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
+  command: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
   status: z.enum(["scheduled", "running", "success", "failed"]),
   deployment_id: z.string().uuid(),
   tmux_session_id: z.string().uuid(),
@@ -13,8 +13,14 @@ const taskSchema = z.object({
 export type Task = z.infer<typeof taskSchema>;
 
 const notifyPayloadSchema = z.object({
-  taskId: z.string().uuid(),
-  status: z.enum(["scheduled", "running", "success", "failed"]),
-  machineId: z.string().uuid()
+  timestamp: z.date(),
+  operation: z.enum(["UPDATE", "INSERT", "DELETE"]),
+  schema: z.string(),
+  table: z.string(),
+  data: z.object({
+    id: z.string().uuid(),
+    status: z.enum(["scheduled", "running", "success", "failed"]),
+    machine_id: z.string().uuid()
+  })
 });
 export type NotifyPayload = z.infer<typeof notifyPayloadSchema>;
