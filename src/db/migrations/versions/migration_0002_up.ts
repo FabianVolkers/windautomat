@@ -21,14 +21,18 @@ export async function migration_0002_up() {
   `;
 
   await sql`CREATE TYPE status AS ENUM('scheduled', 'running', 'success', 'failed')`;
+  await sql`CREATE TYPE update_target AS ENUM('application', 'operating_system')`;
 
   await sql`
     CREATE TABLE windautomat.tasks (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      command VARCHAR(128) REFERENCES windautomat.commands (name),
+      needs_task UUID REFERENCES windautomat.tasks (id),
       machine_id UUID REFERENCES windautomat.machines (id),
+      command VARCHAR(128) REFERENCES windautomat.commands (name),
+      options JSONB,
       status status NOT NULL DEFAULT 'scheduled',
-      scheduled_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+      scheduled_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+      finished_at TIMESTAMP WITH TIME ZONE
     );
   `;
 
