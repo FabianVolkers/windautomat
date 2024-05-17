@@ -1,6 +1,6 @@
 import { sql } from "../../db/sql";
 import { logger } from "../../logger";
-import { getNextTaskForMachine, startTask } from "./tasks.logic";
+import { getNextTaskForMachine, getRunningTaskForMachine, startTask } from "./tasks.logic";
 import type { NotifyPayload, Task } from "./tasks.schema";
 
 export async function taskListener(value: string) {
@@ -12,15 +12,7 @@ export async function taskListener(value: string) {
 
   let runningTaskExists = false;
   if (data.status === "scheduled") {
-    const [runningTask] = await sql<Task[]>`
-      SELECT
-        *
-      FROM
-        windautomat.tasks
-      WHERE
-        machine_id = ${data.machine_id}
-        AND status = 'running';
-    `;
+    const runningTask = getRunningTaskForMachine({ machineId: data.machine_id });
     runningTaskExists = runningTask !== undefined;
   }
   // check if running task exists for machine

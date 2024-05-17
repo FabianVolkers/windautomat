@@ -25,6 +25,23 @@ export async function scheduleTask(params: { command: string; deploymentId: stri
   // await sql.notify("tasks", JSON.stringify(notifyPayload));
 }
 
+export async function getRunningTaskForMachine(params: { machineId: string }, services = { sql }) {
+  const { machineId } = params;
+  const { sql } = services;
+
+  const [runningTask] = await sql<Task[]>`
+    SELECT
+      *
+    FROM
+      windautomat.tasks
+    WHERE
+      machine_id = ${machineId}
+      AND status = 'running';
+  `;
+
+  return runningTask;
+}
+
 export async function getNextTaskForMachine(params: { machineId: string }, services = { sql }) {
   // TODO: needs to check whether task_needed is success
   const { machineId } = params;
