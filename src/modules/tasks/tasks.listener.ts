@@ -1,7 +1,6 @@
-import { sql } from "../../db/sql";
 import { logger } from "../../logger";
 import { getNextTaskForMachine, getRunningTaskForMachine, startTask } from "./tasks.logic";
-import type { NotifyPayload, Task } from "./tasks.schema";
+import type { NotifyPayload } from "./tasks.schema";
 
 export async function taskListener(value: string) {
   const payload: NotifyPayload = JSON.parse(value);
