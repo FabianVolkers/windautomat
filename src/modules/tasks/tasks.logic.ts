@@ -25,6 +25,24 @@ export async function scheduleTask(params: { command: string; deploymentId: stri
   // await sql.notify("tasks", JSON.stringify(notifyPayload));
 }
 
+export async function getNextTaskForMachine(params: { machineId: string }, services = { sql }) {
+  const { machineId } = params;
+  const { sql } = services;
+  const [nextTask] = await sql<Task[]>`
+    SELECT
+      *
+    FROM
+      windautomat.tasks
+    WHERE
+      machine_id = ${machineId}
+      AND status = 'scheduled'
+    ORDER BY
+      scheduled_at ASC;
+  `;
+
+  return nextTask;
+}
+
 export async function startTask(params: { task: Task }, services = { sql }) {
   const { task } = params;
   console.log(task);
