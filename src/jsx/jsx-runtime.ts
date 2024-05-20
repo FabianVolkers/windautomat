@@ -1,9 +1,12 @@
+// https://dev.to/afl_ext/how-to-render-jsx-to-whatever-you-want-with-a-custom-jsx-renderer-cjk
+
 import { renderJSX } from "./render";
 import type { JSXChildren, JSXNode, RenderedNode } from "./types";
 
-namespace JSX {
+export type HTMLAttributes = Record<string, JSXNode | undefined> & JSXChildren;
+
+export namespace JSX {
   // Set the attributes to allow any keys and very permissive values
-  export type HTMLAttributes = Record<string, JSXNode | undefined> & JSXChildren;
   // Allow any HTML tag
   export type IntrinsicElements = Record<string, HTMLAttributes>;
 
@@ -13,7 +16,7 @@ namespace JSX {
 }
 
 // Export the main namespace
-export type { JSX };
+// export { JSX };
 
 // Export factories
 export const jsx = renderJSX;

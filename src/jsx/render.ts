@@ -1,4 +1,4 @@
-import type { JSX } from "./jsx-runtime";
+import type { HTMLAttributes, JSX } from "./jsx-runtime";
 import { escapeHTML, escapeProp, serialize } from "./serialize";
 import { RenderedNode, type FunctionComponent } from "./types";
 
@@ -13,7 +13,7 @@ function renderTag(tag: string, attributes: string, children: string): string {
   }
 }
 
-function renderChildren(attributes: JSX.HTMLAttributes): string {
+function renderChildren(attributes: HTMLAttributes): string {
   const children = attributes.children;
   if (!children) {
     return "";
@@ -22,7 +22,7 @@ function renderChildren(attributes: JSX.HTMLAttributes): string {
   return childrenArray.map((c) => serialize(c, escapeHTML)).join("");
 }
 
-function renderAttributes(attributes: JSX.HTMLAttributes): string {
+function renderAttributes(attributes: HTMLAttributes): string {
   return Object.entries(attributes)
     .filter((prop) => prop[0] !== "children")
     .map((prop) => {
@@ -34,7 +34,7 @@ function renderAttributes(attributes: JSX.HTMLAttributes): string {
 
 export function renderJSX(
   tag: string | FunctionComponent | undefined,
-  props: JSX.HTMLAttributes,
+  props: HTMLAttributes,
   _key?: string
 ): JSX.Element {
   if (typeof tag === "function") {
