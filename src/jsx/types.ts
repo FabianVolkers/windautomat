@@ -1,5 +1,9 @@
 export class RenderedNode {
   public constructor(public readonly string: string) {}
+
+  toString() {
+    return this.string;
+  }
 }
 
 interface RawContentNode {
