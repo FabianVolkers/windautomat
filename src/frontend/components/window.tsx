@@ -1,5 +1,5 @@
 export const Window = (props: any) => (
-  <div class="window draggable-source" style="width: 300px; left:0px; top: 0px">
+  <div class="window draggable-source" style="width: 60vw; left:0px; top: 0px">
     <div class="title-bar">
       <div class="title-bar-text" style="width: 100%;">
         {props.title}
