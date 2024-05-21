@@ -6,6 +6,9 @@ const Home = () => (
     <Window title="Home">
       <p>This is the widnaumtat</p>
     </Window>
+    <Window title="Deployments">
+      <p>This is the widnaumtat</p>
+    </Window>
   </Base>
 );
 
