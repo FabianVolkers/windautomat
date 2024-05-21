@@ -85,4 +85,9 @@ main {
   /* height: calc(100vh - 10vh - 19px - 16px - 6px); */
   background-color: var(--win-98-teal);
   flex: 1 1 auto;
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px grey,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
 }
