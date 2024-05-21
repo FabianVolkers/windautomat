@@ -1,7 +1,9 @@
 export const Window = (props: any) => (
   <div class="window draggable-source" style="width: 300px">
     <div class="title-bar">
-      <div class="title-bar-text">{props.title}</div>
+      <div class="title-bar-text" style="width: 100%;">
+        {props.title}
+      </div>
       <div class="title-bar-controls">
         <button aria-label="Minimize"></button>
         <button aria-label="Maximize"></button>
