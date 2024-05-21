@@ -1,3 +1,8 @@
+:root {
+  --win-98-teal: #008080;
+  --win-98-grey: #c0c0c0;
+}
+
 @font-face {
   font-family: "opensans";
   src: url("./OpenSans-VariableFont_wdth\,wght.ttf");
@@ -6,8 +11,10 @@
 html,
 body {
   height: 100%;
-  font-family: opensans;
-  background-color: rgb(1, 162, 92);
+  /* font-family: opensans; */
+  /* background-color: rgb(1, 162, 92); */
+  background: #fff;
+  margin: 0;
 }
 
 .container {
@@ -30,4 +37,44 @@ body {
   flex-direction: column;
   justify-content: space-around;
   height: 60%;
+}
+
+aside {
+  width: 200px;
+  display: flex;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  padding: 8px;
+  align-items: stretch;
+}
+
+nav {
+  height: 10vh;
+  width: 100vw;
+  background-color: var(--win-98-grey);
+  display: flex;
+  font-family: "Pixelated MS Sans Serif", Arial;
+}
+
+.nav-item {
+  height: 8vh;
+  width: 8vh;
+  margin-top: 1vh;
+  margin-left: 1vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+  text-align: center;
+}
+
+.nav-icon {
+  align-self: center;
+}
+
+main {
+  width: 100vw;
+  height: 90vh;
+  background-color: var(--win-98-teal);
 }
