@@ -4,7 +4,24 @@ import { RenderedNode, type FunctionComponent } from "./types";
 
 function renderTag(tag: string, attributes: string, children: string): string {
   const tagWithAttributes = [tag, attributes].join(" ").trim();
-  if (children.length !== 0) {
+  const selfClosableHTMLTags = [
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "param",
+    "source",
+    "track",
+    "wbr"
+  ];
+
+  if (children.length !== 0 || !selfClosableHTMLTags.includes(tag)) {
     // render open and close tags
     return `<${tagWithAttributes}>${children}</${tag}>`;
   } else {
