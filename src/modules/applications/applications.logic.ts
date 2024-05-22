@@ -8,7 +8,7 @@ export async function getApplications(params: {}, services = { sql }) {
     SELECT
       *
     FROM
-      applications;
+      windautomat.applications;
   `;
 
   return applications;
@@ -21,9 +21,9 @@ export async function getApplication(params: { id: string }, services = { sql })
     SELECT
       *
     FROM
-      applications
+      windautomat.applications
     WHERE
-      application.id = ${params.id};
+      applications.id = ${params.id};
   `;
 
   return application;
