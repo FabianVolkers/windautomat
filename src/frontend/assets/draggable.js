@@ -6,6 +6,17 @@ const draggable = new Draggable(draggableElements, {
   delay: 0
 });
 
+// draggable.on("mirror:move", (evt) => {
+//   const mirror = evt.data.mirror
+//   const mirrorRect = mirror.getBoundingClientRect()
+//   const windowBody = mirror.querySelector(".window-body")
+//   windowBody.style.visibility = "none"
+//   windowBody.setAttribute("style", "visibility: none;")
+//   console.log(windowBody.style.visibility)
+//   // bodyChildren.forEach(el => el.style.visibility="none")
+//   // bodyChildren.forEach(el => console.log(el))
+// })
+
 draggable.on("drag:stop", (evt) => {
   const mirror = document.querySelector(".draggable-mirror");
   const newPosition = mirror.style.transform;
@@ -26,5 +37,15 @@ window.addEventListener("click", (e) => {
     e.target.setAttribute("aria-label", "Maximize");
   } else if (e.target.getAttribute("aria-label") == "Maximize") {
     e.target.setAttribute("aria-label", "Restore");
+  }
+});
+
+window.addEventListener("click", (e) => {
+  const parent = e.target.parentElement;
+  if (parent.getAttribute("role") == "tab" && !(parent.getAttribute("aria-selected") == "true")) {
+    const tabs = [...parent.parentElement.children];
+    const [prevSelected] = tabs.filter((t) => t.getAttribute("aria-selected") == "true");
+    prevSelected.removeAttribute("aria-selected");
+    parent.setAttribute("aria-selected", "true");
   }
 });
