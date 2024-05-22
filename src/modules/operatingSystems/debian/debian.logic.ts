@@ -1,11 +1,12 @@
-import type { Machine } from "../../machines/machines.schema";
-import { sendSshCommand, sendTmuxCommand } from "../../../helpers/ssh";
 import { logger } from "../../../logger";
+import type { DebianParams } from "./debian.params";
+import { debianServices } from "./debian.services";
 
 const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
-export async function checkForUpdate(machine: Machine, services = { sendSshCommand }) {
+export async function checkForUpdate(params: DebianParams, services = debianServices) {
   const { sendSshCommand } = services;
+  const { machine } = params;
   const res = await sendSshCommand(machine, "apt list --upgradable");
   const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
@@ -42,9 +43,10 @@ export async function checkForUpdate(machine: Machine, services = { sendSshComma
   }
 }
 
-export async function updateRepositories(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {
+export async function updateRepositories(params: DebianParams, services = debianServices) {
   // Update apt repositories
   const { sendTmuxCommand, sendSshCommand } = services;
+  const { machine } = params;
 
   const taskId = crypto.randomUUID();
   sendTmuxCommand(machine, `sudo apt-get update`, tmuxSession, (exitCode: number) => {
@@ -62,8 +64,9 @@ export async function updateRepositories(machine: Machine, services = { sendTmux
   return taskId;
 }
 
-export async function performUpdate(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {
+export async function performUpdate(params: DebianParams, services = debianServices) {
   const { sendTmuxCommand, sendSshCommand } = services;
+  const { machine } = params;
 
   const taskId = crypto.randomUUID();
 

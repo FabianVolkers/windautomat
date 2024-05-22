@@ -1,9 +1,19 @@
-export type ServiceModule<
-  ServiceParams extends { config: ServiceParams["config"]; services: ServiceParams["services"] }
-> = {
-  loadConfig: (serviceName: string) => Promise<ServiceParams["config"]>;
-  checkForUpdate: (config: ServiceParams["config"], services?: ServiceParams["services"]) => Promise<boolean>;
-  performUpdate: (config: ServiceParams["config"], services?: ServiceParams["services"]) => Promise<boolean>;
+// export type ServiceModule<
+//   ServiceParams extends { params: ServiceParams["params"]; services: ServiceParams["services"] }
+// > = {
+//   loadConfig: (serviceName: string) => Promise<ServiceParams["params"]>;
+//   checkForUpdate: (params: ServiceParams["params"], services?: ServiceParams["services"]) => Promise<boolean>;
+//   performUpdate: (params: ServiceParams["params"], services?: ServiceParams["services"]) => Promise<boolean>;
+//   createBackup: (params: ServiceParams["params"], services?: ServiceParams["services"]) => Promise<string>;
+//   restoreBackup: (params: ServiceParams["params"], services?: ServiceParams["services"]) => Promise<string>;
+// };
+
+export type ServiceModule<Params, Services> = {
+  loadConfig: (serviceName: string) => Promise<Params>;
+  checkForUpdate: (params: Params, services?: Services) => Promise<boolean>;
+  performUpdate: (params: Params, services?: Services) => Promise<boolean>;
+  createBackup: (params: Params, services?: Services) => Promise<string>;
+  restoreBackup: (params: Params, services?: Services) => Promise<string>;
 };
 
 // export type ServiceModule<ServiceParams extends { config: any, services: any}> = {
