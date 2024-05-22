@@ -8,7 +8,7 @@ import { getMachineForDeployment } from "../machines/machines.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
 import { getActiveTmuxSessionForMachine } from "../tmuxSessions/tmuxSessions.logic";
-import { taskOptionsSchema, type Task } from "./tasks.schema";
+import { taskOptionsSchema, type Task, type TaskOptions } from "./tasks.schema";
 
 export async function scheduleTask(params: { command: string; deploymentId: string }, services = { sql }) {
   const { command, deploymentId } = params;
@@ -66,7 +66,54 @@ export async function getNextTaskForMachine(params: { machineId: string }, servi
   return nextTask;
 }
 
-export async function startTask(params: { task: Task }, services = { sql }) {
+async function getModuleForTask(
+  params: { options: TaskOptions },
+  services = { getApplication, getOperatingSystem }
+) {
+  const { getApplication, getOperatingSystem } = services;
+  const { options } = params;
+
+  let module: ServiceModule<AbstractServiceParams> | undefined = undefined;
+
+  let moduleSource: typeof enabledApplications | typeof enabledOperatingSystems | undefined = undefined;
+  let moduleName: string | undefined = undefined;
+
+  if (options.application_id) {
+    const application = await getApplication({ id: options.application_id });
+
+    if (!application) {
+      logger.error(`Application ${options.application_id} does not exist`);
+      return;
+    }
+
+    moduleName = application.name;
+    moduleSource = enabledApplications;
+  } else if (options.operating_system_id) {
+    const operating_system = await getOperatingSystem({ id: options.operating_system_id });
+    if (!operating_system) {
+      logger.error(`Operating System ${options.operating_system_id} does not exist`);
+      return;
+    }
+
+    moduleName = operating_system.name;
+    moduleSource = enabledOperatingSystems;
+  } else {
+    logger.error("Cannot find module without application_id or operating_systems_id");
+    return;
+  }
+
+  module = moduleSource[moduleName];
+
+  if (!module) {
+    logger.error(
+      `Module ${moduleName} does not exist on ${options.application_id ? "enabledApplications" : "enabledOperatingSystems"}`
+    );
+  }
+
+  return module;
+}
+
+export async function startTask(params: { task: Task }, services = { getApplication, getOperatingSystem }) {
   const { task } = params;
   const { options } = task;
   logger.debug(`Starting task ${task.id}`);
@@ -76,14 +123,11 @@ export async function startTask(params: { task: Task }, services = { sql }) {
     return;
   }
 
-  let module: ServiceModule<AbstractServiceParams>;
+  const module = await getModuleForTask({ options }, services);
 
-  if (options.application_id) {
-    const application = await getApplication({ id: options.application_id });
-    module = enabledApplications[application.name];
-  } else if (options.operating_system_id) {
-    const operating_system = await getOperatingSystem({ id: options.operating_system_id });
-    module = enabledOperatingSystems[operating_system.name];
+  if (!module) {
+    logger.error(`Task ${task.id} failed with missing module`);
+    // update task status = failed
   }
 
   switch (options.command) {
