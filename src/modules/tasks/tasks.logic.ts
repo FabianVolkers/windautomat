@@ -137,7 +137,7 @@ export async function startTask(params: { task: Task }, services = { getApplicat
     logger.error(`Command ${options.command} does not exist in module ${module}`);
   }
 
-  const config = await module.loadConfig(options.deployment_id);
+  const config = await module.loadParams(options.deployment_id);
 
   runMethod(config);
 }
