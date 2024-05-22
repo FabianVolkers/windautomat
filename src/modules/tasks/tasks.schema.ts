@@ -1,9 +1,11 @@
 import { z } from "zod";
 
-const taskOptionsSchema = z.object({
+export const taskOptionsSchema = z.object({
   command: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
   deployment_id: z.string().uuid().optional(),
-  tmux_session_id: z.string().uuid().optional()
+  tmux_session_id: z.string().uuid().optional(),
+  application_id: z.string().uuid().optional(),
+  operating_system_id: z.string().uuid().optional()
 });
 
 export type TaskOptions = z.infer<typeof taskOptionsSchema>;
