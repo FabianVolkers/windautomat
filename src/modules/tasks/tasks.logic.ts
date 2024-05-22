@@ -1,7 +1,7 @@
 import { sql } from "../../db/sql";
 import { createBackup } from "../../integrations/proxmox/backup";
 import { logger } from "../../logger";
-import type { AbstractServiceParams, ServiceModule } from "../types";
+import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
 import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
 import { getMachineForDeployment } from "../machines/machines.logic";
@@ -73,7 +73,7 @@ async function getModuleForTask(
   const { getApplication, getOperatingSystem } = services;
   const { options } = params;
 
-  let module: ServiceModule<AbstractServiceParams> | undefined = undefined;
+  let module: ServiceModule<AbstractParams, AbstractServices> | undefined = undefined;
 
   let moduleSource: typeof enabledApplications | typeof enabledOperatingSystems | undefined = undefined;
   let moduleName: string | undefined = undefined;
