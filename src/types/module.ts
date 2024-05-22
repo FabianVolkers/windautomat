@@ -9,7 +9,7 @@
 // };
 
 export type ServiceModule<Params, Services> = {
-  loadConfig: (serviceName: string) => Promise<Params>;
+  loadParams: (id: string) => Promise<Params>;
   checkForUpdate: (params: Params, services?: Services) => Promise<boolean>;
   performUpdate: (params: Params, services?: Services) => Promise<boolean>;
   createBackup: (params: Params, services?: Services) => Promise<string>;
@@ -22,7 +22,11 @@ export type ServiceModule<Params, Services> = {
 //   performUpdate: (params: ServiceParams) => Promise<boolean>;
 // };
 
-export type AbstractServiceParams = {
-  config: any;
-  services: { [index: string]: any };
+export type AbstractParams = {
+  taskId: string;
+  [index: string]: any;
+};
+
+export type AbstractServices = {
+  [index: string]: any;
 };
