@@ -11,17 +11,17 @@ export async function taskListener(value: string) {
 
   let runningTaskExists = false;
   if (data.status === "scheduled") {
-    const runningTask = getRunningTaskForMachine({ machineId: data.machine_id });
+    const runningTask = await getRunningTaskForMachine({ machineId: data.machine_id });
+    console.log(runningTask);
     runningTaskExists = runningTask !== undefined;
   }
-  // check if running task exists for machine
+
   // if not or if task complete
-  if (!runningTaskExists && data.status === "success") {
+  if (!runningTaskExists && ["success", "scheduled"].includes(data.status)) {
     const nextTask = await getNextTaskForMachine({ machineId: data.machine_id });
 
     if (nextTask) {
       await startTask({ task: nextTask });
-      // start next task
     }
   }
 
@@ -29,7 +29,4 @@ export async function taskListener(value: string) {
     logger.warn(`Task ${data.id} failed`);
     // send matrix notification
   }
-
-  //
-  console.log(payload);
 }
