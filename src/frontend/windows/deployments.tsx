@@ -17,7 +17,7 @@ export const DeploymentsWindow = (props: any) => (
     <div style="width: 100%">
       <menu role="tablist">
         <li role="tab" aria-selected="true">
-          <a href="#tabs">Overview</a>
+          <a href="#">Overview</a>
         </li>
         <li role="tab">
           <a href="#tabs">Shell</a>
@@ -28,7 +28,9 @@ export const DeploymentsWindow = (props: any) => (
       </menu>
       <div class="window" role="tabpanel">
         <div class="window-body tab-window-body">
-          <p>the tab content</p>
+          <div id="terminal"></div>
+          <script src="/assets/xterm.js"></script>
+          <script src="./assets/terminal.js"></script>
         </div>
       </div>
     </div>
