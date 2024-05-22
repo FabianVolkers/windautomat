@@ -6,10 +6,10 @@ const navItems = [
 export const NavBar = () => (
   <nav>
     {navItems.map((i) => (
-      <div>
+      <button>
         <img class="nav-icon" src={"./assets/" + i[1]} />
         <span>{i[0]}</span>
-      </div>
+      </button>
     ))}
   </nav>
 );

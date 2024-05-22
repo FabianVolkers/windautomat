@@ -62,10 +62,10 @@ nav {
   display: flex;
 }
 
-nav > div {
-  height: 8vh;
-  width: 8vh;
-  margin-right: 1vh;
+nav > button {
+  height: 60px;
+  width: 83px;
+  margin-right: 7px;
   display: flex;
   flex-direction: column;
   justify-content: center;
