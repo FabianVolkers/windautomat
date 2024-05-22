@@ -14,6 +14,13 @@ export const Base = (props: any): RenderedNode => (
 
       <link rel="stylesheet" href="./assets/styles.css" />
       <link rel="stylesheet" href={win98cssUrl} />
+      <link rel="stylesheet" href="/assets/xterm.css" />
+      <script
+        src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js"
+        integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS"
+        crossorigin="anonymous"
+      ></script>
+      <script type="module" src="./assets/draggable.js"></script>
     </head>
 
     <body class="window">
@@ -25,14 +32,8 @@ export const Base = (props: any): RenderedNode => (
       <div id="main-window" class="window-body">
         <NavBar />
         <main>{props.children}</main>
-        <script
-          src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.js"
-          integrity="sha384-qbtR4rS9RrUMECUWDWM2+YGgN3U4V4ZncZ0BvUcg9FGct0jqXz3PUdVpU1p0yrXS"
-          crossorigin="anonymous"
-        ></script>
       </div>
       <StatusBar />
-      <script type="module" src="./assets/draggable.js"></script>
     </body>
   </html>
 );
