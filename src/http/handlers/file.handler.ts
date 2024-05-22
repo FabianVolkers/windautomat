@@ -22,6 +22,8 @@ import homeIcon from "../../frontend/assets/homepage_alt.ico" with { type: "file
 import deploymentsIcon from "../../frontend/assets/directory_computer.ico" with { type: "file" };
 // @ts-ignore
 import draggable from "../../frontend/assets/draggable.js" with { type: "file" };
+// @ts-ignore
+import terminal from "../../frontend/assets/terminal.js" with { type: "file" };
 
 const paths: any = {
   "/lock": lock,
@@ -35,6 +37,7 @@ const paths: any = {
   "/assets/OpenSans-VariableFont_wdth,wght.ttf": openSans,
   "/assets/directory_computer.ico": deploymentsIcon,
   "/assets/homepage_alt.ico": homeIcon,
+  "/assets/terminal.js": terminal,
   "/assets/draggable.js": draggable
 };
 
