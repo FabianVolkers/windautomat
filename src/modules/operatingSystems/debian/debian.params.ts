@@ -1,6 +1,3 @@
-import type { Machine } from "../../machines/machines.schema";
-import type { AbstractOperatingSystemConfig } from "../operatingSystems.config";
+import type { AbstractOperatingSystemParams } from "../operatingSystems.params";
 
-export type DebianParams = AbstractOperatingSystemConfig & {
-  machine: Machine;
-};
+export type DebianParams = AbstractOperatingSystemParams & {};
