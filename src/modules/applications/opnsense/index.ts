@@ -1,4 +1,4 @@
-import type { ServiceModule } from "../../../types/module";
+import type { ServiceModule } from "../../types";
 import type { OPNsenseConfig } from "./opnsense.config";
 import { checkForUpdate, loadConfig, performUpdate } from "./opnsense.methods";
 import { type OPNsenseServices } from "./opnsense.services";

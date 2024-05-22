@@ -1,4 +1,4 @@
-import type { ServiceModule } from "../../../types/module";
+import type { ServiceModule } from "../../types";
 import { checkForUpdate, performUpdate } from "./debian.logic";
 import type { DebianParams } from "./debian.params";
 import type { DebianServices } from "./debian.services";
