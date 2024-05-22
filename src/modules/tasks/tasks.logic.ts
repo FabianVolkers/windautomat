@@ -1,7 +1,7 @@
 import { sql } from "../../db/sql";
 import { createBackup } from "../../integrations/proxmox/backup";
 import { logger } from "../../logger";
-import type { AbstractServiceParams, ServiceModule } from "../../types/module";
+import type { AbstractServiceParams, ServiceModule } from "../types";
 import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
 import { getMachineForDeployment } from "../machines/machines.logic";
@@ -128,23 +128,16 @@ export async function startTask(params: { task: Task }, services = { getApplicat
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
     // update task status = failed
+    return;
   }
 
-  switch (options.command) {
-    case "checkForUpdate":
-      // application.CheckForUpdate OR operatingSystem.checkForUpdate
-      // checkForUpdate
-      break;
-    case "performUpdate":
-      // performUpdate()
-      break;
-    case "createBackup":
-      // createBackup()
-      break;
-    case "restoreBackup":
-      // restoreBackup()
-      break;
-    default:
-      logger.error(`Unknown command ${task.options.command} for task ${task.id}`);
+  const runMethod = module[options.command];
+
+  if (!runMethod) {
+    logger.error(`Command ${options.command} does not exist in module ${module}`);
   }
+
+  const config = await module.loadConfig(options.deployment_id);
+
+  runMethod(config);
 }
