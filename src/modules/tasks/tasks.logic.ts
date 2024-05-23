@@ -159,9 +159,9 @@ export async function startTask(
     return;
   }
 
-  const runMethod = module[options.command];
+  const taskMethod = module[options.command];
 
-  if (!runMethod) {
+  if (!taskMethod) {
     logger.error(`Command ${options.command} does not exist in module ${module}`);
   }
 
@@ -170,5 +170,5 @@ export async function startTask(
   logger.debug(`Starting task ${task.id}`);
   await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
 
-  runMethod(moduleParams);
+  taskMethod(moduleParams);
 }
