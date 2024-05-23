@@ -1,14 +1,11 @@
 import { sql } from "../../db/sql";
-import { createBackup } from "../../integrations/proxmox/backup";
 import { logger } from "../../logger";
 import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
 import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
-import { getMachineForDeployment } from "../machines/machines.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
-import { getActiveTmuxSessionForMachine } from "../tmuxSessions/tmuxSessions.logic";
-import { taskOptionsSchema, type Task, type TaskOptions } from "./tasks.schema";
+import { type Task, type TaskOptions } from "./tasks.schema";
 
 export async function scheduleTask(
   params: { command: string; deploymentId: string; options?: TaskOptions },
