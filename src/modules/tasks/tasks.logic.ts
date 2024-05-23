@@ -5,7 +5,7 @@ import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
-import { type Task, type TaskOptions } from "./tasks.schema";
+import { type Task, type TaskOptions, type TaskStatus } from "./tasks.schema";
 
 export async function scheduleTask(
   params: { command: string; deploymentId: string; options?: TaskOptions },
@@ -38,6 +38,19 @@ export async function scheduleTask(
   logger.debug(`Scheduled task ${taskId}`);
 
   return taskId;
+}
+
+export async function updateTaskStatus(params: { taskId: string; status: TaskStatus }, services = { sql }) {
+  const { sql } = services;
+  const { taskId, status } = params;
+
+  await sql`
+    UPDATE windautomat.tasks
+    SET
+      status = ${status}
+    WHERE
+      id = ${taskId}
+  `;
 }
 
 export async function getRunningTaskForMachine(params: { machineId: string }, services = { sql }) {
