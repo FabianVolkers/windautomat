@@ -98,3 +98,21 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
 
   return taskId;
 };
+
+export const createBackup: ServiceModule<DebianParams, DebianServices>["createBackup"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
+  throw new Error("debian.createBackup is not implemented");
+  return taskId;
+};
+
+export const restoreBackup: ServiceModule<DebianParams, DebianServices>["restoreBackup"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
+  throw new Error("debian.restoreBackup is not implemented");
+  return taskId;
+};
