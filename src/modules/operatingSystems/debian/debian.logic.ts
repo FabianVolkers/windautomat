@@ -6,7 +6,11 @@ import { debianServices, type DebianServices } from "./debian.services";
 
 const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
-export async function checkForUpdate(params: DebianParams, services = debianServices) {
+export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
   const { sendSshCommand } = services;
   const { machine } = params;
   const res = await sendSshCommand(machine, "apt list --upgradable");
@@ -36,14 +40,14 @@ export async function checkForUpdate(params: DebianParams, services = debianServ
     logger.debug(`Found ${nUpdates} packages to be upgraded on machine ${machine.id}`);
 
     const updatesAvailable = nUpdates > 0;
-
-    return {
-      updatesAvailable,
-      nUpdates,
-      packObjs
-    };
+    // return {
+    //   updatesAvailable,
+    //   nUpdates,
+    //   packObjs
+    // };
   }
-}
+  return taskId;
+};
 
 export async function updateRepositories(params: DebianParams, services = debianServices) {
   // Update apt repositories
