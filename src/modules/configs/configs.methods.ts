@@ -1,5 +1,5 @@
-import type { AbstractConfig } from "..";
 import type { IServerParams } from "../../rpc";
+import type { AbstractParams } from "../types";
 
 const deploymentFKColumn = "instance_id"; // TODO: change to deployment_id
 
@@ -21,7 +21,7 @@ export async function getConfig(
       AND column_name != ${deploymentFKColumn};
   `;
 
-  const [config] = await sql<AbstractConfig[]>`
+  const [config] = await sql<AbstractParams[]>`
     SELECT
       ${sql(cols.map((c) => c.column_name))}
     FROM
@@ -34,7 +34,7 @@ export async function getConfig(
 }
 
 export async function createConfig(
-  params: { deployment_id: string; config_table: string; config: AbstractConfig },
+  params: { deployment_id: string; config_table: string; config: AbstractParams },
   serverParams: IServerParams
 ) {
   const { sql } = serverParams.services;
