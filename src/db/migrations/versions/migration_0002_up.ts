@@ -92,6 +92,27 @@ export async function migration_0002_up() {
   `;
 
   await sql`
+    CREATE
+    OR REPLACE FUNCTION SET_TASK_FINISHED_TIME () RETURNS TRIGGER AS $trigger$
+    BEGIN
+      UPDATE windautomat.tasks SET finished_at = now() WHERE id = NEW.id;
+      RETURN NEW;
+      END;
+        $trigger$ LANGUAGE PLPGSQL;
+  `;
+
+  await sql`
+    CREATE
+    OR REPLACE TRIGGER TASK_FINISHED_TIME
+    AFTER
+    UPDATE OF STATUS ON WINDAUTOMAT.TASKS FOR EACH ROW WHEN (
+      NEW.STATUS = 'failed'
+      OR NEW.STATUS = 'success'
+    )
+    EXECUTE FUNCTION SET_TASK_FINISHED_TIME ();
+  `;
+
+  await sql`
     ALTER TABLE windautomat.applications
     ADD COLUMN module_name VARCHAR(128) NOT NULL DEFAULT 'undefined';
   `;
