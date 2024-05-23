@@ -1,6 +1,6 @@
 import { logger } from "../../../logger";
 import { ServiceModule } from "../../types";
-import type { OPNsenseParams } from "./opnsense.config";
+import type { OPNsenseParams } from "./opnsense.params";
 import { type OPNsenseServices, opnsenseServices } from "./opnsense.services";
 
 export const loadParams: ServiceModule<OPNsenseParams, OPNsenseServices>["loadParams"] = async (
