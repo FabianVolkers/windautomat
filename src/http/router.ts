@@ -2,6 +2,7 @@ import type { Handler } from ".";
 import { config } from "../config";
 import { logger } from "../logger";
 import { fileHandler } from "./handlers/file.handler";
+import { jsxHandler } from "./handlers/jsx.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
 import { redirect } from "./handlers/redirect.handler";
 import { websocketUpgradeHandler } from "./handlers/websocketUpgrade.handler";
@@ -26,6 +27,7 @@ export async function registerRoutes() {
     routes = [
       ["POST", /\/json-rpc/, jsonRPCHandler],
       ["GET", /^\/pty-socket$/, websocketUpgradeHandler],
+      ["GET", /^\/home$/, jsxHandler],
       ["GET", /^\/\S*$/, fileHandler]
     ];
   } else {
