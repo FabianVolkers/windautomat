@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export const taskStatusSchema = z.enum(["scheduled", "running", "success", "failed"]);
+export type TaskStatus = z.infer<typeof taskStatusSchema>;
+
 export const taskOptionsSchema = z.object({
   command: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
   tmux_session_id: z.string().uuid().optional(),
@@ -15,7 +18,7 @@ const taskSchema = z.object({
   machine_id: z.string().uuid(),
   deployment_id: z.string().uuid(),
   options: taskOptionsSchema,
-  status: z.enum(["scheduled", "running", "success", "failed"]),
+  status: taskStatusSchema,
   scheduled_at: z.date(),
   finished_at: z.date().optional()
 });
@@ -29,7 +32,7 @@ const notifyPayloadSchema = z.object({
   table: z.string(),
   data: z.object({
     id: z.string().uuid(),
-    status: z.enum(["scheduled", "running", "success", "failed"]),
+    status: taskStatusSchema,
     machine_id: z.string().uuid()
   })
 });
