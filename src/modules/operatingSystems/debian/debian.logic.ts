@@ -1,6 +1,8 @@
 import { logger } from "../../../logger";
+import { updateTaskStatus } from "../../tasks/tasks.logic";
+import type { ServiceModule } from "../../types";
 import type { DebianParams } from "./debian.params";
-import { debianServices } from "./debian.services";
+import { debianServices, type DebianServices } from "./debian.services";
 
 const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
@@ -64,15 +66,24 @@ export async function updateRepositories(params: DebianParams, services = debian
   return taskId;
 }
 
-export async function performUpdate(params: DebianParams, services = debianServices) {
+export const performUpdate: ServiceModule<DebianParams, DebianServices>["performUpdate"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
   const { sendTmuxCommand, sendSshCommand } = services;
   const { machine } = params;
 
-  const taskId = crypto.randomUUID();
-
-  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, (exitCode: number) => {
+  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, async (exitCode: number) => {
+    if (exitCode === 0) {
+      logger.info(`Successfully completed task ${taskId}`);
+      await updateTaskStatus({ taskId: taskId, status: "success" });
+    } else {
+      logger.error(`Task ${taskId} failed. Command exited with exit code ${exitCode}`);
+      await updateTaskStatus({ taskId: taskId, status: "failed" });
+    }
     console.log("Task upgrade complete", taskId, exitCode);
   });
 
   return taskId;
-}
+};
