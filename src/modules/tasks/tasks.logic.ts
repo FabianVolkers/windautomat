@@ -173,7 +173,7 @@ export async function startTask(
   await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
 
   try {
-    await taskMethod(moduleParams);
+    await taskMethod(task.id, moduleParams);
   } catch (err) {
     logger.error("Error starting task method", err);
     await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
