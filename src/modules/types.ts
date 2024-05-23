@@ -10,10 +10,10 @@
 
 export type ServiceModule<Params, Services> = {
   loadParams: (id: string) => Promise<Params>;
-  checkForUpdate: (params: Params, services?: Services) => Promise<boolean>;
-  performUpdate: (params: Params, services?: Services) => Promise<boolean>;
-  createBackup: (params: Params, services?: Services) => Promise<string>;
-  restoreBackup: (params: Params, services?: Services) => Promise<string>;
+  checkForUpdate: (taskId: string, params: Params, services?: Services) => Promise<string>;
+  performUpdate: (taskId: string, params: Params, services?: Services) => Promise<string>;
+  createBackup: (taskId: string, params: Params, services?: Services) => Promise<string>;
+  restoreBackup: (taskId: string, params: Params, services?: Services) => Promise<string>;
 };
 
 // export type ServiceModule<ServiceParams extends { config: any, services: any}> = {
