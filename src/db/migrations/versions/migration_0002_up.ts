@@ -93,11 +93,23 @@ export async function migration_0002_up() {
 
   await sql`
     ALTER TABLE windautomat.applications
-    ADD COLUMN module_name VARCHAR(128) NOT NULL;
+    ADD COLUMN module_name VARCHAR(128) NOT NULL DEFAULT 'undefined';
+  `;
+
+  await sql`
+    ALTER TABLE windautomat.applications
+    ALTER COLUMN module_name
+    DROP DEFAULT;
   `;
 
   await sql`
     ALTER TABLE windautomat.operating_systems
-    ADD COLUMN module_name VARCHAR(128) NOT NULL;
+    ADD COLUMN module_name VARCHAR(128) NOT NULL DEFAULT 'undefined';
+  `;
+
+  await sql`
+    ALTER TABLE windautomat.operating_systems
+    ALTER COLUMN module_name
+    DROP DEFAULT;
   `;
 }
