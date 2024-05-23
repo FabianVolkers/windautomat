@@ -44,6 +44,8 @@ export async function updateTaskStatus(params: { taskId: string; status: TaskSta
   const { sql } = services;
   const { taskId, status } = params;
 
+  logger.debug(`Updating task ${taskId}: status = ${status}`);
+
   await sql`
     UPDATE windautomat.tasks
     SET
@@ -136,17 +138,20 @@ async function getModuleForTask(
   return module;
 }
 
-export async function startTask(params: { task: Task }, services = { getApplication, getOperatingSystem }) {
+export async function startTask(
+  params: { task: Task },
+  services = { getApplication, getOperatingSystem, sql }
+) {
   const { task } = params;
   const { options } = task;
-  logger.debug(`Starting task ${task.id}`);
+  const { getApplication, getOperatingSystem, sql } = services;
 
   if (!options) {
     logger.error(`No options found for task ${task.id}`);
     return;
   }
 
-  const module = await getModuleForTask({ options }, services);
+  const module = await getModuleForTask({ options }, { getApplication, getOperatingSystem });
 
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
@@ -161,6 +166,9 @@ export async function startTask(params: { task: Task }, services = { getApplicat
   }
 
   const moduleParams = await module.loadParams(task.deployment_id);
+
+  logger.debug(`Starting task ${task.id}`);
+  await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
 
   runMethod(moduleParams);
 }
