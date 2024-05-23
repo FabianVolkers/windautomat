@@ -23,7 +23,6 @@ export type ServiceModule<Params, Services> = {
 // };
 
 export type AbstractParams = {
-  taskId: string;
   [index: string]: any;
 };
 

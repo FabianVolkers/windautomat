@@ -1,10 +1,17 @@
 import { logger } from "../../../logger";
+import { getMachineForDeployment } from "../../machines/machines.logic";
 import { updateTaskStatus } from "../../tasks/tasks.logic";
 import type { ServiceModule } from "../../types";
 import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 
 const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
+
+export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams"] = async (id: string) => {
+  const machine = await getMachineForDeployment(id);
+
+  return { machine };
+};
 
 export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
   taskId: string,
@@ -89,5 +96,23 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
     console.log("Task upgrade complete", taskId, exitCode);
   });
 
+  return taskId;
+};
+
+export const createBackup: ServiceModule<DebianParams, DebianServices>["createBackup"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
+  throw new Error("debian.createBackup is not implemented");
+  return taskId;
+};
+
+export const restoreBackup: ServiceModule<DebianParams, DebianServices>["restoreBackup"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
+  throw new Error("debian.restoreBackup is not implemented");
   return taskId;
 };

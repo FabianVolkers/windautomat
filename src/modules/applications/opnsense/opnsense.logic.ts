@@ -1,8 +1,11 @@
 import { logger } from "../../../logger";
-import type { OPNsenseConfig } from "./opnsense.config";
+import { ServiceModule } from "../../types";
+import type { OPNsenseParams } from "./opnsense.params";
 import { type OPNsenseServices, opnsenseServices } from "./opnsense.services";
 
-export const loadParams: (deploymentId: string) => Promise<OPNsenseConfig> = async (deploymentId) => {
+export const loadParams: ServiceModule<OPNsenseParams, OPNsenseServices>["loadParams"] = async (
+  deploymentId
+) => {
   logger.debug(`Loading OPNsense config for deployment ${deploymentId}`);
 
   return {
@@ -12,8 +15,9 @@ export const loadParams: (deploymentId: string) => Promise<OPNsenseConfig> = asy
   };
 };
 
-export const checkForUpdate = async (
-  config: OPNsenseConfig,
+export const checkForUpdate: ServiceModule<OPNsenseParams, OPNsenseServices>["checkForUpdate"] = async (
+  taskId: string,
+  config: OPNsenseParams,
   services: OPNsenseServices = opnsenseServices
 ) => {
   const { performApiCall } = services;
@@ -22,19 +26,37 @@ export const checkForUpdate = async (
 
   if (data["status"] === "update") {
     console.log("Update available");
-    return true;
   }
 
-  return false;
+  return taskId;
 };
 
-export const performUpdate = async (
-  config: OPNsenseConfig,
+export const performUpdate: ServiceModule<OPNsenseParams, OPNsenseServices>["performUpdate"] = async (
+  taskId: string,
+  config: OPNsenseParams,
   services: OPNsenseServices = opnsenseServices
 ) => {
   const { performApiCall } = services;
 
   const data: any = await performApiCall("/api/core/firmware/upgrade", config);
 
-  return true;
+  return taskId;
+};
+
+export const createBackup: ServiceModule<OPNsenseParams, OPNsenseServices>["createBackup"] = async (
+  taskId: string,
+  params: OPNsenseParams,
+  services = opnsenseServices
+) => {
+  throw new Error("opnsense.createBackup is not implemented");
+  return taskId;
+};
+
+export const restoreBackup: ServiceModule<OPNsenseParams, OPNsenseServices>["restoreBackup"] = async (
+  taskId: string,
+  params: OPNsenseParams,
+  services = opnsenseServices
+) => {
+  throw new Error("opnsense.restoreBackup is not implemented");
+  return taskId;
 };
