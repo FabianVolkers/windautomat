@@ -90,4 +90,14 @@ export async function migration_0002_up() {
     UPDATE OF status ON windautomat.tasks FOR EACH ROW
     EXECUTE FUNCTION notify_trigger ('id', 'status', 'machine_id', 'options');
   `;
+
+  await sql`
+    ALTER TABLE windautomat.applications
+    ADD COLUMN module_name VARCHAR(128);
+  `;
+
+  await sql`
+    ALTER TABLE windautomat.operating_systems
+    ADD COLUMN module_name VARCHAR(128);
+  `;
 }
