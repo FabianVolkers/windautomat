@@ -148,6 +148,7 @@ export async function startTask(
 
   if (!options) {
     logger.error(`No options found for task ${task.id}`);
+    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
     return;
   }
 
@@ -156,6 +157,7 @@ export async function startTask(
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
     // update task status = failed
+    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
     return;
   }
 
