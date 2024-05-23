@@ -10,15 +10,16 @@ import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
 import { getActiveTmuxSessionForMachine } from "../tmuxSessions/tmuxSessions.logic";
 import { taskOptionsSchema, type Task, type TaskOptions } from "./tasks.schema";
 
-export async function scheduleTask(params: { command: string; deploymentId: string }, services = { sql }) {
-  const { command, deploymentId } = params;
+export async function scheduleTask(
+  params: { command: string; deploymentId: string; options?: TaskOptions },
+  services = { sql }
+) {
+  const { command, deploymentId, options } = params;
   const { sql } = services;
 
-  // const machine = await getMachineForDeployment(deploymentId);
-
-  await sql`
+  const taskId = await sql`
     INSERT INTO
-      windautomat.tasks (command, machine_id, deployment_id)
+      windautomat.tasks (command, machine_id, deployment_id, options)
     VALUES
       (
         ${command},
@@ -30,12 +31,16 @@ export async function scheduleTask(params: { command: string; deploymentId: stri
           WHERE
             id = ${deploymentId}
         ),
-        ${deploymentId}
-      );
+        ${deploymentId},
+        ${JSON.stringify(options)}
+      )
+    RETURNING
+      tasks.id;
   `;
 
-  // const notifyPayload = { taskId, status: "scheduled" };
-  // await sql.notify("tasks", JSON.stringify(notifyPayload));
+  logger.debug(`Scheduled task ${taskId}`);
+
+  return taskId;
 }
 
 export async function getRunningTaskForMachine(params: { machineId: string }, services = { sql }) {
