@@ -9,7 +9,7 @@ CREATE SCHEMA AUTHORIZATION windautomat;
 ```
 
 ```zsh
-bun db:migrate
+bun cli db migrate
 ```
 
 # Schema
@@ -19,6 +19,7 @@ bun db:migrate
 title: WindAutomat Schema
 ---
 erDiagram
+
     APPLICATION {
         id UUID "DEFAULT gen_random_uuid ()"
         name VARCHAR(80)
@@ -55,6 +56,7 @@ erDiagram
     DEPLOYMENT ||--|O CONFIG_UNIVENTION: "has config"
 
     APPLICATION ||--|| CONFIG_TABLE: "Has config schema"
+    TASK }O--|| MACHINE: "Belongs to"
     APPLICATION ||--O{ DEPLOYMENT: "is deployed in"
     OPERATING_SYSTEM ||--O{ MACHINE: "Has Base OS"
 
@@ -86,8 +88,28 @@ erDiagram
 
     MACHINE ||--|| VIRTUAL_MACHINE_DETAILS: "Is"
 
+    TMUX_SESSION }O--|| MACHINE: "On"
     VIRTUAL_MACHINE_DETAILS }O--|| HYPERVISOR: "On"
+
     DEPLOYMENT }O--|| MACHINE: "on"
+
+    TMUX_SESSION {
+        id UUID
+        machine_id UUID "References machines(id)"
+    }
+
+    TASK {
+        id UUID
+        needs_task UUID "REFERENCES tasks(id)"
+        machine_id UUID "REFERENCES machines(id)"
+        options JSONB "{deploymentId, command, target}"
+        status status "scheduled|running|success|failed"
+        scheduled_at TIMESTAMP_WITH_TIME_ZONE "DEFAULT now()"
+        finished_at TIMESTAMP_WITH_TIME_ZONE
+    }
+
+    TASK ||--|| TASK: "Needs previous task"
+
 
     MIGRATION {
         id number

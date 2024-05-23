@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { AbstractConfig } from "../..";
+import type { AbstractParams } from "../../types";
 
 export const configSchema = z.object({
   OPNSENSE_URL: z.string().url(),
@@ -8,7 +8,7 @@ export const configSchema = z.object({
   OPNSENSE_API_SECRET: z.string()
 });
 
-export type OPNsenseConfig = AbstractConfig & z.infer<typeof configSchema>;
+export type OPNsenseConfig = AbstractParams & z.infer<typeof configSchema>;
 
 // export type OPNsenseConfig = AbstractConfig & {
 //     OPNSENSE_URL: string;

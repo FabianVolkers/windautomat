@@ -57,6 +57,15 @@ VALUES
     NULL,
     NULL,
     NULL
+  ),
+  (
+    '6d029daf-5a92-49f1-91ed-31e9c0db4e1f',
+    'virtual',
+    NULL,
+    '10.25.10.67',
+    'd190fb73-cb26-49ab-a10d-b16c00a078d0',
+    NULL,
+    NULL
   );
 
 INSERT INTO
@@ -77,6 +86,13 @@ VALUES
     '24.1.1',
     TRUE,
     '57d95a33-40ff-408d-b60a-32049b8e45d1'
+  ),
+  (
+    '3655779f-72e5-4535-b944-f5e8ccbe55d6',
+    '198be6e8-8dd3-4b15-b755-8f7aff1cef3e',
+    '24.1.1',
+    TRUE,
+    '6d029daf-5a92-49f1-91ed-31e9c0db4e1f'
   );
 
 INSERT INTO

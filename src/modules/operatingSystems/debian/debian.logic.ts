@@ -1,11 +1,18 @@
-import type { Machine } from "../../machines/machines.schema";
-import { sendSshCommand, sendTmuxCommand } from "../../../helpers/ssh";
 import { logger } from "../../../logger";
+import { updateTaskStatus } from "../../tasks/tasks.logic";
+import type { ServiceModule } from "../../types";
+import type { DebianParams } from "./debian.params";
+import { debianServices, type DebianServices } from "./debian.services";
 
 const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
-export async function checkForUpdate(machine: Machine, services = { sendSshCommand }) {
+export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
   const { sendSshCommand } = services;
+  const { machine } = params;
   const res = await sendSshCommand(machine, "apt list --upgradable");
   const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
@@ -33,18 +40,19 @@ export async function checkForUpdate(machine: Machine, services = { sendSshComma
     logger.debug(`Found ${nUpdates} packages to be upgraded on machine ${machine.id}`);
 
     const updatesAvailable = nUpdates > 0;
-
-    return {
-      updatesAvailable,
-      nUpdates,
-      packObjs
-    };
+    // return {
+    //   updatesAvailable,
+    //   nUpdates,
+    //   packObjs
+    // };
   }
-}
+  return taskId;
+};
 
-export async function updateRepositories(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {
+export async function updateRepositories(params: DebianParams, services = debianServices) {
   // Update apt repositories
   const { sendTmuxCommand, sendSshCommand } = services;
+  const { machine } = params;
 
   const taskId = crypto.randomUUID();
   sendTmuxCommand(machine, `sudo apt-get update`, tmuxSession, (exitCode: number) => {
@@ -62,14 +70,24 @@ export async function updateRepositories(machine: Machine, services = { sendTmux
   return taskId;
 }
 
-export async function performUpdate(machine: Machine, services = { sendTmuxCommand, sendSshCommand }) {
+export const performUpdate: ServiceModule<DebianParams, DebianServices>["performUpdate"] = async (
+  taskId: string,
+  params: DebianParams,
+  services = debianServices
+) => {
   const { sendTmuxCommand, sendSshCommand } = services;
+  const { machine } = params;
 
-  const taskId = crypto.randomUUID();
-
-  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, (exitCode: number) => {
+  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, async (exitCode: number) => {
+    if (exitCode === 0) {
+      logger.info(`Successfully completed task ${taskId}`);
+      await updateTaskStatus({ taskId: taskId, status: "success" });
+    } else {
+      logger.error(`Task ${taskId} failed. Command exited with exit code ${exitCode}`);
+      await updateTaskStatus({ taskId: taskId, status: "failed" });
+    }
     console.log("Task upgrade complete", taskId, exitCode);
   });
 
   return taskId;
-}
+};

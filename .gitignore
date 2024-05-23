@@ -494,3 +494,8 @@ TSWLatexianTemp*
 #*Notes.bib
 
 id_ed25519_dev*
+
+windautomat-darwin-arm64
+windautomat-darwin-amd64
+windautomat-linux-arm64
+windautomat-linux-amd64

@@ -1,6 +1,6 @@
 import type { Deployment } from "./deployments.schema";
 import type { IServerParams } from "../../rpc";
-import type { AbstractServiceParams, ServiceModule } from "../../types/module";
+import type { AbstractServiceParams, ServiceModule } from "../types";
 import { applicationMethods } from "../applications";
 import { configMethods } from "../configs";
 

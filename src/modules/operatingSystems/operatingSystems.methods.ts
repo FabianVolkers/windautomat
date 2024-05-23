@@ -1,35 +1,18 @@
 import type { IServerParams } from "../../rpc";
-import type { OperatingSystem } from "./operatingSystems.schema";
+import * as logic from "./operatingSystems.logic";
 
-async function getOperatingSystems(params: {}, serverParams: IServerParams) {
+export async function getOperatingSystems(params: {}, serverParams: IServerParams) {
   const { sql } = serverParams.services;
 
-  const operatingSystems = await sql<OperatingSystem[]>`
-    SELECT
-      *
-    FROM
-      operating_systems;
-  `;
+  const operatingSystems = await logic.getOperatingSystems(params, { sql });
 
   return operatingSystems;
 }
 
-async function getOperatingSystem(params: { id: string }, serverParams: IServerParams) {
+export async function getOperatingSystem(params: { id: string }, serverParams: IServerParams) {
   const { sql } = serverParams.services;
 
-  const [operatingSystem] = await sql<OperatingSystem[]>`
-    SELECT
-      *
-    FROM
-      operating_systems
-    WHERE
-      operating_systems.id = ${params.id};
-  `;
+  const operatingSystem = await logic.getOperatingSystem(params, { sql });
 
   return operatingSystem;
 }
-
-export const operatingSystemMethods = {
-  getOperatingSystems,
-  getOperatingSystem
-};

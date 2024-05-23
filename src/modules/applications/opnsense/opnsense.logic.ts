@@ -2,8 +2,9 @@ import { logger } from "../../../logger";
 import type { OPNsenseConfig } from "./opnsense.config";
 import { type OPNsenseServices, opnsenseServices } from "./opnsense.services";
 
-export const loadConfig: (serviceName: string) => Promise<OPNsenseConfig> = async (serviceName) => {
-  logger.debug(`Loading config for ${serviceName}`);
+export const loadParams: (deploymentId: string) => Promise<OPNsenseConfig> = async (deploymentId) => {
+  logger.debug(`Loading OPNsense config for deployment ${deploymentId}`);
+
   return {
     OPNSENSE_URL: process.env.OPNSENSE_URL || "",
     OPNSENSE_API_KEY: process.env.OPNSENSE_API_KEY || "",

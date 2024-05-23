@@ -6,7 +6,8 @@ export const applicationSchema = z.object({
   name: z.string().max(80),
   version_available: schemaExtensions.semver,
   config_table: z.string(), // TODO: change to enum from config_tables
-  includes_os_upgrade: z.boolean().default(false)
+  includes_os_upgrade: z.boolean().default(false),
+  module_name: z.string().max(128)
 });
 
 export type Application = z.infer<typeof applicationSchema>;

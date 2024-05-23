@@ -5,6 +5,7 @@ import { registerRoutes } from "./http/router";
 import { logger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
+import { registerTaskListener } from "./modules/tasks";
 
 export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   clearInterval(intervalId);
@@ -19,6 +20,8 @@ export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   await registerMethods(server);
 
   await registerRoutes();
+
+  await registerTaskListener();
 
   logger.info(`Starting full server on port ${config.PORT}...`);
   await startHttpServer(config.PORT);
