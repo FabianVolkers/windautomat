@@ -76,33 +76,36 @@ export async function getNextTaskForMachine(params: { machineId: string }, servi
   return nextTask;
 }
 
-async function getModuleForTask(params: { task: Task }, services = { getApplication, getOperatingSystem }) {
+async function getModuleForTask(
+  params: { options: TaskOptions },
+  services = { getApplication, getOperatingSystem }
+) {
   const { getApplication, getOperatingSystem } = services;
-  const { task } = params;
+  const { options } = params;
 
   let module: ServiceModule<AbstractParams, AbstractServices> | undefined = undefined;
 
   let moduleSource: typeof enabledApplications | typeof enabledOperatingSystems | undefined = undefined;
   let moduleName: string | undefined = undefined;
 
-  if (task.application_id) {
-    const application = await getApplication({ id: task.application_id });
+  if (options.application_id) {
+    const application = await getApplication({ id: options.application_id });
 
     if (!application) {
-      logger.error(`Application ${task.application_id} does not exist`);
+      logger.error(`Application ${options.application_id} does not exist`);
       return;
     }
 
-    moduleName = application.name;
+    moduleName = application.module_name;
     moduleSource = enabledApplications;
-  } else if (task.operating_system_id) {
-    const operating_system = await getOperatingSystem({ id: task.operating_system_id });
+  } else if (options.operating_system_id) {
+    const operating_system = await getOperatingSystem({ id: options.operating_system_id });
     if (!operating_system) {
-      logger.error(`Operating System ${task.operating_system_id} does not exist`);
+      logger.error(`Operating System ${options.operating_system_id} does not exist`);
       return;
     }
 
-    moduleName = operating_system.name;
+    moduleName = operating_system.module_name;
     moduleSource = enabledOperatingSystems;
   } else {
     logger.error("Cannot find module without application_id or operating_systems_id");
@@ -113,7 +116,7 @@ async function getModuleForTask(params: { task: Task }, services = { getApplicat
 
   if (!module) {
     logger.error(
-      `Module ${moduleName} does not exist on ${task.application_id ? "enabledApplications" : "enabledOperatingSystems"}`
+      `Module ${moduleName} does not exist on ${options.application_id ? "enabledApplications" : "enabledOperatingSystems"}`
     );
   }
 
@@ -130,7 +133,7 @@ export async function startTask(params: { task: Task }, services = { getApplicat
     return;
   }
 
-  const module = await getModuleForTask({ task }, services);
+  const module = await getModuleForTask({ options }, services);
 
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
