@@ -16,6 +16,7 @@ export async function migration_0002_up() {
       id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
       needs_task UUID REFERENCES windautomat.tasks (id),
       machine_id UUID REFERENCES windautomat.machines (id),
+      deployment_id UUID REFERENCES windautomat.deployments (id),
       options JSONB,
       status status NOT NULL DEFAULT 'scheduled',
       scheduled_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
@@ -87,6 +88,6 @@ export async function migration_0002_up() {
     AFTER INSERT
     OR
     UPDATE OF status ON windautomat.tasks FOR EACH ROW
-    EXECUTE FUNCTION notify_trigger ('id', 'status', 'machine_id');
+    EXECUTE FUNCTION notify_trigger ('id', 'status', 'machine_id', 'options');
   `;
 }
