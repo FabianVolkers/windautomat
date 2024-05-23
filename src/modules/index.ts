@@ -7,10 +7,6 @@ import { lock, unlock } from "./encryption/encryption.methods";
 // export const modules = enabledModules;
 export let modules = {};
 
-export type AbstractConfig = {
-  [index: string]: any;
-};
-
 export const registerMethods = async (server: JSONRPCServer<IServerParams>) => {
   const { enabledModules } = await import("./enabledModules");
   modules = enabledModules;
