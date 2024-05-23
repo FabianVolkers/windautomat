@@ -172,5 +172,10 @@ export async function startTask(
   logger.debug(`Starting task ${task.id}`);
   await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
 
-  taskMethod(moduleParams);
+  try {
+    await taskMethod(moduleParams);
+  } catch (err) {
+    logger.error("Error starting task method", err);
+    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+  }
 }
