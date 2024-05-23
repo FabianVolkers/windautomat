@@ -93,11 +93,11 @@ export async function migration_0002_up() {
 
   await sql`
     ALTER TABLE windautomat.applications
-    ADD COLUMN module_name VARCHAR(128);
+    ADD COLUMN module_name VARCHAR(128) NOT NULL;
   `;
 
   await sql`
     ALTER TABLE windautomat.operating_systems
-    ADD COLUMN module_name VARCHAR(128);
+    ADD COLUMN module_name VARCHAR(128) NOT NULL;
   `;
 }
