@@ -14,8 +14,13 @@ jobs:
     name: 🏗️ Bun Build
     strategy:
       matrix:
-        arch: [x64, arm64]
+        arch: [x64, x64-modern, x64-baseline, arm64]
         os: [linux, darwin]
+        exclude:
+          - os: darwin
+            arch: x64-modern
+          - os: darwin
+            arch: x64-baseline
     runs-on: ubuntu-latest
     steps:
       # ...
