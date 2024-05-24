@@ -23,7 +23,7 @@ async function main() {
 
     await cliEntrypoint();
 
-    return;
+    process.exit(0);
   }
 
   serverEntrypoint();
