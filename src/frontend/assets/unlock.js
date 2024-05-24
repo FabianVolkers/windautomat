@@ -24,7 +24,7 @@ unlockForm.addEventListener("submit", async (e) => {
   const result = await response.json();
   if (result.result === "success") {
     alert("success");
-    window.location.replace("/");
+    window.location.replace("/home");
   } else {
     alert("Incorrect ");
   }
