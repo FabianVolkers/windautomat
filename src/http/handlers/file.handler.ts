@@ -24,6 +24,8 @@ import deploymentsIcon from "../../frontend/assets/directory_computer.ico" with 
 import draggable from "../../frontend/assets/draggable.js" with { type: "file" };
 // @ts-ignore
 import terminal from "../../frontend/assets/terminal.js" with { type: "file" };
+// @ts-ignore
+import lock from "../../frontend/assets/lock.js" with { type: "file" };
 
 const paths: any = {
   "/lock": lock,
@@ -38,7 +40,8 @@ const paths: any = {
   "/assets/directory_computer.ico": deploymentsIcon,
   "/assets/homepage_alt.ico": homeIcon,
   "/assets/terminal.js": terminal,
-  "/assets/draggable.js": draggable
+  "/assets/draggable.js": draggable,
+  "/assets/lock.js": lock
 };
 
 export const fileHandler = async (req: Request, pathname?: string) => {
