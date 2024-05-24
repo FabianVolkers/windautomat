@@ -5,7 +5,7 @@ set -e
 POSTGRESQL_PACKAGE=postgresql-16
 GITHUB_AUTH="Authorization: Bearer $GITHUB_TOKEN"
 GITHUB_API_VERSION="X-GitHub-Api-Version: 2022-11-28"
-BASENAME="windautomat-linux-x64"
+BASENAME="windautomat-linux-x64-baseline"
 NAME="$BASENAME-$VERSION"
 WINDAUTOMAT_PATH=/usr/local/bin/windautomat
 WINDAUTOMAT_WORKING_DIR=/etc/windautomat
