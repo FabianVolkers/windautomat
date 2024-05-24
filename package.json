@@ -39,7 +39,6 @@
     "pino": "^8.19.0",
     "postgres": "^3.4.4",
     "prom-client": "^15.1.1",
-    "readline-sync": "^1.4.10",
     "zod": "^3.22.4"
   }
 }
