@@ -1,8 +1,4 @@
 // @ts-ignore
-import lock from "../../frontend/lock.html" with { type: "file" };
-// @ts-ignore
-import unlock from "../../frontend/unlock.html" with { type: "file" };
-// @ts-ignore
 import updatePassword from "../../frontend/update-password.html" with { type: "file" };
 // @ts-ignore
 import deploymentPage from "../../frontend/deployment.html" with { type: "file" };
@@ -24,10 +20,14 @@ import deploymentsIcon from "../../frontend/assets/directory_computer.ico" with 
 import draggable from "../../frontend/assets/draggable.js" with { type: "file" };
 // @ts-ignore
 import terminal from "../../frontend/assets/terminal.js" with { type: "file" };
+// @ts-ignore
+import lock from "../../frontend/assets/lock.js" with { type: "file" };
+// @ts-ignore
+import unlock from "../../frontend/assets/unlock.js" with { type: "file" };
+// @ts-ignore
+import updatePassword from "../../frontend/assets/updatePassword.js" with { type: "file" };
 
 const paths: any = {
-  "/lock": lock,
-  "/unlock": unlock,
   "/update-password": updatePassword,
   "/deployment": deploymentPage,
   // "/win98": win98,
@@ -38,7 +38,10 @@ const paths: any = {
   "/assets/directory_computer.ico": deploymentsIcon,
   "/assets/homepage_alt.ico": homeIcon,
   "/assets/terminal.js": terminal,
-  "/assets/draggable.js": draggable
+  "/assets/draggable.js": draggable,
+  "/assets/lock.js": lock,
+  "/assets/unlock.js": unlock,
+  "/assets/updatePassword.js": updatePassword
 };
 
 export const fileHandler = async (req: Request, pathname?: string) => {

@@ -27,7 +27,7 @@ export async function registerRoutes() {
     routes = [
       ["POST", /\/json-rpc/, jsonRPCHandler],
       ["GET", /^\/pty-socket$/, websocketUpgradeHandler],
-      ["GET", /^\/home$/, jsxHandler],
+      ["GET", /^\/(?:home)$/, jsxHandler],
       ["GET", /^\/\S*$/, fileHandler]
     ];
   } else {
@@ -35,8 +35,9 @@ export async function registerRoutes() {
     const isEncrypted = await Bun.file(config.ENCRYTPED_MASTER_KEY_FILE).exists();
     routes = [
       ["POST", /\/json-rpc$/, unlockHandler],
-      ["GET", /^\/unlock$/, isEncrypted ? fileHandler : redirect("/lock", 302)],
-      ["GET", /^\/(?:lock|assets\/\S+)$/, fileHandler],
+      ["GET", /^\/unlock$/, isEncrypted ? jsxHandler : redirect("/lock", 302)],
+      ["GET", /^\/(?:lock)$/, jsxHandler],
+      ["GET", /^\/(?:assets\/\S+)$/, fileHandler],
       ["GET", /^\/\S*$/, isEncrypted ? redirect("/unlock", 302) : redirect("/lock", 302)]
     ];
   }
