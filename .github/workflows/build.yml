@@ -44,11 +44,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      release_id: ${{ steps.create-release.outputs.release_id }}
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: windautomat-linux-x64.tar.gz
-      - run: mv ${{ github.workspace }}/windautomat-linux-x64.tar.gz ${{ github.workspace }}/windautomat-linux-x64-${{ github.ref_name }}.tar.gz
       - id: create-release
         run: |
           response=$(curl -L \
@@ -60,6 +58,27 @@ jobs:
             -d '{"tag_name":"${{ github.ref_name }}","name":"${{ github.ref_name }}","draft":true,"generate_release_notes":true}')
           echo "release_id=$(echo $response | jq .id)" >> "$GITHUB_OUTPUT"
           printf "### 🚀 Shipped new release\n\n $(echo $response | jq .html_url)" >> $GITHUB_STEP_SUMMARY
+
+  upload:
+    name: 📦 Upload release assets
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        arch: [x64, x64-modern, x64-baseline, arm64]
+        os: [linux, darwin]
+        exclude:
+          - os: darwin
+            arch: x64-modern
+          - os: darwin
+            arch: x64-baseline
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz
+      - run: mv ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}.tar.gz ${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}-${{ github.ref_name }}.tar.gz
       - id: upload-build-asset
         run: |
           curl -L \
@@ -68,5 +87,5 @@ jobs:
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             -H "Content-Type: application/octet-stream" \
-            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ steps.create-release.outputs.release_id }}/assets?name=windautomat-linux-x64-${{ github.ref_name }}.tar.gz" \
-            --data-binary "@${{ github.workspace }}/windautomat-linux-x64-${{ github.ref_name }}.tar.gz"
+            "https://uploads.github.com/repos/${{ github.repository }}/releases/${{ needs.release.outputs.release_id }}/assets?name=windautomat-${{matrix.os}}-${{matrix.arch}}-${{ github.ref_name }}.tar.gz" \
+            --data-binary "@${{ github.workspace }}/windautomat-${{matrix.os}}-${{matrix.arch}}-${{ github.ref_name }}.tar.gz"
