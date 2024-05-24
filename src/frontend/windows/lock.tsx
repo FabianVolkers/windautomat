@@ -1,15 +1,15 @@
 import { Window } from "../components/window";
 
 export const LockWindow = (props: any) => (
-  <Window title="Create Encrypted Key">
+  <Window title="Create Encrypted Key" centered={true}>
     <form id="unlock-form">
       <div class="field-row-stacked" style="width: 200px">
-        <label for="bitwarden-secret">Bitwarden Secret Key</label>
-        <input id="bitwarden-secret" type="text" />
+        <label for="bitwarden-access-token">Bitwarden Secret Key</label>
+        <input id="bitwarden-access-token" type="text" />
       </div>
       <div class="field-row-stacked" style="width: 200px">
-        <label for="password">Password</label>
-        <input id="password" type="password" />
+        <label for="master-password">Password</label>
+        <input id="master-password" type="password" />
       </div>
       <button id="unlock-button" type="submit">
         Set Password
