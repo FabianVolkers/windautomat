@@ -24,6 +24,8 @@ import terminal from "../../frontend/assets/terminal.js" with { type: "file" };
 import lock from "../../frontend/assets/lock.js" with { type: "file" };
 // @ts-ignore
 import unlock from "../../frontend/assets/unlock.js" with { type: "file" };
+// @ts-ignore
+import updatePassword from "../../frontend/assets/updatePassword.js" with { type: "file" };
 
 const paths: any = {
   "/update-password": updatePassword,
@@ -38,7 +40,8 @@ const paths: any = {
   "/assets/terminal.js": terminal,
   "/assets/draggable.js": draggable,
   "/assets/lock.js": lock,
-  "/assets/unlock.js": unlock
+  "/assets/unlock.js": unlock,
+  "/assets/updatePassword.js": updatePassword
 };
 
 export const fileHandler = async (req: Request, pathname?: string) => {

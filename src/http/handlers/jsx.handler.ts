@@ -1,12 +1,14 @@
 import { homePage } from "../../frontend/pages/home";
 import { lockPage } from "../../frontend/pages/lock";
 import { unlockPage } from "../../frontend/pages/unlock";
+import { updatePasswordPage } from "../../frontend/pages/updatePassword";
 import type { RenderedNode } from "../../jsx/types";
 
 const pages: { [index: string]: RenderedNode } = {
   "/home": homePage,
   "/lock": lockPage,
-  "/unlock": unlockPage
+  "/unlock": unlockPage,
+  "/update-password": updatePasswordPage
 };
 
 export const jsxHandler = async (req: Request, pathname?: string) => {
