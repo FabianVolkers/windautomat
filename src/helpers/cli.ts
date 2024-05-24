@@ -1,9 +1,19 @@
-import { question } from "readline-sync";
+// import { question } from "readline-sync";
+
+// export async function getUserInput(prompt: string, password = false) {
+//   const value = question(prompt, {
+//     hideEchoBack: password
+//   });
+
+//   return value;
+// }
 
 export async function getUserInput(prompt: string, password = false) {
-  const value = question(prompt, {
-    hideEchoBack: password
-  });
+  const stdinIterator = process.stdin.iterator();
 
-  return value;
+  process.stdout.write(prompt);
+
+  const answer = (await stdinIterator.next()).value.toString().trimEnd();
+
+  return answer;
 }
