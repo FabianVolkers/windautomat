@@ -93,6 +93,7 @@ echo "Ensure $WINDAUTOMAT_WORKING_DIR exists"
 sudo mkdir -p $WINDAUTOMAT_WORKING_DIR
 
 # Write ENV vars starting with WINDAUTOMAT_ to .env file
+echo "Writing ENV vars to .env file"
 env | grep ^WINDAUTOMAT_ | sed "s/WINDAUTOMAT_//g" | sudo tee $WINDAUTOMAT_WORKING_DIR/.env
 
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_WORKING_DIR
