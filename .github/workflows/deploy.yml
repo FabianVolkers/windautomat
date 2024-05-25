@@ -22,6 +22,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET_SERVER: "10.25.10.62"
           VERSION: "latest"
+          WINDAUTOMAT_LOG_LEVEL: "debug"
           WINDAUTOMAT_POSTGRES_HOST: "127.0.0.1"
           WINDAUTOMAT_POSTGRES_DATABASE: "windautomat"
           WINDAUTOMAT_POSTGRES_USER: "windautomat"
