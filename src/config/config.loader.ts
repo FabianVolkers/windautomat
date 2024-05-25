@@ -21,17 +21,23 @@ export const loadConfig = async <ConfigSchema extends Object>(
 
   async function loadSecretsFromBitwarden() {
     if (configSchema === fullConfigSchema) {
-      console.log("BEEP BOOP IM LOADING SECRFETS");
       const { getSecret } = await import("../bitwarden");
 
-      Object.keys(loadedConfig).forEach(async (key: string) => {
+      for await (const key of Object.keys(loadedConfig)) {
         if (secrets.find((el) => el === key) !== undefined && `${key}${bitwardenSecretKey}` in env) {
           logger.debug(`Loading secret ${key}${bitwardenSecretKey} from Bitwarden`);
           const secret = await getSecret(env[`${key}${bitwardenSecretKey}`]);
-          console.log(key, secret);
-          loadedConfig[key] = secret;
+          if (secret) {
+            loadedConfig[key] = secret;
+          } else {
+            delete loadedConfig[key];
+          }
+          // console.log(key, secret);
         }
-      });
+      }
+      // Object.keys(loadedConfig).forEach(async (key: string) => {
+
+      // });
     }
   }
 
