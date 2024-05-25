@@ -7,6 +7,12 @@ jobs:
     name: 🚀 Deploy to Test Instance
     runs-on: self-hosted
     steps:
+      - name: Get Postgres Password
+        uses: bitwarden/sm-action@v2
+        with:
+          access_token: ${{ secrets.BITWARDEN_ACCESS_TOKEN }}
+          secrets: |
+            b615768d-8cc8-4885-ac99-b16a01596bba > POSTGRES_PASSWORD
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y unzip
       - uses: oven-sh/setup-bun@v1
@@ -21,3 +27,4 @@ jobs:
           # WINDAUTOMAT_MATRIX_ROOM_ID: "123"
           # WINDAUTOMAT_MATRIX_ACCESS_TOKEN__BITWARDEN_SECRET_ID: "123"
           WINDAUTOMAT_MOD_DISABLE_MATRIX: true
+          POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
