@@ -42,7 +42,7 @@ const client = new BitwardenClient(settings, level ? levels[level] : 2);
 // const secret = await client.secrets().get("2bf2e208-6e4c-4439-a960-b131014f228a");
 // console.log(secret.data)
 
-async function main() {
+export async function login() {
   if (isFeatureEnabled(featureName)) {
     // Authenticating using a service accounts access token
     logger.debug("Logging in to bitwarden with access token");
@@ -50,11 +50,12 @@ async function main() {
 
     if (!result.success) {
       throw Error("Authentication failed");
+    } else {
+      logger.debug("Successfully logged in to bitwarden using access token");
     }
   }
 }
 
-main();
 // export const updateSecret = async(secretId: string, secretValue: string) => {
 //   return await client.secrets().update(secretId, secretValue)
 // }
@@ -71,10 +72,13 @@ export const getSecret = async (secretId: string) => {
       return;
     }
 
-    console.log(response.data);
-
     return response.data?.value;
   }
   logger.debug(`Getting secret ${secretId} from env`);
   return Bun.env[secretId];
 };
+
+// export const listSecrets = async (organisationId: string) => {
+//   // List secrets
+// const secrets = await client.secrets().list(organisationId);
+// }
