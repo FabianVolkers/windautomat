@@ -93,6 +93,7 @@ echo "Ensure $WINDAUTOMAT_WORKING_DIR exists"
 sudo mkdir -p $WINDAUTOMAT_WORKING_DIR
 
 # Write ENV vars starting with WINDAUTOMAT_ to .env file
+echo "Writing ENV vars to .env file"
 env | grep ^WINDAUTOMAT_ | sed "s/WINDAUTOMAT_//g" | sudo tee $WINDAUTOMAT_WORKING_DIR/.env
 
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_WORKING_DIR
@@ -104,11 +105,14 @@ sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_PATH
 
 echo "Checking if postgres user windautomat exists"
 if sudo -u postgres psql postgres -tXAc "SELECT 1 FROM pg_roles WHERE rolname='windautomat'" | grep -q 1; then
-    echo "posrtgres user windautomat already exists"
+    echo "postgres user windautomat already exists"
 else
     echo "Creating postgres user windautomat"
     sudo -u postgres createuser windautomat
 fi
+
+echo "Set postgres user windautomat password to bitwarden secret $WINDAUTOMAT_POSTGRES_PASSWORD__BITWARDEN_SECRET_ID"
+sudo -u postgres psql -c "ALTER USER windautomat PASSWORD '$POSTGRES_PASSWORD';"
 
 echo "Checking if database windautomat exists"
 if sudo -u postgres psql -lqt | cut -d \| -f 1 | grep -qw windautomat; then

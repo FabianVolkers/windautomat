@@ -54,7 +54,7 @@ async function main() {
   const envVarPrefix = "WINDAUTOMAT_";
 
   const configVars = Object.entries(Bun.env)
-    .filter(([k, v]) => k.startsWith(envVarPrefix))
+    .filter(([k, v]) => k.startsWith(envVarPrefix) || k === "POSTGRES_PASSWORD")
     .map(([k, v]) => `export ${k}=${v};`)
     .join(" ");
 

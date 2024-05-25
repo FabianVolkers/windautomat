@@ -35,6 +35,6 @@ export async function cliEntrypoint(options = values, args = positionals) {
   const cmd = getCommand(args.slice(2));
   if (cmd) {
     logger.debug(`Starting execution of ${cmd.name}`);
-    cmd();
+    await cmd();
   }
 }

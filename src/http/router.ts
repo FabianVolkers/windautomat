@@ -27,7 +27,7 @@ export async function registerRoutes() {
     routes = [
       ["POST", /\/json-rpc/, jsonRPCHandler],
       ["GET", /^\/pty-socket$/, websocketUpgradeHandler],
-      ["GET", /^\/(?:home)$/, jsxHandler],
+      ["GET", /^\/(?:home|update-password)$/, jsxHandler],
       ["GET", /^\/\S*$/, fileHandler]
     ];
   } else {
