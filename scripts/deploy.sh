@@ -111,6 +111,9 @@ else
     sudo -u postgres createuser windautomat
 fi
 
+echo "Set postgres user windautomat password to bitwarden secret $WINDAUTOMAT_POSTGRES_PASSWORD__BITWARDEN_SECRET_ID"
+sudo -u postgres psql -c "ALTER USER windautomat PASSWORD '$POSTGRES_PASSWORD';"
+
 echo "Checking if database windautomat exists"
 if sudo -u postgres psql -lqt | cut -d \| -f 1 | grep -qw windautomat; then
     echo "Found database windautomat"
