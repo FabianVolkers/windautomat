@@ -105,7 +105,7 @@ sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_PATH
 
 echo "Checking if postgres user windautomat exists"
 if sudo -u postgres psql postgres -tXAc "SELECT 1 FROM pg_roles WHERE rolname='windautomat'" | grep -q 1; then
-    echo "posrtgres user windautomat already exists"
+    echo "postgres user windautomat already exists"
 else
     echo "Creating postgres user windautomat"
     sudo -u postgres createuser windautomat
