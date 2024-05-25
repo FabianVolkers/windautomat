@@ -16,7 +16,23 @@ const settings: ClientSettings = {
 
 const accessToken = config.BITWARDEN_ACCESS_TOKEN as string;
 
-const client = new BitwardenClient(settings);
+const levels = {
+  trace: 0,
+  debug: 1,
+  info: 2,
+  warn: 3,
+  error: 4
+};
+
+const level = process.env.LOG_LEVEL?.toLowerCase() as
+  | "trace"
+  | "debug"
+  | "info"
+  | "warn"
+  | "error"
+  | undefined;
+
+const client = new BitwardenClient(settings, level ? levels[level] : 2);
 
 // List secrets
 //const secrets = await client.secrets().list(process.env.BITWARDEN_ORGANISATION_ID as string);
@@ -49,11 +65,13 @@ export const getSecret = async (secretId: string) => {
   if (isFeatureEnabled(featureName)) {
     logger.debug(`Getting secret ${secretId} from bitwarden`);
     const response = await client.secrets().get(secretId);
-
     if (!response.success) {
-      logger.debug(response.errorMessage, "Error getting secret from bitwarden");
+      logger.debug("Error getting secret from bitwarden");
+      logger.debug(response.errorMessage);
       return;
     }
+
+    console.log(response.data);
 
     return response.data?.value;
   }
