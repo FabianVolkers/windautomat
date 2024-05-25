@@ -1,7 +1,7 @@
 import * as db from "./db.logic";
 import { parseArgs } from "util";
 
-function migrate() {
+async function migrate() {
   const { values } = parseArgs({
     args: Bun.argv,
     options: {
@@ -24,10 +24,10 @@ function migrate() {
 
   const { direction, start, end } = values;
 
-  db.migrate(direction as db.MigrationDirection, parseInt(start as string), parseInt(end as string));
+  await db.migrate(direction as db.MigrationDirection, parseInt(start as string), parseInt(end as string));
 }
 
-function drop() {
+async function drop() {
   const { values } = parseArgs({
     args: Bun.argv,
     options: {
@@ -40,7 +40,7 @@ function drop() {
     allowPositionals: true
   });
 
-  db.drop(values.force);
+  await db.drop(values.force);
 }
 
 export const dbMethods = {
