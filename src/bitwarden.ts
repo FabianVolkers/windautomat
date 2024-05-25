@@ -16,7 +16,23 @@ const settings: ClientSettings = {
 
 const accessToken = config.BITWARDEN_ACCESS_TOKEN as string;
 
-const client = new BitwardenClient(settings);
+const levels = {
+  trace: 0,
+  debug: 1,
+  info: 2,
+  warn: 3,
+  error: 4
+};
+
+const level = process.env.LOG_LEVEL?.toLowerCase() as
+  | "trace"
+  | "debug"
+  | "info"
+  | "warn"
+  | "error"
+  | undefined;
+
+const client = new BitwardenClient(settings, level ? levels[level] : 2);
 
 // List secrets
 //const secrets = await client.secrets().list(process.env.BITWARDEN_ORGANISATION_ID as string);
@@ -26,7 +42,7 @@ const client = new BitwardenClient(settings);
 // const secret = await client.secrets().get("2bf2e208-6e4c-4439-a960-b131014f228a");
 // console.log(secret.data)
 
-async function main() {
+export async function login() {
   if (isFeatureEnabled(featureName)) {
     // Authenticating using a service accounts access token
     logger.debug("Logging in to bitwarden with access token");
@@ -34,11 +50,12 @@ async function main() {
 
     if (!result.success) {
       throw Error("Authentication failed");
+    } else {
+      logger.debug("Successfully logged in to bitwarden using access token");
     }
   }
 }
 
-main();
 // export const updateSecret = async(secretId: string, secretValue: string) => {
 //   return await client.secrets().update(secretId, secretValue)
 // }
@@ -49,9 +66,9 @@ export const getSecret = async (secretId: string) => {
   if (isFeatureEnabled(featureName)) {
     logger.debug(`Getting secret ${secretId} from bitwarden`);
     const response = await client.secrets().get(secretId);
-
     if (!response.success) {
-      logger.debug(response.errorMessage, "Error getting secret from bitwarden");
+      logger.debug("Error getting secret from bitwarden");
+      logger.debug(response.errorMessage);
       return;
     }
 
@@ -60,3 +77,8 @@ export const getSecret = async (secretId: string) => {
   logger.debug(`Getting secret ${secretId} from env`);
   return Bun.env[secretId];
 };
+
+// export const listSecrets = async (organisationId: string) => {
+//   // List secrets
+// const secrets = await client.secrets().list(organisationId);
+// }
