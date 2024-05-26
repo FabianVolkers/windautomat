@@ -40,5 +40,11 @@
     "postgres": "^3.4.4",
     "prom-client": "^15.1.1",
     "zod": "^3.22.4"
+  },
+  "optionalDependencies": {
+    "@bitwarden/sdk-napi-darwin-arm64": "^0.3.1",
+    "@bitwarden/sdk-napi-darwin-x64": "^0.3.1",
+    "@bitwarden/sdk-napi-linux-x64-gnu": "^0.3.1",
+    "@bitwarden/sdk-napi-win32-x64-msvc": "^0.3.1"
   }
 }
