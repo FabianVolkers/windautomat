@@ -1,4 +1,6 @@
 import { sql } from "../../db/sql";
+import { sendSshCommand } from "../../helpers/ssh";
+import { getMachine } from "../machines/machines.logic";
 import type { TmuxSession } from "./tmuxSessions.schema";
 
 export async function getActiveTmuxSessionForMachine(params: { machineId: string }, services = { sql }) {
@@ -18,3 +20,22 @@ export async function getActiveTmuxSessionForMachine(params: { machineId: string
 }
 
 // TODO: add sync tmux sessions function
+export async function createTmuxSession(params: { machineId: string }, services = { sql, sendSshCommand }) {
+  const { machineId } = params;
+  const { sql, sendSshCommand } = services;
+
+  const [tmuxSession] = await sql<TmuxSession[]>`
+    INSERT INTO
+      windautomat.tmux_sessions (machine_id)
+    VALUES
+      (${machineId})
+    RETURNING
+      *;
+  `;
+
+  const machine = await getMachine(machineId);
+
+  await sendSshCommand(machine, `tmux new-session -d -s ${tmuxSession.id}`);
+
+  return tmuxSession.id;
+}
