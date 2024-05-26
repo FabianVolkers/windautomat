@@ -22,3 +22,18 @@ export async function getMachineForDeployment(deploymentId: string, services = {
 
   return machine;
 }
+
+export async function getMachine(machineId: string, services = { sql }) {
+  const { sql } = services;
+
+  const [machine] = await sql<Machine[]>`
+    SELECT
+      *
+    FROM
+      windautomat.machines
+    WHERE
+      machines.id = ${machineId};
+  `;
+
+  return machine;
+}
