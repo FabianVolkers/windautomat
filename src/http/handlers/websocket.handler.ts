@@ -4,6 +4,7 @@ import { getPtyProcess } from "../../pty";
 import { getMachineForDeployment } from "../../modules/machines/machines.logic";
 import { sql } from "../../db/sql";
 import { createPrivateKeyFile, privateKeyFileName } from "../../helpers/ssh";
+import { getActiveTmuxSessionForMachine } from "../../modules/tmuxSessions/tmuxSessions.logic";
 
 let ptyProcess: any;
 
@@ -18,14 +19,24 @@ async function open(ws: ServerWebSocket<{ deploymentId: string }>) {
 
   const machine = await getMachineForDeployment(deploymentId, { sql });
 
-  // const tmuxSession = await getActiveTmuxSessionForMachine(machine.id);
+  if (!machine) {
+    logger.warn(`No machine found for deployment ${deploymentId}`);
+    ws.close();
+    return;
+  }
 
+  const tmuxSession = await getActiveTmuxSessionForMachine({ machineId: machine.id });
+  if (!tmuxSession) {
+    logger.warn(`No tmux session available`);
+    ws.close();
+    return;
+  }
   await createPrivateKeyFile(machine);
 
   logger.info(`Connecting web terminal to machine ${machine.id} at ${machine.fqdn}`);
   ptyProcess =
     getPtyProcess(`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFileName(machine.id)} windautomat@${machine.fqdn} \
-  -t "tmux set -g status off; tmux a -t 62638922-5d2f-42af-989b-d21c86fe93f3" `);
+  -t "tmux set -g status off; tmux a -t ${tmuxSession.id}" `);
 
   ptyProcess.onData((data: string) => {
     ws.send(data);
