@@ -23,7 +23,7 @@ export async function serverEntrypoint() {
       // start server with all methods
       await startFullServer(intervalID, unlockServer);
     } else {
-      if (i % 5 === 0) logger.info("Waiting for unlock");
+      if (i === 0) logger.info("Waiting for unlock");
     }
   }, 1000);
 }
