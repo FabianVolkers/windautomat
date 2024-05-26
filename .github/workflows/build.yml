@@ -62,18 +62,25 @@ jobs:
   upload:
     name: 📦 Upload release assets
     needs: release
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: write
     strategy:
       matrix:
-        arch: [x64, x64-modern, x64-baseline, arm64]
-        os: [linux, darwin]
-        exclude:
-          - os: darwin
-            arch: x64-modern
-          - os: darwin
-            arch: x64-baseline
+        include:
+          - arch: x64-modern
+            os: linux
+            runner: ubuntu-latest
+          - arch: x64-baseline
+            os: linux
+            runner: ubuntu-latest
+          - arch: x64
+            os: darwin
+            runner: macos-13
+          - arch: arm64
+            os: darwin
+            runner: macos-latest
+
     steps:
       - uses: actions/download-artifact@v4
         with:
