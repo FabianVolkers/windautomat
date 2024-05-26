@@ -1,8 +1,12 @@
-import { $, ShellError, type ShellOutput } from "bun";
+import { $, type ShellOutput } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
 
 export function privateKeyFileName(machineId: string) {
+  if (!machineId) {
+    logger.error("machineId not specified");
+    return;
+  }
   return `/tmp/${machineId}.privkey`;
 }
 
@@ -12,6 +16,10 @@ export function privateKeyFileName(machineId: string) {
  * @param machine Machine object
  */
 export async function createPrivateKeyFile(machine: Machine) {
+  if (!machine) {
+    logger.error("Machine not specified");
+    return;
+  }
   const { getSecret } = await import("../bitwarden");
 
   logger.debug(`Getting private key for machine ${machine.id} from bitwarden`);
@@ -20,12 +28,15 @@ export async function createPrivateKeyFile(machine: Machine) {
   if (!privateKey.endsWith("\n")) privateKey = privateKey + "\n";
 
   const filename = privateKeyFileName(machine.id);
+  if (filename) {
+    await $`touch ${filename} && chmod 0600 ${filename}`;
+    await Bun.write(filename, privateKey);
 
-  await $`touch ${filename} && chmod 0600 ${filename}`;
-  await Bun.write(filename, privateKey);
-
-  if (await Bun.file(filename).exists()) {
-    logger.debug(`Wrote private key from bitwarden to ${filename}`);
+    if (await Bun.file(filename).exists()) {
+      logger.debug(`Wrote private key from bitwarden to ${filename}`);
+    }
+  } else {
+    logger.error(`Unable to get privatekey filename for ${machine.id}`);
   }
 }
 
@@ -39,6 +50,8 @@ export async function sendTmuxCommand(
   if (!session) {
     session = crypto.randomUUID();
   }
+
+  // TODO: check if tmuxSession exists on host
 
   if (!tmuxSession) {
     logger.debug(`Creating new tmux session ${session}`);
