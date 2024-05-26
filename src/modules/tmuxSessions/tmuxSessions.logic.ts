@@ -15,7 +15,8 @@ export async function getActiveTmuxSessionForMachine(params: { machineId: string
     FROM
       windautomat.tmux_sessions
     WHERE
-      machine_id = ${machineId};
+      machine_id = ${machineId}
+      AND active = TRUE;
   `;
 
   return tmuxSession;
