@@ -74,14 +74,14 @@ jobs:
     strategy:
       matrix:
         include:
-          - arch: x64-modern
-            os: linux
-          - arch: x64-baseline
-            os: linux
-          - arch: x64
-            os: darwin
-          - arch: arm64
-            os: darwin
+          - os: linux
+            arch: x64-modern
+          - os: linux
+            arch: x64-baseline
+          - os: darwin
+            arch: x64
+          - os: darwin
+            arch: arm64
 
     steps:
       - uses: actions/download-artifact@v4
