@@ -1,7 +1,9 @@
+import type { Shell, ShellOutput } from "bun";
 import { sql } from "../../db/sql";
 import { sendSshCommand } from "../../helpers/ssh";
 import { getMachine } from "../machines/machines.logic";
 import type { TmuxSession } from "./tmuxSessions.schema";
+import { logger } from "../../logger";
 
 export async function getActiveTmuxSessionForMachine(params: { machineId: string }, services = { sql }) {
   const { machineId } = params;
@@ -38,4 +40,48 @@ export async function createTmuxSession(params: { machineId: string }, services 
   await sendSshCommand(machine, `tmux new-session -d -s ${tmuxSession.id}`);
 
   return tmuxSession.id;
+}
+
+export async function getTmuxSession(params: { tmuxSessionId: string }, services = { sql }) {
+  const { tmuxSessionId } = params;
+  const { sql } = services;
+
+  const [tmuxSession] = await sql<TmuxSession[]>`
+    SELECT
+      *
+    FROM
+      windautomat.tmux_sessions
+    WHERE
+      id = ${tmuxSessionId};
+  `;
+
+  return tmuxSession;
+}
+
+export async function checkIfTmuxSessionExists(
+  params: { tmuxSessionId: string },
+  services = { sql, sendSshCommand }
+) {
+  const { tmuxSessionId } = params;
+  const { sql, sendSshCommand } = services;
+
+  const tmuxSession = await getTmuxSession({ tmuxSessionId }, { sql });
+
+  const machine = await getMachine(tmuxSession.machine_id);
+
+  const res = await sendSshCommand(machine, `tmux has-session -t ${tmuxSessionId}`);
+
+  if ((res as ShellOutput).exitCode !== 0) {
+    logger.info(`Session ${tmuxSessionId} does not exist on machine ${machine.id}`);
+    await sql`
+      UPDATE windautomat.tmux_sessions
+      SET
+        active = FALSE
+      WHERE
+        id = ${tmuxSessionId};
+    `;
+    return false;
+  } else {
+    return true;
+  }
 }
