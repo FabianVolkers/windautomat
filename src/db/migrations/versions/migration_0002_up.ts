@@ -2,7 +2,7 @@ import { sql } from "../../sql";
 
 export async function migration_0002_up() {
   await sql`
-    CREATE TABLE windautomat.tmux_sessions (
+    CREATE TABLE IF NOT EXISTS windautomat.tmux_sessions (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
       machine_id UUID REFERENCES windautomat.machines (id)
     );
@@ -12,7 +12,7 @@ export async function migration_0002_up() {
   await sql`CREATE TYPE update_target AS ENUM('application', 'operating_system')`;
 
   await sql`
-    CREATE TABLE windautomat.tasks (
+    CREATE TABLE IF NOT EXISTS windautomat.tasks (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
       needs_task UUID REFERENCES windautomat.tasks (id),
       machine_id UUID NOT NULL REFERENCES windautomat.machines (id),
