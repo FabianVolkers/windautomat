@@ -26,7 +26,7 @@ async function main() {
     process.exit(0);
   }
 
-  serverEntrypoint();
+  await serverEntrypoint();
 
   // client.start().then(() => logger.info("Matrix Client started!"));
 
