@@ -44,24 +44,24 @@ export async function createPrivateKeyFile(machine: Machine) {
 export async function sendTmuxCommand(
   machine: Machine,
   args: string[] | string,
-  tmuxSession?: string,
+  tmuxSessionId?: string,
   callback?: Function
 ) {
-  let session = tmuxSession;
+  let session = tmuxSessionId;
 
   let needsNewSession = false;
 
   // TODO: check if tmuxSession exists on host
-  if (tmuxSession) {
-    if (await checkIfTmuxSessionExists({ tmuxSessionId: tmuxSession })) {
-      logger.debug(`Using active tmux session ${tmuxSession}`);
+  if (tmuxSessionId) {
+    if (await checkIfTmuxSessionExists({ tmuxSessionId })) {
+      logger.debug(`Using active tmux session ${tmuxSessionId}`);
     } else {
       logger.info("Passed tmux session does not exist");
       needsNewSession = true;
     }
   }
 
-  if (!tmuxSession || needsNewSession) {
+  if (!tmuxSessionId || needsNewSession) {
     logger.debug(`Creating new tmux session`);
     session = await createTmuxSession({ machineId: machine.id });
   }
