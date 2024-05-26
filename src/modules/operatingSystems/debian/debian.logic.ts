@@ -66,12 +66,6 @@ export async function updateRepositories(params: DebianParams, services = debian
     console.log("Task get updates complete", taskId, exitCode);
   });
 
-  // wait for command to finish
-  //   waitForTmuxSession(machine, waitForSignal, exitCodeFile, (exitCode: number) => {
-  //   });
-  // this will likely need to be implemented by writing a file once the update command has succeeded
-  // something like readDetachedSessionSuccess(machine, $filename)
-
   // Get list of upgradable packages
   // const upgradable = await sendSshCommand(machine, "apt list --upgradable")
   return taskId;
