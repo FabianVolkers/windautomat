@@ -14,14 +14,20 @@ jobs:
     name: 🏗️ Bun Build
     strategy:
       matrix:
-        arch: [x64, x64-modern, x64-baseline, arm64]
-        os: [linux, darwin]
-        exclude:
-          - os: darwin
+        include:
+          - os: linux
             arch: x64-modern
-          - os: darwin
+            runner: ubuntu-latest
+          - os: linux
             arch: x64-baseline
-    runs-on: ubuntu-latest
+            runner: ubuntu-latest
+          - os: darwin
+            arch: x64
+            runner: macos-13
+          - os: darwin
+            arch: arm64
+            runner: macos-latest
+    runs-on: ${{ matrix.runner }}
     steps:
       # ...
       - uses: actions/checkout@v4
@@ -67,13 +73,16 @@ jobs:
       contents: write
     strategy:
       matrix:
-        arch: [x64, x64-modern, x64-baseline, arm64]
-        os: [linux, darwin]
-        exclude:
-          - os: darwin
+        include:
+          - os: linux
             arch: x64-modern
-          - os: darwin
+          - os: linux
             arch: x64-baseline
+          - os: darwin
+            arch: x64
+          - os: darwin
+            arch: arm64
+
     steps:
       - uses: actions/download-artifact@v4
         with:
