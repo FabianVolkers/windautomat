@@ -9,7 +9,7 @@ export async function getActiveTmuxSessionForMachine(params: { machineId: string
   const { machineId } = params;
   const { sql } = services;
 
-  const [tmuxSession] = await sql<TmuxSession[]>`
+  let [tmuxSession]: TmuxSession[] | undefined[] = await sql<TmuxSession[]>`
     SELECT
       *
     FROM
@@ -18,6 +18,10 @@ export async function getActiveTmuxSessionForMachine(params: { machineId: string
       machine_id = ${machineId}
       AND active = TRUE;
   `;
+
+  if (!tmuxSession) {
+    tmuxSession = await createTmuxSession({ machineId });
+  }
 
   return tmuxSession;
 }
@@ -42,7 +46,7 @@ export async function createTmuxSession(params: { machineId: string }, services 
 
   if (res && (res as ShellOutput).exitCode === 0) {
     logger.debug(`Created new tmux session ${tmuxSession.id} on ${machine.id}`);
-    return tmuxSession.id;
+    return tmuxSession;
   } else {
     // set tmux session to inactive
     return;
