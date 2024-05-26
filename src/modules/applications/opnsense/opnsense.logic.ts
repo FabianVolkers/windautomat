@@ -1,5 +1,5 @@
 import { logger } from "../../../logger";
-import { ServiceModule } from "../../types";
+import type { ServiceModule } from "../../types";
 import type { OPNsenseParams } from "./opnsense.params";
 import { type OPNsenseServices, opnsenseServices } from "./opnsense.services";
 
