@@ -1,6 +1,6 @@
 import type { Deployment } from "./deployments.schema";
 import type { IServerParams } from "../../rpc";
-import type { AbstractServiceParams, ServiceModule } from "../types";
+import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
 import { applicationMethods } from "../applications";
 import { configMethods } from "../configs";
 
@@ -27,17 +27,18 @@ async function getDeploymentUpdate(params: { id: string }, serverParams: IServer
 
   const deployment = await getDeployment(params, serverParams);
   const application = await getApplication({ id: deployment.application_id }, serverParams);
-  const module: ServiceModule<AbstractServiceParams> = serverParams.modules[application.application_module];
+  const module: ServiceModule<AbstractParams, AbstractServices> =
+    serverParams.modules[application.module_name];
 
-  if (!module) throw new Error(`Module ${application.application_module} does not exist`);
+  if (!module) throw new Error(`Module ${application.module_name} does not exist`);
 
   const moduleConfig = await getConfig(
     { deployment_id: deployment.id, config_table: application.config_table },
     serverParams
   );
-  const config = loadConfig(moduleConfig);
+  const moduleParams = await loadConfig(moduleConfig);
 
-  const udpdateAvailable = await module.checkForUpdate(config);
+  const udpdateAvailable = await module.checkForUpdate(moduleParams, serverParams.services);
 
   if (udpdateAvailable) {
     return true;
