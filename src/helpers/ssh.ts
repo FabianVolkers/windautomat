@@ -51,6 +51,8 @@ export async function sendTmuxCommand(
     session = crypto.randomUUID();
   }
 
+  // TODO: check if tmuxSession exists on host
+
   if (!tmuxSession) {
     logger.debug(`Creating new tmux session ${session}`);
     await sendSshCommand(machine, `tmux new-session -d -s ${session}`);
