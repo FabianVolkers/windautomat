@@ -5,7 +5,7 @@ const shell = "bash";
 
 export const getPtyProcess = (startupCmd?: string) => {
   logger.debug(`Starting pty process with ${startupCmd}`);
-  spawn(
+  return spawn(
     shell,
     [],
     {

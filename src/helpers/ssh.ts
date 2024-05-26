@@ -1,6 +1,7 @@
 import { $, type ShellOutput } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
+import { checkIfTmuxSessionExists, createTmuxSession } from "../modules/tmuxSessions/tmuxSessions.logic";
 
 export function privateKeyFileName(machineId: string) {
   if (!machineId) {
@@ -43,19 +44,31 @@ export async function createPrivateKeyFile(machine: Machine) {
 export async function sendTmuxCommand(
   machine: Machine,
   args: string[] | string,
-  tmuxSession?: string,
+  tmuxSessionId?: string,
   callback?: Function
 ) {
-  let session = tmuxSession;
-  if (!session) {
-    session = crypto.randomUUID();
-  }
+  let session = tmuxSessionId;
+
+  let needsNewSession = false;
 
   // TODO: check if tmuxSession exists on host
+  if (tmuxSessionId) {
+    if (await checkIfTmuxSessionExists({ tmuxSessionId })) {
+      logger.debug(`Using active tmux session ${tmuxSessionId}`);
+    } else {
+      logger.info("Passed tmux session does not exist");
+      needsNewSession = true;
+    }
+  }
 
-  if (!tmuxSession) {
-    logger.debug(`Creating new tmux session ${session}`);
-    await sendSshCommand(machine, `tmux new-session -d -s ${session}`);
+  if (!tmuxSessionId || needsNewSession) {
+    logger.debug(`Creating new tmux session`);
+    session = await createTmuxSession({ machineId: machine.id });
+  }
+
+  if (!session) {
+    logger.error("No active tmux session available, aborting command");
+    return;
   }
 
   const waitForSignal = crypto.randomUUID();
@@ -86,6 +99,10 @@ export async function sendSshCommand(
   args: string[] | string,
   timeout?: number
 ): Promise<ShellOutput | void> {
+  if (!machine) {
+    logger.error("Machine not specified");
+    return;
+  }
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
