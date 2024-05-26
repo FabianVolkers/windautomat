@@ -27,7 +27,7 @@ jobs:
           - arch: arm64
             os: darwin
             runner: macos-latest
-    runs-on: ${{matrix.runner}}
+    runs-on: ${{ matrix.runner }}
     steps:
       # ...
       - uses: actions/checkout@v4
