@@ -86,6 +86,10 @@ export async function sendSshCommand(
   args: string[] | string,
   timeout?: number
 ): Promise<ShellOutput | void> {
+  if (!machine) {
+    logger.error("Machine not specified");
+    return;
+  }
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
