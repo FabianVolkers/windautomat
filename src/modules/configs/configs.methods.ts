@@ -46,8 +46,6 @@ export async function createConfig(
 
   const [keys, values] = [Object.keys(config), Object.values(config)];
 
-  console.log(keys, values);
-
   const dbConfig = await sql`
     INSERT INTO
       ${sql(config_table)} (${sql(keys)})

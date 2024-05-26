@@ -12,7 +12,6 @@ export async function taskListener(value: string) {
   let runningTaskExists = false;
   if (data.status === "scheduled") {
     const runningTask = await getRunningTaskForMachine({ machineId: data.machine_id });
-    console.log(runningTask);
     runningTaskExists = runningTask !== undefined;
   }
 
