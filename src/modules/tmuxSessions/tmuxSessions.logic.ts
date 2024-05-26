@@ -1,4 +1,4 @@
-import type { Shell, ShellOutput } from "bun";
+import type { ShellOutput } from "bun";
 import { sql } from "../../db/sql";
 import { sendSshCommand } from "../../helpers/ssh";
 import { getMachine } from "../machines/machines.logic";
