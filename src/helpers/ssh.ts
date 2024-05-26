@@ -1,6 +1,7 @@
 import { $, type ShellOutput } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
+import { checkIfTmuxSessionExists, createTmuxSession } from "../modules/tmuxSessions/tmuxSessions.logic";
 
 export function privateKeyFileName(machineId: string) {
   if (!machineId) {
@@ -47,15 +48,27 @@ export async function sendTmuxCommand(
   callback?: Function
 ) {
   let session = tmuxSession;
-  if (!session) {
-    session = crypto.randomUUID();
-  }
+
+  let needsNewSession = false;
 
   // TODO: check if tmuxSession exists on host
+  if (tmuxSession) {
+    if (await checkIfTmuxSessionExists({ tmuxSessionId: tmuxSession })) {
+      logger.debug(`Using active tmux session ${tmuxSession}`);
+    } else {
+      logger.info("Passed tmux session does not exist");
+      needsNewSession = true;
+    }
+  }
 
-  if (!tmuxSession) {
-    logger.debug(`Creating new tmux session ${session}`);
-    await sendSshCommand(machine, `tmux new-session -d -s ${session}`);
+  if (!tmuxSession || needsNewSession) {
+    logger.debug(`Creating new tmux session`);
+    session = await createTmuxSession({ machineId: machine.id });
+  }
+
+  if (!session) {
+    logger.error("No active tmux session available, aborting command");
+    return;
   }
 
   const waitForSignal = crypto.randomUUID();
