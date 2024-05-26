@@ -6,7 +6,6 @@ export const loadConfig = async <ConfigSchema extends Object>(
   configSchema: typeof initialConfigSchema | typeof fullConfigSchema,
   onError?: (err: any) => void
 ): Promise<ConfigSchema> => {
-  console.log(Object.keys(configSchema.shape));
   if (configSchema === initialConfigSchema) {
     logger.info("Loading initital config");
   } else {
@@ -28,7 +27,6 @@ export const loadConfig = async <ConfigSchema extends Object>(
       for await (const key of Object.keys(loadedConfig)) {
         if (secrets.find((el) => el === key) !== undefined && `${key}${bitwardenSecretKey}` in env) {
           const secretId = env[`${key}${bitwardenSecretKey}`];
-          console.log(secretId);
           logger.debug(`Loading secret ${key}${bitwardenSecretKey} from Bitwarden`);
           const secret = await getSecret(secretId);
           if (secret) {

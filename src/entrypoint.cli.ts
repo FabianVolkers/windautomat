@@ -25,7 +25,7 @@ export async function cliEntrypoint(options = values, args = positionals) {
       password = await getUserInput("Invalid password, please try again: ", true);
     }
   } else {
-    console.log("Already unlocked, proceeding");
+    logger.info("Already unlocked, proceeding");
   }
 
   await reloadConfig();

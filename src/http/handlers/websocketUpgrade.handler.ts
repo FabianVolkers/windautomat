@@ -14,7 +14,6 @@ export const websocketUpgradeHandler = async (req: Request, pathname: string, se
     });
   };
   if (serverUpgrade()) {
-    console.log(req.method);
     logger.debug("Upgraded to websocket");
     return undefined;
   }

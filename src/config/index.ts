@@ -15,7 +15,6 @@ export async function loadInitialConfig(): Promise<void> {
   initialConfig = await loadConfig<InitialConfig>(process.env, initialConfigSchema, () => {
     process.exit(1);
   });
-  console.log("LOADED INITIAL CONFIG");
   config = initialConfig;
   config = initialConfig.BITWARDEN_ACCESS_TOKEN
     ? { ...(await loadFullConfig()), ...initialConfig }
