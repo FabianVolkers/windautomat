@@ -79,6 +79,11 @@ export async function checkIfTmuxSessionExists(
     return false;
   }
 
+  if (!tmuxSession.active) {
+    logger.info(`TMUX session ${tmuxSessionId} is no longer active`);
+    return false;
+  }
+
   const machine = await getMachine(tmuxSession.machine_id);
 
   if (!machine) {
