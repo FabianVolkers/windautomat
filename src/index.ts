@@ -1,5 +1,4 @@
 import { loadInitialConfig } from "./config";
-import { setupMatrixIntegration } from "./integrations/matrix";
 import { logger, setLogger } from "./logger";
 import { serverEntrypoint } from "./entrypoint.server";
 import { cliEntrypoint } from "./entrypoint.cli";
@@ -27,15 +26,6 @@ async function main() {
   }
 
   await serverEntrypoint();
-
-  // client.start().then(() => logger.info("Matrix Client started!"));
-
-  // setupMatrixIntegration();
-
-  // import { sendMessage } from "./integrations/matrix/message";
-  // sendMessage("updateAvailable", {instance: "opnsense.oer", updateUrl: "https//:frontend.com"})
-
-  // before unlock
 }
 
 main();
