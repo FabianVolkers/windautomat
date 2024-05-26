@@ -37,9 +37,15 @@ export async function createTmuxSession(params: { machineId: string }, services 
 
   const machine = await getMachine(machineId);
 
-  await sendSshCommand(machine, `tmux new-session -d -s ${tmuxSession.id}`);
+  const res = await sendSshCommand(machine, `tmux new-session -d -s ${tmuxSession.id}`);
 
-  return tmuxSession.id;
+  if (res && (res as ShellOutput).exitCode === 0) {
+    logger.debug(`Created new tmux session ${tmuxSession.id} on ${machine.id}`);
+    return tmuxSession.id;
+  } else {
+    // set tmux session to inactive
+    return;
+  }
 }
 
 export async function getTmuxSession(params: { tmuxSessionId: string }, services = { sql }) {
@@ -81,7 +87,7 @@ export async function checkIfTmuxSessionExists(
 
   const res = await sendSshCommand(machine, `tmux has-session -t ${tmuxSessionId}`);
 
-  if ((res as ShellOutput).exitCode !== 0) {
+  if (res && (res as ShellOutput).exitCode !== 0) {
     logger.info(`Session ${tmuxSessionId} no longer exists on machine ${machine.id}`);
     await sql`
       UPDATE windautomat.tmux_sessions
