@@ -67,12 +67,22 @@ export async function checkIfTmuxSessionExists(
 
   const tmuxSession = await getTmuxSession({ tmuxSessionId }, { sql });
 
+  if (!tmuxSession) {
+    logger.info(`TMUX session ${tmuxSessionId} does not exist in database`);
+    return false;
+  }
+
   const machine = await getMachine(tmuxSession.machine_id);
+
+  if (!machine) {
+    logger.error(`Invalid machineId ${tmuxSession.machine_id}`);
+    return false;
+  }
 
   const res = await sendSshCommand(machine, `tmux has-session -t ${tmuxSessionId}`);
 
   if ((res as ShellOutput).exitCode !== 0) {
-    logger.info(`Session ${tmuxSessionId} does not exist on machine ${machine.id}`);
+    logger.info(`Session ${tmuxSessionId} no longer exists on machine ${machine.id}`);
     await sql`
       UPDATE windautomat.tmux_sessions
       SET
