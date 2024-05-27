@@ -38,6 +38,32 @@ export async function getMachine(machineId: string, services = { sql }) {
   return machine;
 }
 
+export async function getMachines(params?: Partial<Machine>, services = { sql }) {
+  const { sql } = services;
+
+  let machines: Machine[];
+
+  if (!params) {
+    machines = await sql<Machine[]>`
+      SELECT
+        *
+      FROM
+        windautomat.machines;
+    `;
+  } else {
+    machines = await sql<Machine[]>`
+      SELECT
+        *
+      FROM
+        windautomat.machines
+      WHERE
+        ${sql(params)};
+    `;
+  }
+
+  return machines;
+}
+
 export async function updateMachine(params: MachineUpdateDTO, services = { sql }) {
   const { sql } = services;
 
