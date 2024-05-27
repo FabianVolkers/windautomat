@@ -40,12 +40,33 @@ window.addEventListener("click", (e) => {
   }
 });
 
-window.addEventListener("click", (e) => {
-  const parent = e.target.parentElement;
-  if (parent.getAttribute("role") == "tab" && !(parent.getAttribute("aria-selected") == "true")) {
-    const tabs = [...parent.parentElement.children];
-    const [prevSelected] = tabs.filter((t) => t.getAttribute("aria-selected") == "true");
-    prevSelected.removeAttribute("aria-selected");
-    parent.setAttribute("aria-selected", "true");
-  }
-});
+// select tabs
+document.querySelectorAll("li[role='tab']").forEach((el) =>
+  el.addEventListener("click", (event) => {
+    el.setAttribute("aria-selected", "true");
+    const tabName = el.firstChild.innerHTML.toLowerCase();
+
+    document.querySelectorAll("li[role='tab']").forEach((e) => {
+      if (e != el) e.setAttribute("aria-selected", "false");
+    });
+
+    document.querySelectorAll("div[role='tabpanel']").forEach((tabPanel) => {
+      if (tabPanel.id != `${tabName}-tab`) {
+        tabPanel.style.display = "none";
+      } else {
+        tabPanel.style.display = "block";
+      }
+    });
+  })
+);
+
+// Select tree view element
+document.querySelectorAll(".selectable").forEach((el) =>
+  el.addEventListener("click", (e) => {
+    el.setAttribute("aria-selected", "true");
+
+    document.querySelectorAll(".selectable").forEach((e) => {
+      if (e !== el) e.setAttribute("aria-selected", "false");
+    });
+  })
+);

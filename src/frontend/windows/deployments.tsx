@@ -8,7 +8,16 @@ export const DeploymentsWindow = (props: any) => (
           <details open>
             <summary>Oerenburg</summary>
             <ul>
-              <li>OPNsense @ 123</li>
+              <li
+                class="selectable"
+                aria-selected="false"
+                data-deployment-id="3655779f-72e5-4535-b944-f5e8ccbe55d6"
+              >
+                OPNsense @ 123
+              </li>
+              <li class="selectable" aria-selected="false">
+                <a href="#">OPNsense @ 123</a>
+              </li>
             </ul>
           </details>
         </li>
@@ -17,7 +26,7 @@ export const DeploymentsWindow = (props: any) => (
     <div style="width: 100%">
       <menu role="tablist">
         <li role="tab" aria-selected="true">
-          <a href="#">Overview</a>
+          <a>Overview</a>
         </li>
         <li role="tab">
           <a href="#tabs">Shell</a>
@@ -26,11 +35,21 @@ export const DeploymentsWindow = (props: any) => (
           <a href="#tabs">Logs</a>
         </li>
       </menu>
-      <div class="window" role="tabpanel">
+      <div id="overview-tab" class="window" role="tabpanel" style="display: block">
+        <div class="window-body tab-window-body">
+          <h2>OVERVIEW</h2>
+        </div>
+      </div>
+      <div id="shell-tab" class="window" role="tabpanel">
         <div class="window-body tab-window-body">
           <div id="terminal"></div>
           <script src="/assets/xterm.js"></script>
           <script src="./assets/terminal.js"></script>
+        </div>
+      </div>
+      <div id="logs-tab" class="window" role="tabpanel">
+        <div class="window-body tab-window-body">
+          <h2>LOGS</h2>
         </div>
       </div>
     </div>

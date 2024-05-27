@@ -1,6 +1,7 @@
 :root {
   --win-98-teal: #008080;
   --win-98-grey: #c0c0c0;
+  --win-98-blue: #010081;
 }
 
 * {
@@ -110,4 +111,14 @@ main {
 
 main > .window {
   position: absolute;
+}
+
+.selectable[aria-selected="true"] {
+  outline: 1px dotted #000000 !important;
+  background-color: var(--win-98-blue) !important;
+  color: white !important;
+}
+
+.window[role="tabpanel"] {
+  display: none;
 }

@@ -2,7 +2,7 @@ let socket;
 
 var term = new Terminal();
 socket = new WebSocket(
-  `ws://${window.location.host}/pty-socket?deployment=3655779f-72e5-4535-b944-f5e8ccbe55d6`
+  `ws://${window.location.host}/pty-socket?deployment=${document.querySelector('.selectable[aria-selected="true"]').dataset.deploymentId}`
 );
 socket.onmessage = (event) => {
   term.write(event.data);
