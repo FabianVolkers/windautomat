@@ -3,6 +3,7 @@ import { getNextTaskForMachine, getRunningTaskForMachine, startTask } from "./ta
 import type { NotifyPayload } from "./tasks.schema";
 
 export async function taskListener(value: string) {
+  logger.debug(`Received task payload ${value}`);
   const payload: NotifyPayload = JSON.parse(value);
 
   const { timestamp, data } = payload;

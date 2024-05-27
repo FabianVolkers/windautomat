@@ -37,3 +37,9 @@ const notifyPayloadSchema = z.object({
   })
 });
 export type NotifyPayload = z.infer<typeof notifyPayloadSchema>;
+
+export const taskIdSchema = z.object({
+  id: z.string().uuid()
+});
+
+export type TaskId = z.infer<typeof taskIdSchema>;

@@ -36,17 +36,33 @@ export async function getDeploymentsForTreeView(params?: {}, services = { sql })
     { id: string; name: string; machine_fqdn: string; hypervisor_fqdn: string }[]
   >`
     SELECT
-      DEPLOYMENTS.ID,
-      APPLICATIONS.NAME,
-      MACHINES.FQDN AS machine_fqdn,
-      HYPERVISORs.fqdn AS hypervisor_fqdn
+      deployments.ID,
+      applications.NAME,
+      machines.fqdn AS machine_fqdn,
+      hypervisors.fqdn AS hypervisor_fqdn
     FROM
-      WINDAUTOMAT.DEPLOYMENTS
-      LEFT OUTER JOIN WINDAUTOMAT.MACHINES ON DEPLOYMENTS.MACHINE_ID = MACHINES.ID
-      LEFT OUTER JOIN WINDAUTOMAT.APPLICATIONS ON DEPLOYMENTS.APPLICATION_ID = APPLICATIONS.ID
-      LEFT OUTER JOIN WINDAUTOMAT.VIRTUAL_MACHINE_DETAILS ON MACHINES.ID = VIRTUAL_MACHINE_DETAILS.MACHINE_ID
+      windautomat.deployments
+      LEFT OUTER JOIN windautomat.machines ON deployments.machine_ID = machines.ID
+      LEFT OUTER JOIN windautomat.applications ON deployments.APPLICATION_ID = applications.ID
+      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
       LEFT OUTER JOIN windautomat.hypervisors ON virtual_machine_details.hypervisor_id = hypervisors.id;
   `;
 
   return deployments;
+}
+
+export async function getDeploymentsUpdateAvailable(params?: {}, services = { sql }) {
+  const { sql } = services;
+
+  const updatableDeployments = await sql<Deployment[]>`
+    SELECT
+      *
+    FROM
+      windautomat.deployments
+    WHERE
+      operating_system_update_available = TRUE
+      OR application_update_available = TRUE;
+  `;
+
+  return updatableDeployments;
 }

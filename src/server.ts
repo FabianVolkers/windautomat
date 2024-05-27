@@ -7,6 +7,7 @@ import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerTaskListener } from "./modules/tasks";
 import { registerJsxPages } from "./http/handlers/jsx.handler";
+import { registerCronJobs } from "./cron";
 
 export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   clearInterval(intervalId);
@@ -25,6 +26,8 @@ export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   await registerJsxPages();
 
   await registerTaskListener();
+
+  await registerCronJobs();
 
   logger.info(`Starting full server on port ${config.PORT}...`);
   await startHttpServer(config.PORT);
