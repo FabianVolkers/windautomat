@@ -3,7 +3,7 @@ const draggableElements = document.querySelectorAll("main"); //document.querySel
 
 const draggable = new Draggable(draggableElements, {
   handle: ".title-bar-text",
-  delay: 0
+  delay: 5
 });
 
 // draggable.on("mirror:move", (evt) => {
@@ -39,6 +39,18 @@ window.addEventListener("click", (e) => {
     e.target.setAttribute("aria-label", "Restore");
   }
 });
+
+document.querySelectorAll("div.window").forEach((el) =>
+  el.addEventListener("click", (event) => {
+    el.style.zIndex = "1";
+
+    document.querySelectorAll("div.window").forEach((w) => {
+      if (w != el) {
+        w.style.zIndex = "0";
+      }
+    });
+  })
+);
 
 // select tabs
 document.querySelectorAll("li[role='tab']").forEach((el) =>
