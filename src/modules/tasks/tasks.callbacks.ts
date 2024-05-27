@@ -37,17 +37,31 @@ async function checkForUpdateOnSuccess(
   globalOnSuccess(taskId);
 }
 
+async function performUpdateOnSuccess(taskId: string) {
+  const task = await getTask({ id: taskId });
+  if (task.options.application_id) {
+    await updateDeployment({
+      id: task.deployment_id,
+      application_update_available: false
+    });
+  }
+
+  if (task.options.operating_system_id) {
+    await updateMachine({
+      id: task.machine_id,
+      operating_system_update_available: false
+    });
+  }
+  globalOnSuccess(taskId);
+}
+
 export const taskCallbacks: { [index in TaskCommand]: TaskCallbacks } = {
   checkForUpdate: {
     onSuccess: checkForUpdateOnSuccess,
-    onError: async (taskId: string) => {
-      globalOnError(taskId);
-    }
+    onError: globalOnError
   },
   performUpdate: {
-    onSuccess: async (taskId: string) => {
-      throw new Error("performUpdate.onSuccess is not implemented");
-    },
+    onSuccess: performUpdateOnSuccess,
     onError: async (taskId: string) => {
       throw new Error("performUpdate.onError is not implemented");
     }
