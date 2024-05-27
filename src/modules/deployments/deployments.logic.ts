@@ -1,5 +1,5 @@
 import { sql } from "../../db/sql";
-import type { Deployment } from "./deployments.schema";
+import type { Deployment, DeploymentUpdateDTO } from "./deployments.schema";
 
 export async function getDeployment(params: { id: string }, services = { sql }) {
   const { sql } = services;
@@ -65,4 +65,20 @@ export async function getDeploymentsUpdateAvailable(params?: {}, services = { sq
   `;
 
   return updatableDeployments;
+}
+
+export async function updateDeployment(params: DeploymentUpdateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const deploymentDTO = params;
+
+  const [deployment] = await sql<Deployment[]>`
+    UPDATE windautomat.deployments
+    SET
+      ${sql(deploymentDTO)}
+    WHERE
+      id = ${deploymentDTO.id};
+  `;
+
+  return deployment;
 }
