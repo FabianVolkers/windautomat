@@ -4,11 +4,6 @@ import { scheduleTask } from "../modules/tasks/tasks.logic";
 import { config } from "../config";
 import type { ValidConfig } from "../config/config.schema";
 
-const testJob: CronJobParams = {
-  cronTime: "*/10 * * * * *",
-  onTick: () => console.log("This is the test cron job")
-};
-
 const checkForUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
   onTick: async () => {
@@ -28,6 +23,5 @@ const checkForUpdateJob: CronJobParams = {
 };
 
 export const cronJobs: { [index: string]: CronJobParams } = {
-  testJob,
   checkForUpdateJob
 };
