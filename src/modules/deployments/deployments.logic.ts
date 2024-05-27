@@ -59,9 +59,10 @@ export async function getDeploymentsUpdateAvailable(params?: {}, services = { sq
       *
     FROM
       windautomat.deployments
+      LEFT OUTER JOIN windautomat.machines ON deployments.machine_id = machines.id
     WHERE
-      operating_system_update_available = TRUE
-      OR application_update_available = TRUE;
+      machines.operating_system_update_available = TRUE
+      OR deployments.application_update_available = TRUE;
   `;
 
   return updatableDeployments;
