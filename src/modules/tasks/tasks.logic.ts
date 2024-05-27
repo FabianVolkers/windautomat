@@ -1,11 +1,13 @@
 import { sql } from "../../db/sql";
 import { logger } from "../../logger";
-import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
+import type { AbstractParams, AbstractServices, ServiceModule, TaskCallbacks } from "../types";
 import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
 import { type Task, type TaskId, type TaskOptions, type TaskStatus } from "./tasks.schema";
+
+import { taskCallbacks } from "./tasks.callbacks";
 
 export async function getTask(params: TaskId, services = { sql }) {
   const { sql } = services;
@@ -187,8 +189,10 @@ export async function startTask(
   logger.debug(`Starting task ${task.id}`);
   await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
 
+  const taskCallback = taskCallbacks[options.command];
+
   try {
-    await taskMethod(task.id, moduleParams);
+    await taskMethod(task.id, moduleParams, taskCallback);
   } catch (err) {
     logger.error("Error starting task method", err);
     await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
