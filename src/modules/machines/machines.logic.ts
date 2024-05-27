@@ -41,25 +41,12 @@ export async function getMachine(machineId: string, services = { sql }) {
 export async function getMachines(params?: Partial<Machine>, services = { sql }) {
   const { sql } = services;
 
-  let machines: Machine[];
-
-  if (!params) {
-    machines = await sql<Machine[]>`
-      SELECT
-        *
-      FROM
-        windautomat.machines;
-    `;
-  } else {
-    machines = await sql<Machine[]>`
-      SELECT
-        *
-      FROM
-        windautomat.machines
-      WHERE
-        ${sql(params)};
-    `;
-  }
+  const machines = await sql<Machine[]>`
+    SELECT
+      *
+    FROM
+      windautomat.machines ${params ? `WHERE ${sql(params)}` : sql``};
+  `;
 
   return machines;
 }
