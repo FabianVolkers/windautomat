@@ -6,6 +6,7 @@ import { logger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
 import { server } from "./rpc";
 import { registerTaskListener } from "./modules/tasks";
+import { registerJsxPages } from "./http/handlers/jsx.handler";
 
 export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   clearInterval(intervalId);
@@ -20,6 +21,8 @@ export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   await registerMethods(server);
 
   await registerRoutes();
+
+  await registerJsxPages();
 
   await registerTaskListener();
 
