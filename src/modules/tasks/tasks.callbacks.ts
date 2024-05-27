@@ -15,29 +15,31 @@ async function globalOnError(taskId: string) {
   await updateTaskStatus({ taskId, status: "failed" });
 }
 
+async function checkForUpdateOnSuccess(
+  taskId: string,
+  applicationUpdateAvailable?: boolean,
+  operatingSystemUpdateAvailable?: boolean
+) {
+  const task = await getTask({ id: taskId });
+  if (applicationUpdateAvailable) {
+    await updateDeployment({
+      id: task.deployment_id,
+      application_update_available: true
+    });
+
+    if (operatingSystemUpdateAvailable) {
+      await updateMachine({
+        id: task.machine_id,
+        operating_system_update_available: true
+      });
+    }
+  }
+  globalOnSuccess(taskId);
+}
+
 export const taskCallbacks: { [index in TaskCommand]: TaskCallbacks } = {
   checkForUpdate: {
-    onSuccess: async (
-      taskId: string,
-      applicationUpdateAvailable?: boolean,
-      operatingSystemUpdateAvailable?: boolean
-    ) => {
-      const task = await getTask({ id: taskId });
-      if (applicationUpdateAvailable) {
-        await updateDeployment({
-          id: task.deployment_id,
-          application_update_available: true
-        });
-
-        if (operatingSystemUpdateAvailable) {
-          await updateMachine({
-            id: task.machine_id,
-            operating_system_update_available: true
-          });
-        }
-      }
-      globalOnSuccess(taskId);
-    },
+    onSuccess: checkForUpdateOnSuccess,
     onError: async (taskId: string) => {
       globalOnError(taskId);
     }
