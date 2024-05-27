@@ -44,7 +44,7 @@ export const DeploymentsWindow = (props: any) => (
         <div class="window-body tab-window-body">
           <div id="terminal"></div>
           <script src="/assets/xterm.js"></script>
-          <script src="./assets/terminal.js"></script>
+          <script type="module" src="./assets/terminal.js"></script>
         </div>
       </div>
       <div id="logs-tab" class="window" role="tabpanel">

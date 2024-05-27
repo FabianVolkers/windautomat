@@ -1,4 +1,5 @@
 import Draggable from "https://cdn.jsdelivr.net/npm/@shopify/draggable/build/esm/Draggable/Draggable.mjs";
+import { getTerminal } from "./terminal.js";
 const draggableElements = document.querySelectorAll("main"); //document.querySelectorAll(".window");
 
 const draggable = new Draggable(draggableElements, {
@@ -30,6 +31,14 @@ draggable.on("drag:stop", (evt) => {
   currentWindow.style.left = `${transformX - mainRect.x}px`;
   currentWindow.style.top = `${transformY - mainRect.y}px`;
   currentWindow.style.position = "absolute";
+});
+
+draggable.on("drag:start", (evt) => {
+  const terminalEl = document.getElementById("terminal");
+  console.log(terminalEl);
+  if (terminalEl) {
+    terminalEl.style.display = "none";
+  }
 });
 
 window.addEventListener("click", (e) => {
@@ -69,6 +78,10 @@ document.querySelectorAll("li[role='tab']").forEach((el) =>
         tabPanel.style.display = "block";
       }
     });
+
+    if (tabName == "shell") {
+      getTerminal();
+    }
   })
 );
 
