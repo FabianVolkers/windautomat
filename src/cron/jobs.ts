@@ -5,10 +5,12 @@ import { config } from "../config";
 import type { ValidConfig } from "../config/config.schema";
 import type { TaskOptions } from "../modules/tasks/tasks.schema";
 import { getMachineForDeployment } from "../modules/machines/machines.logic";
+import { logger } from "../logger";
 
 const checkForUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
   onTick: async () => {
+    logger.info("Starting CRON job checkForUpdateJob");
     const deployments = await getDeployments();
     deployments.forEach((deployment) => {
       scheduleTask({
@@ -26,6 +28,7 @@ const checkForUpdateJob: CronJobParams = {
 const performUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
   onTick: async () => {
+    logger.info("Starting CRON job performUpdateJob");
     const updatableDeployments = await getDeploymentsUpdateAvailable();
 
     updatableDeployments.forEach(async (deployment) => {
