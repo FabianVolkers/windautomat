@@ -1,8 +1,10 @@
 import type { CronJobParams } from "cron";
-import { getDeployments } from "../modules/deployments/deployments.logic";
+import { getDeployments, getDeploymentsUpdateAvailable } from "../modules/deployments/deployments.logic";
 import { scheduleTask } from "../modules/tasks/tasks.logic";
 import { config } from "../config";
 import type { ValidConfig } from "../config/config.schema";
+import type { TaskOptions } from "../modules/tasks/tasks.schema";
+import { getMachineForDeployment } from "../modules/machines/machines.logic";
 
 const checkForUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
@@ -21,6 +23,33 @@ const checkForUpdateJob: CronJobParams = {
   }
 };
 
+const performUpdateJob: CronJobParams = {
+  cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
+  onTick: async () => {
+    const updatableDeployments = await getDeploymentsUpdateAvailable();
+
+    updatableDeployments.forEach(async (deployment) => {
+      const options: TaskOptions = {
+        command: "performUpdate"
+      };
+      if (deployment.application_update_available) {
+        options.application_id = deployment.application_id;
+      }
+
+      if (deployment.operating_system_update_available) {
+        const machine = await getMachineForDeployment(deployment.id);
+        options.operating_system_id = machine.id;
+      }
+
+      scheduleTask({
+        command: "performUpdate",
+        deploymentId: deployment.id,
+        options
+      });
+    });
+  }
+};
 export const cronJobs: { [index: string]: CronJobParams } = {
-  checkForUpdateJob
+  checkForUpdateJob,
+  performUpdateJob
 };
