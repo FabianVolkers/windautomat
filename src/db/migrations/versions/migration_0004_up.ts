@@ -6,7 +6,7 @@ export async function migration_0003_up() {
     ADD COLUMN application_update_available BOOLEAN DEFAULT FALSE;
   `;
   await sql`
-    ALTER TABLE windautomat.deployments
+    ALTER TABLE windautomat.machines
     ADD COLUMN operating_system_update_available BOOLEAN DEFAULT FALSE;
   `;
 }
