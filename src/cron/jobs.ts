@@ -7,7 +7,6 @@ import type { ValidConfig } from "../config/config.schema";
 const checkForUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
   onTick: async () => {
-    // schedule check for update
     const deployments = await getDeployments();
     deployments.forEach((deployment) => {
       scheduleTask({
