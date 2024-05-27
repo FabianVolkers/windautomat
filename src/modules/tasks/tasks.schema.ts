@@ -3,8 +3,11 @@ import { z } from "zod";
 export const taskStatusSchema = z.enum(["scheduled", "running", "success", "failed"]);
 export type TaskStatus = z.infer<typeof taskStatusSchema>;
 
+export const taskCommandSchema = z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]);
+export type TaskCommand = z.infer<typeof taskCommandSchema>;
+
 export const taskOptionsSchema = z.object({
-  command: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
+  command: taskCommandSchema,
   tmux_session_id: z.string().uuid().optional(),
   application_id: z.string().uuid().optional(),
   operating_system_id: z.string().uuid().optional()
