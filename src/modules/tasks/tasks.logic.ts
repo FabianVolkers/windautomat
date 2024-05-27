@@ -7,6 +7,20 @@ import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
 import { type Task, type TaskId, type TaskOptions, type TaskStatus } from "./tasks.schema";
 
+export async function getTask(params: TaskId, services = { sql }) {
+  const { sql } = services;
+  const [task] = await sql<Task[]>`
+    SELECT
+      *
+    FROM
+      windautomat.tasks
+    WHERE
+      id = ${params.id}
+  `;
+
+  return task;
+}
+
 export async function scheduleTask(
   params: { command: string; deploymentId: string; options?: TaskOptions },
   services = { sql }
