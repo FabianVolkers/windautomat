@@ -77,7 +77,9 @@ export async function updateDeployment(params: DeploymentUpdateDTO, services = {
     SET
       ${sql(deploymentDTO)}
     WHERE
-      id = ${deploymentDTO.id};
+      id = ${deploymentDTO.id}
+    RETURNING
+      *;
   `;
 
   return deployment;
