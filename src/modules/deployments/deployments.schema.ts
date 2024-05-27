@@ -6,7 +6,9 @@ export const deploymentSchema = z.object({
   application_id: z.string().uuid(),
   version_installed: schemaExtensions.semver,
   auto_update: z.boolean().default(false),
-  machine_id: z.string().uuid()
+  machine_id: z.string().uuid(),
+  operating_system_update_available: z.boolean().default(false),
+  application_update_available: z.boolean().default(false)
 });
 
 export type Deployment = z.infer<typeof deploymentSchema>;
