@@ -50,3 +50,19 @@ export async function getDeploymentsForTreeView(params?: {}, services = { sql })
 
   return deployments;
 }
+
+export async function getDeploymentsUpdateAvailable(params?: {}, services = { sql }) {
+  const { sql } = services;
+
+  const updatableDeployments = await sql<Deployment[]>`
+    SELECT
+      *
+    FROM
+      windautomat.deployments
+    WHERE
+      operating_system_update_available = TRUE
+      OR application_update_available = TRUE;
+  `;
+
+  return updatableDeployments;
+}
