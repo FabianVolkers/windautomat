@@ -1,6 +1,6 @@
 export type TaskCallbacks = {
   onSuccess: (taskId: string, ...[]: any) => Promise<void>;
-  onError: (taskId: string, ...[]: any) => Promise<void>;
+  onError: (taskId: string, errorMsg: string, errorObj?: any, ...[]: any) => Promise<void>;
 };
 
 export type ServiceModule<Params, Services> = {
