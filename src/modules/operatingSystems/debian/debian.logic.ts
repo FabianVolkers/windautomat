@@ -1,7 +1,8 @@
 import { logger } from "../../../logger";
 import { getMachineForDeployment } from "../../machines/machines.logic";
 import { updateTaskStatus } from "../../tasks/tasks.logic";
-import type { ServiceModule } from "../../types";
+import type { Task } from "../../tasks/tasks.schema";
+import type { ServiceModule, TaskCallbacks } from "../../types";
 import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 
@@ -16,6 +17,7 @@ export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams
 export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: TaskCallbacks,
   services = debianServices
 ) => {
   const { sendSshCommand } = services;
@@ -74,6 +76,7 @@ export async function updateRepositories(params: DebianParams, services = debian
 export const performUpdate: ServiceModule<DebianParams, DebianServices>["performUpdate"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: TaskCallbacks,
   services = debianServices
 ) => {
   const { sendTmuxCommand, sendSshCommand } = services;
@@ -81,8 +84,7 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
 
   sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, async (exitCode: number) => {
     if (exitCode === 0) {
-      logger.info(`Successfully completed task ${taskId}`);
-      await updateTaskStatus({ taskId: taskId, status: "success" });
+      callbacks.onSuccess(taskId);
     } else {
       logger.error(`Task ${taskId} failed. Command exited with exit code ${exitCode}`);
       await updateTaskStatus({ taskId: taskId, status: "failed" });
@@ -96,6 +98,7 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
 export const createBackup: ServiceModule<DebianParams, DebianServices>["createBackup"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: TaskCallbacks,
   services = debianServices
 ) => {
   throw new Error("debian.createBackup is not implemented");
@@ -105,6 +108,7 @@ export const createBackup: ServiceModule<DebianParams, DebianServices>["createBa
 export const restoreBackup: ServiceModule<DebianParams, DebianServices>["restoreBackup"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: TaskCallbacks,
   services = debianServices
 ) => {
   throw new Error("debian.restoreBackup is not implemented");
