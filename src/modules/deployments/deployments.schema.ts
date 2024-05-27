@@ -12,3 +12,11 @@ export const deploymentSchema = z.object({
 });
 
 export type Deployment = z.infer<typeof deploymentSchema>;
+
+export const deploymentCreationDTOSchema = deploymentSchema.omit({ id: true });
+
+export type DeploymentCreationDTO = z.infer<typeof deploymentCreationDTOSchema>;
+
+export const deploymentUpdateDTOSchema = deploymentSchema.partial().required({ id: true });
+
+export type DeploymentUpdateDTO = z.infer<typeof deploymentUpdateDTOSchema>;
