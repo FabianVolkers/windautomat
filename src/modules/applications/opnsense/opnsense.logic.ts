@@ -1,5 +1,5 @@
 import { logger } from "../../../logger";
-import type { ServiceModule } from "../../types";
+import type { ServiceModule, TaskCallbacks } from "../../types";
 import type { OPNsenseParams } from "./opnsense.params";
 import { type OPNsenseServices, opnsenseServices } from "./opnsense.services";
 
@@ -18,6 +18,7 @@ export const loadParams: ServiceModule<OPNsenseParams, OPNsenseServices>["loadPa
 export const checkForUpdate: ServiceModule<OPNsenseParams, OPNsenseServices>["checkForUpdate"] = async (
   taskId: string,
   config: OPNsenseParams,
+  callbacks: TaskCallbacks,
   services: OPNsenseServices = opnsenseServices
 ) => {
   const { performApiCall } = services;
@@ -34,6 +35,7 @@ export const checkForUpdate: ServiceModule<OPNsenseParams, OPNsenseServices>["ch
 export const performUpdate: ServiceModule<OPNsenseParams, OPNsenseServices>["performUpdate"] = async (
   taskId: string,
   config: OPNsenseParams,
+  callbacks: TaskCallbacks,
   services: OPNsenseServices = opnsenseServices
 ) => {
   const { performApiCall } = services;
@@ -46,6 +48,7 @@ export const performUpdate: ServiceModule<OPNsenseParams, OPNsenseServices>["per
 export const createBackup: ServiceModule<OPNsenseParams, OPNsenseServices>["createBackup"] = async (
   taskId: string,
   params: OPNsenseParams,
+  callbacks: TaskCallbacks,
   services = opnsenseServices
 ) => {
   throw new Error("opnsense.createBackup is not implemented");
@@ -55,6 +58,7 @@ export const createBackup: ServiceModule<OPNsenseParams, OPNsenseServices>["crea
 export const restoreBackup: ServiceModule<OPNsenseParams, OPNsenseServices>["restoreBackup"] = async (
   taskId: string,
   params: OPNsenseParams,
+  callbacks: TaskCallbacks,
   services = opnsenseServices
 ) => {
   throw new Error("opnsense.restoreBackup is not implemented");
