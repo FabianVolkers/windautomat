@@ -5,7 +5,7 @@ import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
-import { type Task, type TaskOptions, type TaskStatus } from "./tasks.schema";
+import { type Task, type TaskId, type TaskOptions, type TaskStatus } from "./tasks.schema";
 
 export async function scheduleTask(
   params: { command: string; deploymentId: string; options?: TaskOptions },
@@ -14,7 +14,9 @@ export async function scheduleTask(
   const { command, deploymentId, options } = params;
   const { sql } = services;
 
-  const taskId = await sql`
+  logger.debug(`Scheduling task with params ${JSON.stringify(params)}`);
+
+  const [task] = await sql<TaskId[]>`
     INSERT INTO
       windautomat.tasks (command, machine_id, deployment_id, options)
     VALUES
@@ -29,15 +31,14 @@ export async function scheduleTask(
             id = ${deploymentId}
         ),
         ${deploymentId},
-        ${JSON.stringify(options)}
-      )
+        ${options as any}
     RETURNING
       tasks.id;
   `;
 
-  logger.debug(`Scheduled task ${taskId}`);
+  logger.debug(`Scheduled task ${task.id}`);
 
-  return taskId;
+  return task.id;
 }
 
 export async function updateTaskStatus(params: { taskId: string; status: TaskStatus }, services = { sql }) {
