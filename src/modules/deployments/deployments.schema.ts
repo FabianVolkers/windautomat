@@ -7,7 +7,6 @@ export const deploymentSchema = z.object({
   version_installed: schemaExtensions.semver,
   auto_update: z.boolean().default(false),
   machine_id: z.string().uuid(),
-  operating_system_update_available: z.boolean().default(false),
   application_update_available: z.boolean().default(false)
 });
 
