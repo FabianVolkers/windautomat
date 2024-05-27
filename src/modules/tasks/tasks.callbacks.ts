@@ -10,8 +10,9 @@ async function globalOnSuccess(taskId: string) {
   await updateTaskStatus({ taskId, status: "success" });
 }
 
-async function globalOnError(taskId: string) {
+async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
   logger.error(`Task ${taskId} failed.`);
+  logger.error(errorObj, errorMsg);
   await updateTaskStatus({ taskId, status: "failed" });
 }
 

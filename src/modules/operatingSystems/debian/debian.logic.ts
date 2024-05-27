@@ -86,8 +86,7 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
     if (exitCode === 0) {
       callbacks.onSuccess(taskId);
     } else {
-      logger.error(`Task ${taskId} failed. Command exited with exit code ${exitCode}`);
-      await updateTaskStatus({ taskId: taskId, status: "failed" });
+      callbacks.onError(taskId, `Command exited with exit code ${exitCode}`);
     }
     console.log("Task upgrade complete", taskId, exitCode);
   });
