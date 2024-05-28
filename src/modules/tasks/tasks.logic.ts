@@ -42,8 +42,12 @@ export async function scheduleTask(
       windautomat.tasks (
         command,
         machine_id,
-        options,
-        ${deploymentId ? sql("deployment_id") : sql``}
+        options ${deploymentId
+      ? sql`
+          ,
+          ${sql("deployment_id")}
+        `
+      : sql``}
       )
     VALUES
       (
@@ -60,8 +64,12 @@ export async function scheduleTask(
               id = ${deploymentId as string}
           )
         `},
-        ${options as any},
-        ${deploymentId ? deploymentId : sql``}
+        ${options as any} ${deploymentId
+      ? sql`
+          ,
+          ${deploymentId}
+        `
+      : sql``}
       )
     RETURNING
       tasks.id;
