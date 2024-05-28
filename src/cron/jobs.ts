@@ -7,10 +7,10 @@ import type { TaskOptions } from "../modules/tasks/tasks.schema";
 import { getMachines } from "../modules/machines/machines.logic";
 import { logger } from "../logger";
 
-const checkForUpdateJob: CronJobParams = {
+const checkForApplicationUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
   onTick: async () => {
-    logger.info("Starting CRON job checkForUpdateJob");
+    logger.info("Starting CRON job checkForApplicationUpdateJob");
     const deployments = await getDeployments();
     deployments.forEach((deployment) => {
       scheduleTask({
@@ -19,6 +19,24 @@ const checkForUpdateJob: CronJobParams = {
         options: {
           command: "checkForUpdate",
           application_id: deployment.application_id
+        }
+      });
+    });
+  }
+};
+
+const checkForOperatingSystemUpdateJob: CronJobParams = {
+  cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
+  onTick: async () => {
+    logger.info("Starting CRON job checkForOperatingSystemUpdateJob");
+    const machines = await getMachines();
+    machines.forEach((machine) => {
+      scheduleTask({
+        command: "checkForUpdate",
+        machineId: machine.id,
+        options: {
+          command: "checkForUpdate",
+          operating_system_id: machine.operating_system_id
         }
       });
     });
@@ -69,7 +87,8 @@ const performOsUpdateJob: CronJobParams = {
 };
 
 export const cronJobs: { [index: string]: CronJobParams } = {
-  checkForUpdateJob,
+  checkForApplicationUpdateJob,
+  checkForOperatingSystemUpdateJob,
   performApplicationUpdateJob,
   performOsUpdateJob
 };
