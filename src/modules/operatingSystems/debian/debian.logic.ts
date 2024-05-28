@@ -1,7 +1,5 @@
 import { logger } from "../../../logger";
 import { getMachineForDeployment } from "../../machines/machines.logic";
-import { updateTaskStatus } from "../../tasks/tasks.logic";
-import type { Task } from "../../tasks/tasks.schema";
 import type { ServiceModule, TaskCallbacks } from "../../types";
 import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
