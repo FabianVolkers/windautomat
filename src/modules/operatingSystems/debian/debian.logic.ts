@@ -1,5 +1,6 @@
 import { logger } from "../../../logger";
 import { getMachineForDeployment } from "../../machines/machines.logic";
+import type { CheckForUpdateCallbacks } from "../../tasks/tasks.callbacks";
 import type { ServiceModule, TaskCallbacks } from "../../types";
 import { parseListUpgradable } from "./debian.helpers";
 import type { DebianParams } from "./debian.params";
@@ -16,7 +17,7 @@ export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams
 export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
   taskId: string,
   params: DebianParams,
-  callbacks: TaskCallbacks,
+  callbacks: CheckForUpdateCallbacks,
   services = debianServices
 ) => {
   const { sendSshCommand } = services;
@@ -32,6 +33,8 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
     const packages = parseListUpgradable(stdout);
 
     logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
+
+    callbacks.onSuccess(taskId, { operatingSystemUpdateAvailable: packages.length > 0 });
   }
   return taskId;
 };
