@@ -29,7 +29,7 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
   if (stdout) {
     const packages = parseListUpgradable(stdout);
 
-    logger.debug(`Found ${packages.length} packages to be upgraded on machine ${machine.id}`);
+    logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
   }
   return taskId;
 };
