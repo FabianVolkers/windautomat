@@ -24,7 +24,9 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
   const res = await sendSshCommand(machine, "apt list --upgradable");
   const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
-  if (stderr) logger.warn(stderr.toString());
+  if (stderr) {
+    callbacks.onError(taskId, stderr.toString());
+  }
 
   if (stdout) {
     const packages = parseListUpgradable(stdout);
