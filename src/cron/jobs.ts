@@ -29,7 +29,7 @@ const performApplicationUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
   onTick: async () => {
     logger.info("Starting CRON job performApplicationUpdateJob");
-    const updatableDeployments = await getDeploymentsUpdateAvailable();
+    const updatableDeployments = await getDeployments({ application_update_available: true });
 
     updatableDeployments.forEach(async (deployment) => {
       const options: TaskOptions = {
