@@ -2,10 +2,12 @@ import { applicationMethods } from "./applications";
 import { encryptionMethods } from "./encryption";
 import { configMethods } from "./configs";
 import { operatingSystemMethods } from "./operatingSystems";
+import { machineMethods } from "./machines";
 
 export const enabledMethods: any = {
   ...applicationMethods,
   ...configMethods,
   ...encryptionMethods,
-  ...operatingSystemMethods
+  ...operatingSystemMethods,
+  ...machineMethods
 };
