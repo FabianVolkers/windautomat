@@ -1,5 +1,5 @@
 import { sql } from "../../db/sql";
-import { filterParams, sqlAnd, sqlJoin, sqlQueryParams } from "../../helpers/db";
+import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type { Machine, MachineUpdateDTO } from "./machines.schema";
 
 export async function getMachineForDeployment(deploymentId: string, services = { sql }) {
