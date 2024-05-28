@@ -87,7 +87,7 @@ export async function sendTmuxCommand(
     const result = await sendSshCommand(machine, `tmux wait ${waitForSignal}; exit $(cat ${exitCodeFile})`);
     if (result) {
       logger.debug(`Executing callback with exitcode ${result.exitCode}`);
-      callback(result.exitCode);
+      await callback(result.exitCode);
     }
   }
 
