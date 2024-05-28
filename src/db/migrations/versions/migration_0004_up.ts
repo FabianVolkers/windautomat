@@ -1,6 +1,6 @@
 import { sql } from "../../sql";
 
-export async function migration_0003_up() {
+export async function migration_0004_up() {
   await sql`
     ALTER TABLE windautomat.deployments
     ADD COLUMN application_update_available BOOLEAN DEFAULT FALSE;
