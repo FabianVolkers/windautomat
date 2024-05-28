@@ -4,7 +4,7 @@ import { scheduleTask } from "../modules/tasks/tasks.logic";
 import { config } from "../config";
 import type { ValidConfig } from "../config/config.schema";
 import type { TaskOptions } from "../modules/tasks/tasks.schema";
-import { getMachineForDeployment } from "../modules/machines/machines.logic";
+import { getMachineForDeployment, getMachines } from "../modules/machines/machines.logic";
 import { logger } from "../logger";
 
 const checkForUpdateJob: CronJobParams = {
@@ -25,10 +25,10 @@ const checkForUpdateJob: CronJobParams = {
   }
 };
 
-const performUpdateJob: CronJobParams = {
+const performApplicationUpdateJob: CronJobParams = {
   cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
   onTick: async () => {
-    logger.info("Starting CRON job performUpdateJob");
+    logger.info("Starting CRON job performApplicationUpdateJob");
     const updatableDeployments = await getDeploymentsUpdateAvailable();
 
     updatableDeployments.forEach(async (deployment) => {
@@ -39,11 +39,6 @@ const performUpdateJob: CronJobParams = {
         options.application_id = deployment.application_id;
       }
 
-      if (deployment.operating_system_update_available) {
-        const machine = await getMachineForDeployment(deployment.id);
-        options.operating_system_id = machine.id;
-      }
-
       scheduleTask({
         command: "performUpdate",
         deploymentId: deployment.id,
@@ -52,7 +47,29 @@ const performUpdateJob: CronJobParams = {
     });
   }
 };
+
+const performOsUpdateJob: CronJobParams = {
+  cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
+  onTick: async () => {
+    logger.info("Starting CRON job performOsUpdateJob");
+    const updatableMachines = await getMachines({ operating_system_update_available: true });
+
+    updatableMachines.forEach(async (machine) => {
+      const options: TaskOptions = {
+        command: "performUpdate",
+        operating_system_id: machine.operating_system_id
+      };
+      await scheduleTask({
+        command: "performUpdate",
+        deploymentId: machine.id,
+        options
+      });
+    });
+  }
+};
+
 export const cronJobs: { [index: string]: CronJobParams } = {
   checkForUpdateJob,
-  performUpdateJob
+  performApplicationUpdateJob,
+  performOsUpdateJob
 };
