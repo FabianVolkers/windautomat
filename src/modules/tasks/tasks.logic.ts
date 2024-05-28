@@ -24,13 +24,18 @@ export async function getTask(params: TaskId, services = { sql }) {
 }
 
 export async function scheduleTask(
-  params: { command: string; deploymentId: string; options?: TaskOptions },
+  params: { command: string; deploymentId?: string; machineId?: string; options?: TaskOptions },
   services = { sql }
 ) {
-  const { command, deploymentId, options } = params;
+  const { command, deploymentId, machineId, options } = params;
   const { sql } = services;
 
   logger.debug(`Scheduling task with params ${JSON.stringify(params)}`);
+
+  if ((!deploymentId && !machineId) || !command) {
+    logger.error("Unable to schedule task without deploymentId or and command");
+    return;
+  }
 
   const [task] = await sql<TaskId[]>`
     INSERT INTO
@@ -38,16 +43,21 @@ export async function scheduleTask(
     VALUES
       (
         ${command},
-        (
-          SELECT
-            machine_id
-          FROM
-            windautomat.deployments
-          WHERE
-            id = ${deploymentId}
-        ),
-        ${deploymentId},
+        ${machineId
+      ? machineId
+      : sql`
+          (
+            SELECT
+              machine_id
+            FROM
+              windautomat.deployments
+            WHERE
+              id = ${deploymentId as string}
+          )
+        `},
+        ${deploymentId as string},
         ${options as any}
+      )
     RETURNING
       tasks.id;
   `;
