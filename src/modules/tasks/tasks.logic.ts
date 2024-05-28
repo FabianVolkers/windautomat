@@ -39,7 +39,12 @@ export async function scheduleTask(
 
   const [task] = await sql<TaskId[]>`
     INSERT INTO
-      windautomat.tasks (command, machine_id, deployment_id, options)
+      windautomat.tasks (
+        command,
+        machine_id,
+        options,
+        ${deploymentId ? sql("deployment_id") : sql``}
+      )
     VALUES
       (
         ${command},
@@ -55,8 +60,8 @@ export async function scheduleTask(
               id = ${deploymentId as string}
           )
         `},
-        ${deploymentId as string},
-        ${options as any}
+        ${options as any},
+        ${deploymentId ? deploymentId : sql``}
       )
     RETURNING
       tasks.id;
