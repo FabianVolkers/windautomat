@@ -1,5 +1,3 @@
-import { logger } from "../../../logger";
-
 export function parseListUpgradable(stdout: Buffer) {
   const packagesText = stdout.toString().replace("Listing...\n", "");
   const packages = packagesText.split("\n");
