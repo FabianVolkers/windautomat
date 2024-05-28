@@ -59,23 +59,6 @@ export async function getDeploymentsForTreeView(params?: {}, services = { sql })
   return deployments;
 }
 
-export async function getDeploymentsUpdateAvailable(params?: {}, services = { sql }) {
-  const { sql } = services;
-
-  const updatableDeployments = await sql<Deployment[]>`
-    SELECT
-      *
-    FROM
-      windautomat.deployments
-      LEFT OUTER JOIN windautomat.machines ON deployments.machine_id = machines.id
-    WHERE
-      machines.operating_system_update_available = TRUE
-      OR deployments.application_update_available = TRUE;
-  `;
-
-  return updatableDeployments;
-}
-
 export async function updateDeployment(params: DeploymentUpdateDTO, services = { sql }) {
   const { sql } = services;
 
