@@ -18,17 +18,16 @@ async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
 
 async function checkForUpdateOnSuccess(
   taskId: string,
-  applicationUpdateAvailable?: boolean,
-  operatingSystemUpdateAvailable?: boolean
+  params: { applicationUpdateAvailable?: boolean; operatingSystemUpdateAvailable?: boolean }
 ) {
   const task = await getTask({ id: taskId });
-  if (applicationUpdateAvailable) {
+  if (params.applicationUpdateAvailable) {
     await updateDeployment({
       id: task.deployment_id,
       application_update_available: true
     });
 
-    if (operatingSystemUpdateAvailable) {
+    if (params.operatingSystemUpdateAvailable) {
       await updateMachine({
         id: task.machine_id,
         operating_system_update_available: true
@@ -83,4 +82,9 @@ export const taskCallbacks: { [index in TaskCommand]: TaskCallbacks } = {
       throw new Error("restoreBackup.onError is not implemented");
     }
   }
+};
+
+export type CheckForUpdateCallbacks = {
+  onError: typeof globalOnError;
+  onSuccess: typeof checkForUpdateOnSuccess;
 };
