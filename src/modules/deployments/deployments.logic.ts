@@ -3,16 +3,7 @@ import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type { Deployment, DeploymentUpdateDTO } from "./deployments.schema";
 
 export async function getDeployment(params: { id: string }, services = { sql }) {
-  const { sql } = services;
-
-  const [deployment] = await sql<Deployment[]>`
-    SELECT
-      *
-    FROM
-      windautomat.deployments
-    WHERE
-      deployments.id = ${params.id};
-  `;
+  const [deployment] = await getDeployments(params, services);
 
   return deployment;
 }
