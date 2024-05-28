@@ -44,8 +44,8 @@ export async function createPrivateKeyFile(machine: Machine) {
 export async function sendTmuxCommand(
   machine: Machine,
   args: string[] | string,
-  tmuxSessionId?: string,
-  callback?: Function
+  callback?: Function,
+  tmuxSessionId?: string
 ) {
   let session = tmuxSessionId;
 
