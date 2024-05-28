@@ -1,6 +1,7 @@
 import { logger } from "../../../logger";
 import { getMachineForDeployment } from "../../machines/machines.logic";
 import type { ServiceModule, TaskCallbacks } from "../../types";
+import { parseListUpgradable } from "./debian.helpers";
 import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 
@@ -26,32 +27,9 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
   if (stderr) logger.warn(stderr.toString());
 
   if (stdout) {
-    const packagesText = stdout.toString().replace("Listing...\n", "");
-    const packages = packagesText.split("\n");
-    const packObjs = packages
-      .filter((value) => value !== "")
-      .map((value) => {
-        const parts = value.split(" ");
-        const [name, repo] = parts[0].split("/");
-        const versionInstalled = parts[parts.length - 1].replace("]", "");
-        return {
-          name: name,
-          repo: repo,
-          versionAvailable: parts[1],
-          versionInstalled,
-          arch: parts[2]
-        };
-      });
+    const packages = parseListUpgradable(stdout);
 
-    const nUpdates = packages.length;
-    logger.debug(`Found ${nUpdates} packages to be upgraded on machine ${machine.id}`);
-
-    const updatesAvailable = nUpdates > 0;
-    // return {
-    //   updatesAvailable,
-    //   nUpdates,
-    //   packObjs
-    // };
+    logger.debug(`Found ${packages.length} packages to be upgraded on machine ${machine.id}`);
   }
   return taskId;
 };
