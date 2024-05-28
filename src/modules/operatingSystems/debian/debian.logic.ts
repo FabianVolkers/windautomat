@@ -20,22 +20,30 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
   callbacks: CheckForUpdateCallbacks,
   services = debianServices
 ) => {
-  const { sendSshCommand } = services;
+  const { sendSshCommand, sendTmuxCommand } = services;
   const { machine } = params;
-  const res = await sendSshCommand(machine, "apt list --upgradable");
-  const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
-  if (stderr) {
-    callbacks.onError(taskId, stderr.toString());
-  }
+  sendTmuxCommand(machine, `sudo apt-get update`, async (exitCode: number) => {
+    if (exitCode !== 0) {
+      callbacks.onError(taskId, `apt-get update failed with exitcode ${exitCode}`);
+    } else {
+      const res = await sendSshCommand(machine, "apt list --upgradable");
+      const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
-  if (stdout) {
-    const packages = parseListUpgradable(stdout);
+      if (stderr) {
+        callbacks.onError(taskId, stderr.toString());
+      }
 
-    logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
+      if (stdout) {
+        const packages = parseListUpgradable(stdout);
 
-    callbacks.onSuccess(taskId, { operatingSystemUpdateAvailable: packages.length > 0 });
-  }
+        logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
+
+        callbacks.onSuccess(taskId, { operatingSystemUpdateAvailable: packages.length > 0 });
+      }
+    }
+  });
+
   return taskId;
 };
 
@@ -45,9 +53,14 @@ export async function updateRepositories(params: DebianParams, services = debian
   const { machine } = params;
 
   const taskId = crypto.randomUUID();
-  sendTmuxCommand(machine, `sudo apt-get update`, tmuxSession, (exitCode: number) => {
-    console.log("Task get updates complete", taskId, exitCode);
-  });
+  sendTmuxCommand(
+    machine,
+    `sudo apt-get update`,
+    (exitCode: number) => {
+      console.log("Task get updates complete", taskId, exitCode);
+    },
+    tmuxSession
+  );
 
   // Get list of upgradable packages
   // const upgradable = await sendSshCommand(machine, "apt list --upgradable")
@@ -63,14 +76,19 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
   const { sendTmuxCommand, sendSshCommand } = services;
   const { machine } = params;
 
-  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, async (exitCode: number) => {
-    if (exitCode === 0) {
-      callbacks.onSuccess(taskId);
-    } else {
-      callbacks.onError(taskId, `Command exited with exit code ${exitCode}`);
-    }
-    console.log("Task upgrade complete", taskId, exitCode);
-  });
+  sendTmuxCommand(
+    machine,
+    `sudo apt-get upgrade -y`,
+    async (exitCode: number) => {
+      if (exitCode === 0) {
+        callbacks.onSuccess(taskId);
+      } else {
+        callbacks.onError(taskId, `Command exited with exit code ${exitCode}`);
+      }
+      console.log("Task upgrade complete", taskId, exitCode);
+    },
+    tmuxSession
+  );
 
   return taskId;
 };
