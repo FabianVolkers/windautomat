@@ -1,10 +1,10 @@
 import type { CronJobParams } from "cron";
-import { getDeployments, getDeploymentsUpdateAvailable } from "../modules/deployments/deployments.logic";
+import { getDeployments } from "../modules/deployments/deployments.logic";
 import { scheduleTask } from "../modules/tasks/tasks.logic";
 import { config } from "../config";
 import type { ValidConfig } from "../config/config.schema";
 import type { TaskOptions } from "../modules/tasks/tasks.schema";
-import { getMachineForDeployment, getMachines } from "../modules/machines/machines.logic";
+import { getMachines } from "../modules/machines/machines.logic";
 import { logger } from "../logger";
 
 const checkForUpdateJob: CronJobParams = {
