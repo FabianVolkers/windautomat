@@ -19,7 +19,8 @@ export const scheduleTaskMock = mock(
     }
 );
 
-export const getTasksMockTaskListener = mock(async (params: Partial<Task>) => {
+export const getTasksMockTaskListener = mock(async (params?: Partial<Task>) => {
+  if (!params) throw new Error("Nees params");
   if (params.status === "running") return await getTasksMockNoTask(params);
 
   return await getTasksMockScheduledTask(params);
