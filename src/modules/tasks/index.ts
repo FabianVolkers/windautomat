@@ -1,6 +1,6 @@
-export async function registerTaskListener() {
+export async function registerTaskListener(listener?: (value: string) => Promise<void>) {
   const { sql } = await import("../../db/sql");
-  const { taskListener } = await import("./tasks.listener");
+  const { taskListener } = listener ? { taskListener: listener } : await import("./tasks.listener");
 
   await sql.listen("tasks", taskListener);
 }
