@@ -1,11 +1,10 @@
-import { beforeAll, expect, test, mock } from "bun:test";
+import { beforeAll, expect, test } from "bun:test";
 import { setLogger } from "../../logger";
 import { config, loadInitialConfig, reloadConfig } from "../../config";
 import type { CronJobParams } from "cron";
-import type { TaskOptions } from "../../modules/tasks/tasks.schema";
-import type postgres from "postgres";
 import type { ValidConfig } from "../../config/config.schema";
 import { getDeployments } from "../../modules/deployments/__mocks__/mocks.deployments.logic";
+import { scheduleTask } from "../../modules/tasks/__mocks__/mocks.tasks.logic";
 
 let registerCronJobs: (params: {
   jobs?:
@@ -17,22 +16,6 @@ let registerCronJobs: (params: {
 }) => Promise<void>;
 
 let cronJobs: { [index: string]: (services?: any) => CronJobParams };
-
-const scheduleTask = mock(
-  (
-    params: {
-      command: string;
-      deploymentId?: string;
-      machineId?: string;
-      options?: TaskOptions;
-    },
-    services?: {
-      sql: postgres.Sql<{}>;
-    }
-  ) => {
-    return crypto.randomUUID();
-  }
-);
 
 beforeAll(async () => {
   setLogger("test");
