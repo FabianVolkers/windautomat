@@ -10,16 +10,9 @@ import { type Task, type TaskId, type TaskOptions, type TaskStatus } from "./tas
 import { taskCallbacks } from "./tasks.callbacks";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 
-export async function getTask(params: TaskId, services = { sql }) {
-  const { sql } = services;
-  const [task] = await sql<Task[]>`
-    SELECT
-      *
-    FROM
-      windautomat.tasks
-    WHERE
-      id = ${params.id}
-  `;
+export async function getTask(params: TaskId, services = { getTasks }) {
+  const { getTasks } = services;
+  const [task] = await getTasks(params);
 
   return task;
 }
