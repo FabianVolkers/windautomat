@@ -25,7 +25,11 @@ function envToFeatureOverrideMap(env: NodeJS.ProcessEnv) {
   return { ...defaultFeatureMap, ...enabledFeatureMap, ...disabledFeatureMap };
 }
 
-const featureOverrideMap = envToFeatureOverrideMap(Bun.env);
+let featureOverrideMap = envToFeatureOverrideMap(Bun.env);
+
+export function setFeatureFlags(overrides?: { [index: string]: string }) {
+  featureOverrideMap = envToFeatureOverrideMap({ ...Bun.env, ...overrides });
+}
 
 export function isFeatureEnabled(featureKey: string) {
   const featureKeyUppercase = featureKey.toUpperCase();
