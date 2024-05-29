@@ -2,7 +2,11 @@ import { logger } from "../../logger";
 import { getNextTaskForMachine, getRunningTaskForMachine, startTask } from "./tasks.logic";
 import type { NotifyPayload } from "./tasks.schema";
 
-export async function taskListener(value: string) {
+export async function taskListener(
+  value: string,
+  services = { getRunningTaskForMachine, getNextTaskForMachine, startTask }
+) {
+  const { getRunningTaskForMachine, getNextTaskForMachine, startTask } = services;
   logger.debug(`Received task payload ${value}`);
   const payload: NotifyPayload = JSON.parse(value);
 
