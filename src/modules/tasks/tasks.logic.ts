@@ -8,6 +8,7 @@ import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
 import { type Task, type TaskId, type TaskOptions, type TaskStatus } from "./tasks.schema";
 
 import { taskCallbacks } from "./tasks.callbacks";
+import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 
 export async function getTask(params: TaskId, services = { sql }) {
   const { sql } = services;
@@ -21,6 +22,25 @@ export async function getTask(params: TaskId, services = { sql }) {
   `;
 
   return task;
+}
+
+export async function getTasks(params?: Partial<Task>, services = { sql }) {
+  const { sql } = services;
+
+  const queryParams = sqlQueryParams(params);
+
+  const tasks = await sql<Task[]>`
+    SELECT
+      *
+    FROM
+      windautomat.tasks ${queryParams.length > 0
+      ? sql`
+          WHERE
+            ${sqlAnd(queryParams)}
+        `
+      : sql``};
+  `;
+  return tasks;
 }
 
 export async function scheduleTask(
