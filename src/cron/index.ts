@@ -7,9 +7,12 @@ function scheduleCronJob(params: CronJobParams) {
 }
 
 export async function registerCronJobs(
-  jobs?: { [index: string]: (services?: any) => CronJobParams },
-  services?: any
+  params: { jobs?: { [index: string]: (services?: any) => CronJobParams }; services?: any } = {
+    jobs: undefined,
+    services: undefined
+  }
 ) {
+  const { jobs, services } = params;
   logger.info("Registering cron jobs");
   const { cronJobs } = jobs ? { cronJobs: jobs } : await import("./jobs");
   Object.entries(cronJobs).forEach(([name, job]) => {
