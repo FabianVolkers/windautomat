@@ -1,3 +1,5 @@
+import { logger } from "../logger";
+
 const defaultFeatureMap = {
   BITWARDEN: true,
   MATRIX: true,
@@ -28,6 +30,7 @@ function envToFeatureOverrideMap(env: NodeJS.ProcessEnv) {
 let featureOverrideMap = envToFeatureOverrideMap(Bun.env);
 
 export function setFeatureFlags(overrides?: { [index: string]: string }) {
+  logger.debug(`Setting feature flags${overrides ? ` with overrides ${JSON.stringify(overrides)}` : ""}`);
   featureOverrideMap = envToFeatureOverrideMap({ ...Bun.env, ...overrides });
 }
 
