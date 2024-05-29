@@ -7,8 +7,10 @@ import { fullConfigSchema, initialConfigSchema, type InitialConfig, type ValidCo
 let initialConfig: InitialConfig;
 export let config: ValidConfig | InitialConfig;
 
-export const reloadConfig = async () => {
+export const reloadConfig = async (overrideConfig?: Partial<ValidConfig>) => {
   config = config.BITWARDEN_ACCESS_TOKEN ? { ...(await loadFullConfig()), ...config } : config;
+
+  config = { ...config, ...overrideConfig };
 };
 
 export async function loadInitialConfig(): Promise<void> {
