@@ -1,0 +1,41 @@
+import { beforeAll, expect, test } from "bun:test";
+import { setLogger } from "../../../logger";
+import { loadInitialConfig, reloadConfig } from "../../../config";
+import { registerTaskListener } from "..";
+import { taskListener } from "../__mocks__/mocks.tasks.listener";
+import { setFeatureFlags } from "../../../helpers/featureFlags";
+
+beforeAll(async () => {
+  setLogger("test");
+  setFeatureFlags({
+    MOD_DISABLE_BITWARDEN: "YES"
+  });
+  await loadInitialConfig();
+  await reloadConfig({
+    BITWARDEN_ACCESS_TOKEN: "supersecret",
+    POSTGRES_USER: "windautomat",
+    POSTGRES_DATABASE: "windautomat",
+    POSTGRES_PASSWORD: "windautomat"
+  });
+
+  await registerTaskListener(taskListener);
+});
+
+test("scheduleTask => db => taskListener", async () => {
+  const { scheduleTask } = await import("../tasks.logic");
+  const { getDeployments } = await import("../../deployments/deployments.logic");
+  const [deployment] = await getDeployments();
+
+  await scheduleTask({
+    command: "checkForUpdate",
+    deploymentId: deployment.id,
+    options: {
+      command: "checkForUpdate",
+      application_id: deployment.application_id
+    }
+  });
+
+  await new Promise((r) => setTimeout(r, 1000));
+
+  expect(taskListener).toHaveBeenCalled();
+});
