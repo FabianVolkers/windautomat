@@ -32,7 +32,6 @@ test("cron => scheduleTask", async () => {
     jobs: { checkForApplicationUpdateJob: cronJobs.checkForApplicationUpdateJob },
     services: { scheduleTask, getDeployments }
   });
-  console.log("Registered cron jobs");
 
   await new Promise((r) => setTimeout(r, 1000));
 
