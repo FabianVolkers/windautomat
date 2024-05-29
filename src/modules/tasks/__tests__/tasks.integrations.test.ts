@@ -39,7 +39,7 @@ test("scheduleTask => db => taskListener", async () => {
 
   await new Promise((r) => setTimeout(r, 1000));
 
-  expect(taskListener).toHaveBeenCalled();
+  expect(taskListenerMock).toHaveBeenCalled();
 });
 
 test("taskListener => startTask", async () => {
