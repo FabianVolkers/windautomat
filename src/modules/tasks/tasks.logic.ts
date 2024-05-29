@@ -31,7 +31,9 @@ export async function getTasks(params?: Partial<Task>, services = { sql }) {
           WHERE
             ${sqlAnd(queryParams)}
         `
-      : sql``};
+      : sql``}
+    ORDER BY
+      scheduled_at ASC;
   `;
   return tasks;
 }
