@@ -2,7 +2,7 @@ import { mock } from "bun:test";
 import type { TaskOptions } from "../tasks.schema";
 import type postgres from "postgres";
 
-export const scheduleTask = mock(
+export const scheduleTaskMock = mock(
   (
     params: {
       command: string;

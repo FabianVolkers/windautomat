@@ -4,7 +4,7 @@ import { config, loadInitialConfig, reloadConfig } from "../../config";
 import type { CronJobParams } from "cron";
 import type { ValidConfig } from "../../config/config.schema";
 import { getDeployments } from "../../modules/deployments/__mocks__/mocks.deployments.logic";
-import { scheduleTask } from "../../modules/tasks/__mocks__/mocks.tasks.logic";
+import { scheduleTaskMock } from "../../modules/tasks/__mocks__/mocks.tasks.logic";
 
 let registerCronJobs: (params: {
   jobs?:
@@ -30,10 +30,10 @@ test("cron => scheduleTask", async () => {
   (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE = "* * * * * *";
   await registerCronJobs({
     jobs: { checkForApplicationUpdateJob: cronJobs.checkForApplicationUpdateJob },
-    services: { scheduleTask, getDeployments }
+    services: { scheduleTaskMock, getDeployments }
   });
 
   await new Promise((r) => setTimeout(r, 1000));
 
-  expect(scheduleTask).toHaveBeenCalledTimes(1);
+  expect(scheduleTaskMock).toHaveBeenCalledTimes(1);
 });
