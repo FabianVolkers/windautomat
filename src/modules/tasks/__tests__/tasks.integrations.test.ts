@@ -2,7 +2,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { setLogger } from "../../../logger";
 import { loadInitialConfig, reloadConfig } from "../../../config";
 import { registerTaskListener } from "..";
-import { taskListener } from "../__mocks__/mocks.tasks.listener";
+import { taskListenerMock } from "../__mocks__/mocks.tasks.listener";
 import { setFeatureFlags } from "../../../helpers/featureFlags";
 
 let taskId: string | undefined;
@@ -24,6 +24,7 @@ beforeAll(async () => {
 });
 
 test("scheduleTask => db => taskListener", async () => {
+  // const {taskListenerMock} = await import("../__mocks__/mocks.tasks.listener")
   const { scheduleTask } = await import("../tasks.logic");
   const { getDeployments } = await import("../../deployments/deployments.logic");
   const [deployment] = await getDeployments();
