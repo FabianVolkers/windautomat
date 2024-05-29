@@ -26,13 +26,20 @@ export const getTasksMockTaskListener = mock(async (params?: Partial<Task>) => {
   return await getTasksMockScheduledTask(params);
 });
 
-export const getTasksMockNoTask = mock(async (params?: Partial<Task>) => undefined);
+export const getTasksMockNoTask = mock(async (params?: Partial<Task>) => []);
 
-export const getTasksMockScheduledTask = mock(async (params: Partial<Task>) => ({
-  id: crypto.randomUUID(),
-  machine_id: params.machine_id ? params.machine_id : crypto.randomUUID(),
-  deployment_id: params.deployment_id ? params.deployment_id : crypto.randomUUID(),
-  options: {},
-  status: "scheduled",
-  scheduled_at: new Date()
-}));
+export const getTasksMockScheduledTask = mock(async (params: Partial<Task>) => {
+  const task: Task = {
+    id: crypto.randomUUID(),
+    needs_task: crypto.randomUUID(),
+    machine_id: params.machine_id ? params.machine_id : crypto.randomUUID(),
+    deployment_id: params.deployment_id ? params.deployment_id : crypto.randomUUID(),
+    options: {
+      command: "checkForUpdate"
+    },
+    status: "scheduled",
+    scheduled_at: new Date()
+  };
+
+  return [task];
+});
