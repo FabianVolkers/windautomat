@@ -1,8 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { setLogger } from "../../../logger";
 import { loadInitialConfig, reloadConfig } from "../../../config";
-import { registerTaskListener } from "..";
-import { taskListenerMock } from "../__mocks__/mocks.tasks.listener";
+
 import { setFeatureFlags } from "../../../helpers/featureFlags";
 
 let taskId: string | undefined;
@@ -19,12 +18,12 @@ beforeAll(async () => {
     POSTGRES_DATABASE: "windautomat",
     POSTGRES_PASSWORD: "windautomat"
   });
-
-  await registerTaskListener(taskListener);
 });
 
 test("scheduleTask => db => taskListener", async () => {
-  // const {taskListenerMock} = await import("../__mocks__/mocks.tasks.listener")
+  const { registerTaskListener } = await import("..");
+  const { taskListenerMock } = await import("../__mocks__/mocks.tasks.listener");
+  await registerTaskListener(taskListenerMock);
   const { scheduleTask } = await import("../tasks.logic");
   const { getDeployments } = await import("../../deployments/deployments.logic");
   const [deployment] = await getDeployments();
