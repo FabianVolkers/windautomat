@@ -19,7 +19,13 @@ export const scheduleTaskMock = mock(
     }
 );
 
-export const getTasksMockNoTask = mock(async (params: Partial<Task>) => undefined);
+export const getTasksMockTaskListener = mock(async (params: Partial<Task>) => {
+  if (params.status === "running") return await getTasksMockNoTask(params);
+
+  return await getTasksMockScheduledTask(params);
+});
+
+export const getTasksMockNoTask = mock(async (params?: Partial<Task>) => undefined);
 
 export const getTasksMockScheduledTask = mock(async (params: Partial<Task>) => ({
   id: crypto.randomUUID(),
