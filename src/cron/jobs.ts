@@ -7,86 +7,98 @@ import type { TaskOptions } from "../modules/tasks/tasks.schema";
 import { getMachines } from "../modules/machines/machines.logic";
 import { logger } from "../logger";
 
-const checkForApplicationUpdateJob: CronJobParams = {
-  cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
-  onTick: async () => {
-    logger.info("Starting CRON job checkForApplicationUpdateJob");
-    const deployments = await getDeployments();
-    deployments.forEach((deployment) => {
-      scheduleTask({
-        command: "checkForUpdate",
-        deploymentId: deployment.id,
-        options: {
+const checkForApplicationUpdateJob = (services = { getDeployments, scheduleTask }) => {
+  const { getDeployments, scheduleTask } = services;
+  return {
+    cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
+    onTick: async () => {
+      logger.info("Starting CRON job checkForApplicationUpdateJob");
+      const deployments = await getDeployments();
+      deployments.forEach((deployment) => {
+        scheduleTask({
           command: "checkForUpdate",
-          application_id: deployment.application_id
-        }
+          deploymentId: deployment.id,
+          options: {
+            command: "checkForUpdate",
+            application_id: deployment.application_id
+          }
+        });
       });
-    });
-  }
+    }
+  };
 };
 
-const checkForOperatingSystemUpdateJob: CronJobParams = {
-  cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
-  onTick: async () => {
-    logger.info("Starting CRON job checkForOperatingSystemUpdateJob");
-    const machines = await getMachines();
-    machines.forEach((machine) => {
-      scheduleTask({
-        command: "checkForUpdate",
-        machineId: machine.id,
-        options: {
+const checkForOperatingSystemUpdateJob = (services = { getMachines, scheduleTask }) => {
+  const { getMachines, scheduleTask } = services;
+  return {
+    cronTime: (config as ValidConfig).CRON_TIME_CHECK_FOR_UPDATE,
+    onTick: async () => {
+      logger.info("Starting CRON job checkForOperatingSystemUpdateJob");
+      const machines = await getMachines();
+      machines.forEach((machine) => {
+        scheduleTask({
           command: "checkForUpdate",
+          machineId: machine.id,
+          options: {
+            command: "checkForUpdate",
+            operating_system_id: machine.operating_system_id
+          }
+        });
+      });
+    }
+  };
+};
+
+const performApplicationUpdateJob = (services = { getDeployments, scheduleTask }) => {
+  const { getDeployments, scheduleTask } = services;
+  return {
+    cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
+    onTick: async () => {
+      logger.info("Starting CRON job performApplicationUpdateJob");
+      const updatableDeployments = await getDeployments({ application_update_available: true });
+
+      updatableDeployments.forEach(async (deployment) => {
+        const options: TaskOptions = {
+          command: "performUpdate"
+        };
+        if (deployment.application_update_available) {
+          options.application_id = deployment.application_id;
+        }
+
+        scheduleTask({
+          command: "performUpdate",
+          deploymentId: deployment.id,
+          options
+        });
+      });
+    }
+  };
+};
+
+const performOsUpdateJob = (services = { getMachines, scheduleTask }) => {
+  const { getMachines, scheduleTask } = services;
+  return {
+    cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
+    onTick: async () => {
+      logger.info("Starting CRON job performOsUpdateJob");
+      const updatableMachines = await getMachines({ operating_system_update_available: true });
+
+      updatableMachines.forEach(async (machine) => {
+        const options: TaskOptions = {
+          command: "performUpdate",
           operating_system_id: machine.operating_system_id
-        }
+        };
+        await scheduleTask({
+          command: "performUpdate",
+          deploymentId: machine.id,
+          options
+        });
       });
-    });
-  }
+    }
+  };
 };
 
-const performApplicationUpdateJob: CronJobParams = {
-  cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
-  onTick: async () => {
-    logger.info("Starting CRON job performApplicationUpdateJob");
-    const updatableDeployments = await getDeployments({ application_update_available: true });
-
-    updatableDeployments.forEach(async (deployment) => {
-      const options: TaskOptions = {
-        command: "performUpdate"
-      };
-      if (deployment.application_update_available) {
-        options.application_id = deployment.application_id;
-      }
-
-      scheduleTask({
-        command: "performUpdate",
-        deploymentId: deployment.id,
-        options
-      });
-    });
-  }
-};
-
-const performOsUpdateJob: CronJobParams = {
-  cronTime: (config as ValidConfig).CRON_TIME_PERFORM_UPDATE,
-  onTick: async () => {
-    logger.info("Starting CRON job performOsUpdateJob");
-    const updatableMachines = await getMachines({ operating_system_update_available: true });
-
-    updatableMachines.forEach(async (machine) => {
-      const options: TaskOptions = {
-        command: "performUpdate",
-        operating_system_id: machine.operating_system_id
-      };
-      await scheduleTask({
-        command: "performUpdate",
-        deploymentId: machine.id,
-        options
-      });
-    });
-  }
-};
-
-export const cronJobs: { [index: string]: CronJobParams } = {
+export const cronJobs: { [index: string]: (services?: any) => CronJobParams } = {
   checkForApplicationUpdateJob,
   checkForOperatingSystemUpdateJob,
   performApplicationUpdateJob,
