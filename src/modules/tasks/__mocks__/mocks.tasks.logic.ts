@@ -1,5 +1,5 @@
 import { mock } from "bun:test";
-import type { TaskOptions } from "../tasks.schema";
+import type { Task, TaskOptions } from "../tasks.schema";
 import type postgres from "postgres";
 
 export const scheduleTaskMock = mock(
@@ -19,4 +19,4 @@ export const scheduleTaskMock = mock(
     }
 );
 
-export const getRunningTaskForMachineMockNoTask = mock(async () => undefined);
+export const getTasksMockNoTask = mock(async (params: Partial<Task>) => undefined);
