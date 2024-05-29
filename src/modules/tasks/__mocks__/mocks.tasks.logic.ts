@@ -18,3 +18,5 @@ export const scheduleTaskMock = mock(
       return crypto.randomUUID();
     }
 );
+
+export const getRunningTaskForMachineMockNoTask = mock(async () => undefined);
