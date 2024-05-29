@@ -42,6 +42,10 @@ test("scheduleTask => db => taskListener", async () => {
   expect(taskListener).toHaveBeenCalled();
 });
 
+test("taskListener => startTask", async () => {
+  const { taskListener } = await import("../tasks.listener");
+});
+
 afterAll(async () => {
   if (taskId) {
     // TODO
