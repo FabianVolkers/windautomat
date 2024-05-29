@@ -35,7 +35,7 @@ export async function getTasks(params?: Partial<Task>, services = { sql }) {
     ORDER BY
       scheduled_at ASC;
   `;
-  return tasks;
+  return tasks as Task[];
 }
 
 export async function scheduleTask(
