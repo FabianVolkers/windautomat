@@ -76,3 +76,13 @@ export async function updateMachine(params: MachineUpdateDTO, services = { sql }
 
   return machine;
 }
+
+export async function deleteMachine(params: MachineUpdateDTO, services = { sql }) {
+  const { sql } = services;
+
+  await sql`
+    DELETE FROM windautomat.machines
+    WHERE
+      machine_id = ${params.id}
+  `;
+}
