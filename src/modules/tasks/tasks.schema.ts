@@ -17,6 +17,7 @@ export type TaskOptions = z.infer<typeof taskOptionsSchema>;
 
 const taskSchema = z.object({
   id: z.string().uuid(),
+  command: taskCommandSchema,
   needs_task: z.string().uuid(),
   machine_id: z.string().uuid(),
   deployment_id: z.string().uuid(),
@@ -27,6 +28,17 @@ const taskSchema = z.object({
 });
 
 export type Task = z.infer<typeof taskSchema>;
+
+const taskScheduleDTOSchema = taskSchema
+  .pick({
+    command: true,
+    deployment_id: true,
+    machine_id: true,
+    options: true
+  })
+  .partial({ deployment_id: true, machine_id: true });
+
+export type TaskScheduleDTO = z.infer<typeof taskScheduleDTOSchema>;
 
 const notifyPayloadSchema = z.object({
   timestamp: z.date(),

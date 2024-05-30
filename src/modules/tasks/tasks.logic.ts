@@ -5,7 +5,13 @@ import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
-import { type Task, type TaskId, type TaskOptions, type TaskStatus } from "./tasks.schema";
+import {
+  type Task,
+  type TaskId,
+  type TaskOptions,
+  type TaskScheduleDTO,
+  type TaskStatus
+} from "./tasks.schema";
 
 import { taskCallbacks } from "./tasks.callbacks";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
@@ -38,17 +44,14 @@ export async function getTasks(params?: Partial<Task>, services = { sql }) {
   return tasks as Task[];
 }
 
-export async function scheduleTask(
-  params: { command: string; deploymentId?: string; machineId?: string; options?: TaskOptions },
-  services = { sql }
-) {
-  const { command, deploymentId, machineId, options } = params;
+export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) {
+  const { command, deployment_id, machine_id, options } = params;
   const { sql } = services;
 
   logger.debug(`Scheduling task with params ${JSON.stringify(params)}`);
 
-  if ((!deploymentId && !machineId) || !command) {
-    logger.error("Unable to schedule task without deploymentId or and command");
+  if ((!deployment_id && !machine_id) || !command) {
+    logger.error("Unable to schedule task without deployment_id or and command");
     return;
   }
 
@@ -57,7 +60,7 @@ export async function scheduleTask(
       windautomat.tasks (
         command,
         machine_id,
-        options ${deploymentId
+        options ${deployment_id
       ? sql`
           ,
           ${sql("deployment_id")}
@@ -67,8 +70,8 @@ export async function scheduleTask(
     VALUES
       (
         ${command},
-        ${machineId
-      ? machineId
+        ${machine_id
+      ? machine_id
       : sql`
           (
             SELECT
@@ -76,13 +79,13 @@ export async function scheduleTask(
             FROM
               windautomat.deployments
             WHERE
-              id = ${deploymentId as string}
+              id = ${deployment_id as string}
           )
         `},
-        ${options as any} ${deploymentId
+        ${options as any} ${deployment_id
       ? sql`
           ,
-          ${deploymentId}
+          ${deployment_id}
         `
       : sql``}
       )
