@@ -19,3 +19,7 @@ export type Machine = z.infer<typeof machineSchema>;
 export const machineUpdateDTOSchema = machineSchema.partial().required({ id: true });
 
 export type MachineUpdateDTO = z.infer<typeof machineUpdateDTOSchema>;
+
+export const machineCreateDTOSchema = machineSchema.omit({ id: true });
+
+export type MachineCreateDTO = z.infer<typeof machineCreateDTOSchema>;
