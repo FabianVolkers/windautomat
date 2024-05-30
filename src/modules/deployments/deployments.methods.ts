@@ -5,21 +5,21 @@ import { applicationMethods } from "../applications";
 import { configMethods } from "../configs";
 import * as logic from "./deployments.logic";
 
-async function getDeployment(params: { id: string }, serverParams: IServerParams) {
+export async function getDeployment(params: { id: string }, serverParams: IServerParams) {
   const { sql } = serverParams.services;
   const deployment = logic.getDeployment(params, { sql });
 
   return deployment;
 }
 
-async function getDeployments(params: Partial<Deployment>, serverParams: IServerParams) {
+export async function getDeployments(params: Partial<Deployment>, serverParams: IServerParams) {
   const { sql } = serverParams.services;
   const deployments = await logic.getDeployments(params, { sql });
 
   return deployments;
 }
 
-async function getDeploymentUpdate(params: { id: string }, serverParams: IServerParams) {
+export async function getDeploymentUpdate(params: { id: string }, serverParams: IServerParams) {
   const { loadConfig } = serverParams.services;
 
   const { getApplication } = applicationMethods;
@@ -46,9 +46,3 @@ async function getDeploymentUpdate(params: { id: string }, serverParams: IServer
 
   return false;
 }
-
-export const deploymentMethods = {
-  getDeployment,
-  getDeployments,
-  getDeploymentUpdate
-};
