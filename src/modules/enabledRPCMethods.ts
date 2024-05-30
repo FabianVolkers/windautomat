@@ -6,7 +6,7 @@ import { machineMethods } from "./machines";
 import { deploymentMethods } from "./deployments/deployments.methods";
 import { taskMethods } from "./tasks/tasks.methods";
 
-export const enabledMethods: any = {
+export const enabledRPCMethods: any = {
   ...applicationMethods,
   ...configMethods,
   ...encryptionMethods,
