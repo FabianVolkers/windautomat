@@ -1,14 +1,22 @@
 import { sql } from "../../db/sql";
+import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type { OperatingSystem } from "./operatingSystems.schema";
 
-export async function getOperatingSystems(params: {}, services = { sql }) {
+export async function getOperatingSystems(params?: Partial<OperatingSystem>, services = { sql }) {
   const { sql } = services;
+
+  const queryParams = sqlQueryParams(params);
 
   const operatingSystems = await sql<OperatingSystem[]>`
     SELECT
       *
     FROM
-      operating_systems;
+      operating_systems ${queryParams.length > 0
+      ? sql`
+          WHERE
+            ${sqlAnd(queryParams)}
+        `
+      : sql``};
   `;
 
   return operatingSystems;
