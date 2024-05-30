@@ -1,5 +1,5 @@
 import type { IServerParams } from "../../rpc";
-import type { Machine, MachineUpdateDTO } from "./machines.schema";
+import type { Machine, MachineCreateDTO, MachineUpdateDTO } from "./machines.schema";
 import * as logic from "./machines.logic";
 
 export async function getMachines(params: Partial<Machine>, serverParams: IServerParams) {
@@ -14,6 +14,14 @@ export async function updateMachine(params: MachineUpdateDTO, serverParams: ISer
   const { sql } = serverParams.services;
 
   const machine = await logic.updateMachine(params, { sql });
+
+  return machine;
+}
+
+export async function createMachine(params: MachineCreateDTO, serverParams: IServerParams) {
+  const { sql } = serverParams.services;
+
+  const machine = await logic.createMachine(params, { sql });
 
   return machine;
 }
