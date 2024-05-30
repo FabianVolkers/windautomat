@@ -1,12 +1,11 @@
 import { sql } from "../../db/sql";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
-import type { Deployment, DeploymentUpdateDTO } from "./deployments.schema";
-
-export async function getDeployment(params: { id: string }, services = { sql }) {
-  const [deployment] = await getDeployments(params, services);
-
-  return deployment;
-}
+import type {
+  Deployment,
+  DeploymentCreateDTO,
+  DeploymentID,
+  DeploymentUpdateDTO
+} from "./deployments.schema";
 
 export async function getDeployments(params?: Partial<Deployment>, services = { sql }) {
   const { sql } = services;
@@ -66,4 +65,23 @@ export async function updateDeployment(params: DeploymentUpdateDTO, services = {
   `;
 
   return deployment;
+}
+
+export async function createDeployment(params: DeploymentCreateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const [deployment] = await sql<Deployment[]>`
+    INSERT INTO
+      windautomat.deployments ${sql(params)}
+    RETURNING
+      *;
+  `;
+}
+
+export async function deleteDeployment(params: DeploymentID, services = { sql }) {
+  await sql`
+    DELETE FROM windautomat.deployments
+    WHERE
+      id = ${params.id};
+  `;
 }

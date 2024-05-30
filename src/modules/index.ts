@@ -10,10 +10,10 @@ export let modules: { [index: string]: any } = {};
 export const registerMethods = async (server: JSONRPCServer<IServerParams>) => {
   const { enabledModules } = await import("./enabledModules");
   modules = enabledModules;
-  const { enabledMethods } = await import("./enabledMethods");
-  for (const methodName in enabledMethods) {
+  const { enabledRPCMethods } = await import("./enabledRPCMethods");
+  for (const methodName in enabledRPCMethods) {
     logger.info("Enabling " + methodName + "...");
-    server.addMethod(methodName, enabledMethods[methodName]);
+    server.addMethod(methodName, enabledRPCMethods[methodName]);
   }
 };
 

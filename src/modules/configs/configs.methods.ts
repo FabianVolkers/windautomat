@@ -1,7 +1,7 @@
 import type { IServerParams } from "../../rpc";
 import type { AbstractParams } from "../types";
 
-const deploymentFKColumn = "instance_id"; // TODO: change to deployment_id
+const deploymentFKColumn = "deployment_id"; // TODO: change to deployment_id
 
 export async function getConfig(
   params: { deployment_id: string; config_table: string },

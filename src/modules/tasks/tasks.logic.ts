@@ -2,9 +2,9 @@ import { sql } from "../../db/sql";
 import { logger } from "../../logger";
 import type { AbstractParams, AbstractServices, ServiceModule, TaskCallbacks } from "../types";
 import { enabledApplications } from "../applications";
-import { getApplication } from "../applications/applications.logic";
+import { getApplications } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
-import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
+import { getOperatingSystems } from "../operatingSystems/operatingSystems.logic";
 import {
   type Task,
   type TaskId,
@@ -119,23 +119,6 @@ export async function updateTaskStatus(params: { taskId: string; status: TaskSta
   `;
 }
 
-export async function getRunningTaskForMachine(params: { machineId: string }, services = { sql }) {
-  const { machineId } = params;
-  const { sql } = services;
-
-  const [runningTask] = await sql<Task[]>`
-    SELECT
-      *
-    FROM
-      windautomat.tasks
-    WHERE
-      machine_id = ${machineId}
-      AND status = 'running';
-  `;
-
-  return runningTask;
-}
-
 export async function getNextTaskForMachine(params: { machineId: string }, services = { sql }) {
   // TODO: needs to check whether task_needed is success
   const { machineId } = params;
@@ -157,9 +140,9 @@ export async function getNextTaskForMachine(params: { machineId: string }, servi
 
 async function getModuleForTask(
   params: { options: TaskOptions },
-  services = { getApplication, getOperatingSystem }
+  services = { getApplications, getOperatingSystems }
 ) {
-  const { getApplication, getOperatingSystem } = services;
+  const { getApplications, getOperatingSystems } = services;
   const { options } = params;
 
   let module: ServiceModule<AbstractParams, AbstractServices> | undefined = undefined;
@@ -168,7 +151,7 @@ async function getModuleForTask(
   let moduleName: string | undefined = undefined;
 
   if (options.application_id) {
-    const application = await getApplication({ id: options.application_id });
+    const [application] = await getApplications({ id: options.application_id });
 
     if (!application) {
       logger.error(`Application ${options.application_id} does not exist`);
@@ -178,7 +161,7 @@ async function getModuleForTask(
     moduleName = application.module_name;
     moduleSource = enabledApplications;
   } else if (options.operating_system_id) {
-    const operating_system = await getOperatingSystem({ id: options.operating_system_id });
+    const [operating_system] = await getOperatingSystems({ id: options.operating_system_id });
     if (!operating_system) {
       logger.error(`Operating System ${options.operating_system_id} does not exist`);
       return;
@@ -204,11 +187,11 @@ async function getModuleForTask(
 
 export async function startTask(
   params: { task: Task },
-  services = { getApplication, getOperatingSystem, sql }
+  services = { getApplications, getOperatingSystems, sql }
 ) {
   const { task } = params;
   const { options } = task;
-  const { getApplication, getOperatingSystem, sql } = services;
+  const { getApplications, getOperatingSystems, sql } = services;
 
   if (!options) {
     logger.error(`No options found for task ${task.id}`);
@@ -216,7 +199,7 @@ export async function startTask(
     return;
   }
 
-  const module = await getModuleForTask({ options }, { getApplication, getOperatingSystem });
+  const module = await getModuleForTask({ options }, { getApplications, getOperatingSystems });
 
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
@@ -251,3 +234,8 @@ export async function startTask(
     await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
   }
 }
+
+export const taskModule = {
+  scheduleTask,
+  getTasks
+};
