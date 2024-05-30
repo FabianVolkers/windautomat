@@ -1,6 +1,6 @@
 import type {
   Deployment,
-  DeploymentCreationDTO,
+  DeploymentCreateDTO,
   DeploymentID,
   DeploymentUpdateDTO
 } from "./deployments.schema";
@@ -23,7 +23,7 @@ export async function getDeployments(params: Partial<Deployment>, serverParams: 
   return deployments;
 }
 
-export async function createDeployment(params: DeploymentCreationDTO, serverParams: IServerParams) {
+export async function createDeployment(params: DeploymentCreateDTO, serverParams: IServerParams) {
   const { createDeployment } = serverParams.modules;
 
   const deployment = await createDeployment(params);

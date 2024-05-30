@@ -2,7 +2,7 @@ import { sql } from "../../db/sql";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type {
   Deployment,
-  DeploymentCreationDTO,
+  DeploymentCreateDTO,
   DeploymentID,
   DeploymentUpdateDTO
 } from "./deployments.schema";
@@ -73,7 +73,7 @@ export async function updateDeployment(params: DeploymentUpdateDTO, services = {
   return deployment;
 }
 
-export async function createDeployment(params: DeploymentCreationDTO, services = { sql }) {
+export async function createDeployment(params: DeploymentCreateDTO, services = { sql }) {
   const { sql } = services;
 
   const [deployment] = await sql<Deployment[]>`
