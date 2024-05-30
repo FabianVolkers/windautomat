@@ -1,6 +1,7 @@
 import { logger } from "../../../logger";
-import { getMachineForDeployment } from "../../machines/machines.logic";
+import { getMachine, getMachineForDeployment } from "../../machines/machines.logic";
 import type { CheckForUpdateCallbacks } from "../../tasks/tasks.callbacks";
+import type { Task } from "../../tasks/tasks.schema";
 import type { ServiceModule, TaskCallbacks } from "../../types";
 import { parseListUpgradable } from "./debian.helpers";
 import type { DebianParams } from "./debian.params";
@@ -8,9 +9,10 @@ import { debianServices, type DebianServices } from "./debian.services";
 
 const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
-export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams"] = async (id: string) => {
-  const machine = await getMachineForDeployment(id);
+export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams"] = async (task: Task) => {
+  const machine = await getMachine(task.machine_id);
 
+  logger.debug(`Loaded Debian module params ${machine}`);
   return { machine };
 };
 
@@ -23,10 +25,14 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
   const { sendSshCommand, sendTmuxCommand } = services;
   const { machine } = params;
 
+  logger.debug(`Updating repositories on machine ${machine.id}`);
+
   sendTmuxCommand(machine, `sudo apt-get update`, async (exitCode: number) => {
     if (exitCode !== 0) {
       callbacks.onError(taskId, `apt-get update failed with exitcode ${exitCode}`);
     } else {
+      logger.debug(`Successfully upgraded repositories on machine ${machine.id}`);
+      logger.debug(`Listing upgradable packages on machine ${machine.id}`);
       const res = await sendSshCommand(machine, "apt list --upgradable");
       const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
