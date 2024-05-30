@@ -231,7 +231,13 @@ export async function startTask(
     logger.error(`Command ${options.command} does not exist in module ${module}`);
   }
 
-  const moduleParams = await module.loadParams(task.deployment_id);
+  const moduleParams = await module.loadParams(task);
+
+  if (!moduleParams) {
+    logger.error(`Failed to load params for module ${module} with task ${task}`);
+    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    return;
+  }
 
   logger.debug(`Starting task ${task.id}`);
   await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
