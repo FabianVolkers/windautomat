@@ -1,4 +1,5 @@
 import { sql } from "../../db/sql";
+import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type {
   Application,
   ApplicationCreateDTO,
@@ -6,14 +7,21 @@ import type {
   ApplicationUpdateDTO
 } from "./applications.schema";
 
-export async function getApplications(params: {}, services = { sql }) {
+export async function getApplications(params?: Partial<Application>, services = { sql }) {
   const { sql } = services;
+
+  const queryParams = sqlQueryParams(params);
 
   const applications = await sql<Application[]>`
     SELECT
       *
     FROM
-      windautomat.applications;
+      windautomat.applications ${queryParams.length > 0
+      ? sql`
+          WHERE
+            ${sqlAnd(queryParams)}
+        `
+      : sql``};
   `;
 
   return applications;
