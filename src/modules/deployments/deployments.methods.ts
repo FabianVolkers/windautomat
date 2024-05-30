@@ -3,18 +3,17 @@ import type { IServerParams } from "../../rpc";
 import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
 import { applicationMethods } from "../applications";
 import { configMethods } from "../configs";
-import * as logic from "./deployments.logic";
 
 export async function getDeployment(params: { id: string }, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
-  const deployment = logic.getDeployment(params, { sql });
+  const { getDeployment } = serverParams.modules;
+  const deployment = getDeployment(params);
 
   return deployment;
 }
 
 export async function getDeployments(params: Partial<Deployment>, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
-  const deployments = await logic.getDeployments(params, { sql });
+  const { getDeployments } = serverParams.modules;
+  const deployments = await getDeployments(params);
 
   return deployments;
 }
