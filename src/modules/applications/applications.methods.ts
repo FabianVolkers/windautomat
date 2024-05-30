@@ -1,7 +1,12 @@
 import type { IServerParams } from "../../rpc";
-import type { ApplicationCreateDTO, ApplicationID, ApplicationUpdateDTO } from "./applications.schema";
+import type {
+  Application,
+  ApplicationCreateDTO,
+  ApplicationID,
+  ApplicationUpdateDTO
+} from "./applications.schema";
 
-export async function getApplications(params: {}, serverParams: IServerParams) {
+export async function getApplications(params: Partial<Application>, serverParams: IServerParams) {
   const { getApplications } = serverParams.modules;
 
   const applications = await getApplications(params);
@@ -9,10 +14,10 @@ export async function getApplications(params: {}, serverParams: IServerParams) {
   return applications;
 }
 
-export async function getApplication(params: { id: string }, serverParams: IServerParams) {
-  const { getApplication } = serverParams.modules;
+export async function getApplication(params: ApplicationID, serverParams: IServerParams) {
+  const { getApplications } = serverParams.modules;
 
-  const application = await getApplication(params);
+  const application = await getApplications(params);
 
   return application;
 }

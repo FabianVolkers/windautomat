@@ -27,21 +27,6 @@ export async function getApplications(params?: Partial<Application>, services = 
   return applications;
 }
 
-export async function getApplication(params: { id: string }, services = { sql }) {
-  const { sql } = services;
-
-  const [application] = await sql<Application[]>`
-    SELECT
-      *
-    FROM
-      windautomat.applications
-    WHERE
-      applications.id = ${params.id};
-  `;
-
-  return application;
-}
-
 export async function createApplication(params: ApplicationCreateDTO, services = { sql }) {
   const { sql } = services;
 
