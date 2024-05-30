@@ -1,18 +1,43 @@
 import type { IServerParams } from "../../rpc";
-import * as logic from "./operatingSystems.logic";
+import type {
+  OperatingSystem,
+  OperatingSystemCreateDTO,
+  OperatingSystemID,
+  OperatingSystemUpdateDTO
+} from "./operatingSystems.schema";
 
-export async function getOperatingSystems(params: {}, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
+export async function getOperatingSystems(params: Partial<OperatingSystem>, serverParams: IServerParams) {
+  const { getOperatingSystems } = serverParams.modules;
 
-  const operatingSystems = await logic.getOperatingSystems(params, { sql });
+  const operatingSystems = await getOperatingSystems(params);
 
   return operatingSystems;
 }
 
-export async function getOperatingSystem(params: { id: string }, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
+export async function getOperatingSystem(params: OperatingSystemID, serverParams: IServerParams) {
+  const { getOperatingSystems } = serverParams.modules;
 
-  const operatingSystem = await logic.getOperatingSystem(params, { sql });
+  const [operatingSystem] = await getOperatingSystems(params);
 
   return operatingSystem;
+}
+
+export async function createOperatingSystem(params: OperatingSystemCreateDTO, serverParams: IServerParams) {
+  const { createOperatingSystem } = serverParams.modules;
+
+  const application = await createOperatingSystem(params);
+
+  return application;
+}
+
+export async function deleteOperatingSystem(params: OperatingSystemID, serverParams: IServerParams) {
+  const { deleteOperatingSystem } = serverParams.modules;
+
+  await deleteOperatingSystem(params);
+}
+
+export async function updateOperatingSystem(params: OperatingSystemUpdateDTO, serverParams: IServerParams) {
+  const { updateOperatingSystem } = serverParams.modules;
+
+  await updateOperatingSystem(params);
 }
