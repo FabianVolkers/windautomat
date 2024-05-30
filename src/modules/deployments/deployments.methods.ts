@@ -9,9 +9,9 @@ import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
 import { applicationMethods } from "../applications";
 import { configMethods } from "../configs";
 
-export async function getDeployment(params: { id: string }, serverParams: IServerParams) {
-  const { getDeployment } = serverParams.modules;
-  const deployment = getDeployment(params);
+export async function getDeployment(params: DeploymentID, serverParams: IServerParams) {
+  const { getDeployments } = serverParams.modules;
+  const [deployment] = getDeployments(params);
 
   return deployment;
 }

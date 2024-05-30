@@ -7,12 +7,6 @@ import type {
   DeploymentUpdateDTO
 } from "./deployments.schema";
 
-export async function getDeployment(params: { id: string }, services = { sql }) {
-  const [deployment] = await getDeployments(params, services);
-
-  return deployment;
-}
-
 export async function getDeployments(params?: Partial<Deployment>, services = { sql }) {
   const { sql } = services;
 
