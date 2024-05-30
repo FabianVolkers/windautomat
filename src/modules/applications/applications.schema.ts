@@ -15,3 +15,7 @@ export type Application = z.infer<typeof applicationSchema>;
 export const applicationCreateDTOSchema = applicationSchema.omit({ id: true });
 
 export type ApplicationCreateDTO = z.infer<typeof applicationCreateDTOSchema>;
+
+export const applicationUpdateDTOSchema = applicationSchema.partial().required({ id: true });
+
+export type ApplicationUpdateDTO = z.infer<typeof applicationUpdateDTOSchema>;
