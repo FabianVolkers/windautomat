@@ -1,5 +1,5 @@
 import { sql } from "../../db/sql";
-import type { Application, ApplicationCreateDTO } from "./applications.schema";
+import type { Application, ApplicationCreateDTO, ApplicationUpdateDTO } from "./applications.schema";
 
 export async function getApplications(params: {}, services = { sql }) {
   const { sql } = services;
@@ -39,5 +39,20 @@ export async function createApplication(params: ApplicationCreateDTO, services =
       *;
   `;
 
+  return application;
+}
+
+export async function updateApplication(params: ApplicationUpdateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const [application] = await sql<Application[]>`
+    UPDATE windautomat.applications
+    SET
+      ${sql(params)}
+    WHERE
+      id = ${params.id}
+    RETURNING
+      *;
+  `;
   return application;
 }
