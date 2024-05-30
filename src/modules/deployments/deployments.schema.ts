@@ -19,3 +19,7 @@ export type DeploymentCreationDTO = z.infer<typeof deploymentCreationDTOSchema>;
 export const deploymentUpdateDTOSchema = deploymentSchema.partial().required({ id: true });
 
 export type DeploymentUpdateDTO = z.infer<typeof deploymentUpdateDTOSchema>;
+
+export const deploymentIdSchema = deploymentSchema.pick({ id: true });
+
+export type DeploymentID = z.infer<typeof deploymentIdSchema>;
