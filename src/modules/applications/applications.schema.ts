@@ -11,3 +11,7 @@ export const applicationSchema = z.object({
 });
 
 export type Application = z.infer<typeof applicationSchema>;
+
+export const applicationCreateDTOSchema = applicationSchema.omit({ id: true });
+
+export type ApplicationCreateDTO = z.infer<typeof applicationCreateDTOSchema>;
