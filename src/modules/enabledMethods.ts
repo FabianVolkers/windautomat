@@ -4,6 +4,7 @@ import { configMethods } from "./configs";
 import { operatingSystemMethods } from "./operatingSystems";
 import { machineMethods } from "./machines";
 import { deploymentMethods } from "./deployments/deployments.methods";
+import { taskMethods } from "./tasks/tasks.methods";
 
 export const enabledMethods: any = {
   ...applicationMethods,
@@ -11,5 +12,6 @@ export const enabledMethods: any = {
   ...encryptionMethods,
   ...operatingSystemMethods,
   ...machineMethods,
-  ...deploymentMethods
+  ...deploymentMethods,
+  ...taskMethods
 };
