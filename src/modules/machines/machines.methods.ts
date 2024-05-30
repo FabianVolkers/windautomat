@@ -1,33 +1,32 @@
 import type { IServerParams } from "../../rpc";
 import type { Machine, MachineCreateDTO, MachineID, MachineUpdateDTO } from "./machines.schema";
-import * as logic from "./machines.logic";
 
 export async function getMachines(params: Partial<Machine>, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
+  const { getMachines } = serverParams.modules;
 
-  const machines = await logic.getMachines(params, { sql });
+  const machines = await getMachines(params);
 
   return machines;
 }
 
 export async function updateMachine(params: MachineUpdateDTO, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
+  const { updateMachine } = serverParams.modules;
 
-  const machine = await logic.updateMachine(params, { sql });
+  const machine = await updateMachine(params);
 
   return machine;
 }
 
 export async function createMachine(params: MachineCreateDTO, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
+  const { createMachine } = serverParams.modules;
 
-  const machine = await logic.createMachine(params, { sql });
+  const machine = await createMachine(params);
 
   return machine;
 }
 
 export async function deleteMachine(params: MachineID, serverParams: IServerParams) {
-  const { sql } = serverParams.services;
+  const { deleteMachine } = serverParams.modules;
 
-  await logic.deleteMachine(params, { sql });
+  await deleteMachine(params);
 }
