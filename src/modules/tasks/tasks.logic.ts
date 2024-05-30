@@ -234,3 +234,8 @@ export async function startTask(
     await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
   }
 }
+
+export const taskModule = {
+  scheduleTask,
+  getTasks
+};
