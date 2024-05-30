@@ -1,5 +1,5 @@
-import { enabledApplications } from "./applications";
+import { applicationModule } from "./applications";
 
 export const enabledModules: { [key: string]: any } = {
-  ...enabledApplications
+  ...applicationModule
 };
