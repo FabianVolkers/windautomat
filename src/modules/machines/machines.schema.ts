@@ -23,3 +23,7 @@ export type MachineUpdateDTO = z.infer<typeof machineUpdateDTOSchema>;
 export const machineCreateDTOSchema = machineSchema.omit({ id: true });
 
 export type MachineCreateDTO = z.infer<typeof machineCreateDTOSchema>;
+
+export const machineIdSchema = machineSchema.pick({ id: true });
+
+export type MachineID = z.infer<typeof machineIdSchema>;
