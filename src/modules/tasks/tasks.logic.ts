@@ -70,13 +70,15 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
             FROM
               windautomat.deployments
             WHERE
-              id = ${deployment_id as string}
+              id = ${deployment_id}
           ),
           ${options as any},
           ${deployment_id}
         )
       RETURNING
         tasks.id;
+
+      ;
     `;
   } else if (machine_id) {
     [task] = await sql<TaskId[]>`
@@ -90,48 +92,12 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
         )
       RETURNING
         tasks.id;
+
+      ;
     `;
   }
 
   if (!task) return;
-
-  // [task] = await sql<TaskId[]>`
-  //   INSERT INTO
-  //     windautomat.tasks (
-  //       command,
-  //       machine_id,
-  //       options ${deployment_id
-  //     ? sql`
-  //         ,
-  //         ${sql("deployment_id")}
-  //       `
-  //     : sql``}
-  //     )
-  //   VALUES
-  //     (
-  //       ${command},
-  //       ${machine_id
-  //     ? machine_id
-  //     : sql`
-  //         (
-  //           SELECT
-  //             machine_id
-  //           FROM
-  //             windautomat.deployments
-  //           WHERE
-  //             id = ${deployment_id as string}
-  //         )
-  //       `},
-  //       ${options as any} ${deployment_id
-  //     ? sql`
-  //         ,
-  //         ${deployment_id}
-  //       `
-  //     : sql``}
-  //     )
-  //   RETURNING
-  //     tasks.id;
-  // `;
 
   logger.debug(`Scheduled task ${task.id}`);
 
