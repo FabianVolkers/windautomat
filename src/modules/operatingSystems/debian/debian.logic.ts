@@ -30,6 +30,7 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
   sendTmuxCommand(machine, `sudo apt-get update`, async (exitCode: number) => {
     if (exitCode !== 0) {
       callbacks.onError(taskId, `apt-get update failed with exitcode ${exitCode}`);
+      return;
     } else {
       logger.debug(`Successfully upgraded repositories on machine ${machine.id}`);
       logger.debug(`Listing upgradable packages on machine ${machine.id}`);
@@ -38,6 +39,7 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
 
       if (stderr) {
         callbacks.onError(taskId, stderr.toString());
+        return;
       }
 
       if (stdout) {
