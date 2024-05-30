@@ -55,24 +55,15 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
     return;
   }
 
-  const [task] = await sql<TaskId[]>`
-    INSERT INTO
-      windautomat.tasks (
-        command,
-        machine_id,
-        options ${deployment_id
-      ? sql`
-          ,
-          ${sql("deployment_id")}
-        `
-      : sql``}
-      )
-    VALUES
-      (
-        ${command},
-        ${machine_id
-      ? machine_id
-      : sql`
+  let task;
+
+  if (deployment_id) {
+    [task] = await sql<TaskId[]>`
+      INSERT INTO
+        windautomat.tasks (command, machine_id, options, deployment_id)
+      VALUES
+        (
+          ${command},
           (
             SELECT
               machine_id
@@ -80,18 +71,67 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
               windautomat.deployments
             WHERE
               id = ${deployment_id as string}
-          )
-        `},
-        ${options as any} ${deployment_id
-      ? sql`
-          ,
+          ),
+          ${options as any},
           ${deployment_id}
-        `
-      : sql``}
-      )
-    RETURNING
-      tasks.id;
-  `;
+        )
+      RETURNING
+        tasks.id;
+    `;
+  } else if (machine_id) {
+    [task] = await sql<TaskId[]>`
+      INSERT INTO
+        windautomat.tasks (command, machine_id, options)
+      VALUES
+        (
+          ${command},
+          ${machine_id},
+          ${options as any}
+        )
+      RETURNING
+        tasks.id;
+    `;
+  }
+
+  if (!task) return;
+
+  // [task] = await sql<TaskId[]>`
+  //   INSERT INTO
+  //     windautomat.tasks (
+  //       command,
+  //       machine_id,
+  //       options ${deployment_id
+  //     ? sql`
+  //         ,
+  //         ${sql("deployment_id")}
+  //       `
+  //     : sql``}
+  //     )
+  //   VALUES
+  //     (
+  //       ${command},
+  //       ${machine_id
+  //     ? machine_id
+  //     : sql`
+  //         (
+  //           SELECT
+  //             machine_id
+  //           FROM
+  //             windautomat.deployments
+  //           WHERE
+  //             id = ${deployment_id as string}
+  //         )
+  //       `},
+  //       ${options as any} ${deployment_id
+  //     ? sql`
+  //         ,
+  //         ${deployment_id}
+  //       `
+  //     : sql``}
+  //     )
+  //   RETURNING
+  //     tasks.id;
+  // `;
 
   logger.debug(`Scheduled task ${task.id}`);
 
