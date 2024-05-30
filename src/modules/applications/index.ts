@@ -1,4 +1,4 @@
-import { getApplication, getApplications } from "./applications.methods";
+import * as rpcMethods from "./applications.methods";
 import * as logic from "./applications.logic";
 import { OPNsense } from "./opnsense";
 
@@ -7,8 +7,7 @@ export const enabledApplications: { [key: string]: any } = {
 };
 
 export const applicationMethods = {
-  getApplications,
-  getApplication
+  ...rpcMethods
 };
 
 export const applicationModule = {
