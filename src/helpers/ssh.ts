@@ -2,6 +2,7 @@ import { $, type ShellOutput } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
 import { checkIfTmuxSessionExists, createTmuxSession } from "../modules/tmuxSessions/tmuxSessions.logic";
+import type { TmuxSession } from "../modules/tmuxSessions/tmuxSessions.schema";
 
 export function privateKeyFileName(machineId: string) {
   if (!machineId) {
@@ -44,10 +45,10 @@ export async function createPrivateKeyFile(machine: Machine) {
 export async function sendTmuxCommand(
   machine: Machine,
   args: string[] | string,
-  callback?: Function,
+  callback: Function,
   tmuxSessionId?: string
 ) {
-  let session = tmuxSessionId;
+  let session: TmuxSession | undefined;
 
   let needsNewSession = false;
 
@@ -55,6 +56,11 @@ export async function sendTmuxCommand(
   if (tmuxSessionId) {
     if (await checkIfTmuxSessionExists({ tmuxSessionId })) {
       logger.debug(`Using active tmux session ${tmuxSessionId}`);
+      session = {
+        id: tmuxSessionId,
+        machine_id: machine.id,
+        active: true
+      };
     } else {
       logger.info("Passed tmux session does not exist");
       needsNewSession = true;
@@ -74,13 +80,18 @@ export async function sendTmuxCommand(
   const waitForSignal = crypto.randomUUID();
   const exitCodeFile = `/tmp/${waitForSignal}`;
 
-  await sendSshCommand(
+  const res = await sendSshCommand(
     machine,
-    `tmux send-keys -t ${session}.0 "${Array.isArray(args) ? args.join(" ") : args}; \
+    `tmux send-keys -t ${session.id}.0 "${Array.isArray(args) ? args.join(" ") : args}; \
     echo $? > ${exitCodeFile}; tmux wait -S ${waitForSignal}" ENTER`
-  );
+  ).catch((e) => {
+    logger.error(`Failed to send command to tmux session ${session.id} on ${machine.id}`);
+    callback(e.exitCode);
+  });
 
-  logger.debug(`Sent command to tmux session ${session} on ${machine.id}`);
+  if (!res) return;
+
+  logger.debug(`Sent command to tmux session ${session.id} on ${machine.id}`);
 
   if (callback) {
     logger.debug(`Waiting for tmux to send signal ${waitForSignal}`);
@@ -118,5 +129,6 @@ export async function sendSshCommand(
     return response;
   } catch (err: any) {
     logger.error(err, `ssh command failed with exit code ${err.exitCode}`);
+    throw err;
   }
 }
