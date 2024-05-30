@@ -47,3 +47,9 @@ export const getTasksMockScheduledTask = mock(async (params: Partial<Task>) => {
 export const startTaskMock = mock(async (params: { task: Task }, services: any) => {
   return;
 });
+
+// export const getSuperTaskMock = (returns: any) => {
+//   return mock(async (params: Partial<Task>) => {
+//     return returns
+//   })
+// }
