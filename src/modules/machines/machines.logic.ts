@@ -1,6 +1,6 @@
 import { sql } from "../../db/sql";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
-import type { Machine, MachineUpdateDTO } from "./machines.schema";
+import type { Machine, MachineCreateDTO, MachineUpdateDTO } from "./machines.schema";
 
 export async function getMachineForDeployment(deploymentId: string, services = { sql }) {
   const { sql } = services;
@@ -84,5 +84,14 @@ export async function deleteMachine(params: MachineUpdateDTO, services = { sql }
     DELETE FROM windautomat.machines
     WHERE
       machine_id = ${params.id}
+  `;
+}
+
+export async function createMachine(params: MachineCreateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const [machine] = await sql<Machine[]>`
+    INSERT INTO
+      windautomat.machines ${sql(params)};
   `;
 }
