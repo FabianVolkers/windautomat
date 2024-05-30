@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { setLogger } from "../../../logger";
 import { loadInitialConfig, reloadConfig } from "../../../config";
 
@@ -72,15 +72,16 @@ afterAll(async () => {
   }
 });
 
-// test("startTask => module.method", async () => {
-//     const {startTask} = await import("../tasks.logic");
-
-//     const task: Task = {
-//         command: "checkForUpdate",
-//         deploymentId: deployment.id,
-//         options: {
-//           command: "checkForUpdate",
-//           application_id: deployment.application_id
-//     }
-//     startTask()
-// })
+describe("startTask", () => {
+  // test("startTask => module.method", async () => {
+  //     const {startTask} = await import("../tasks.logic");
+  //     const task: Task = {
+  //         command: "checkForUpdate",
+  //         deploymentId: deployment.id,
+  //         options: {
+  //           command: "checkForUpdate",
+  //           application_id: deployment.application_id
+  //     }
+  //     startTask()
+  // })
+});
