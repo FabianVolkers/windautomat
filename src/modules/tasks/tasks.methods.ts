@@ -1,6 +1,6 @@
 import type { IServerParams } from "../../rpc";
 import * as logic from "./tasks.logic";
-import type { TaskScheduleDTO } from "./tasks.schema";
+import type { Task, TaskScheduleDTO } from "./tasks.schema";
 
 export async function scheduleTask(params: TaskScheduleDTO, serverParams: IServerParams) {
   const { sql } = serverParams.services;
@@ -10,6 +10,15 @@ export async function scheduleTask(params: TaskScheduleDTO, serverParams: IServe
   return taskId;
 }
 
+export async function getTasks(params: Partial<Task>, serverParams: IServerParams) {
+  const { sql } = serverParams.services;
+
+  const tasks = await logic.getTasks(params, { sql });
+
+  return tasks;
+}
+
 export const taskMethods = {
-  scheduleTask
+  scheduleTask,
+  getTasks
 };
