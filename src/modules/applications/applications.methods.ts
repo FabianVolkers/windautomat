@@ -1,5 +1,6 @@
 import type { IServerParams } from "../../rpc";
 import * as logic from "./applications.logic";
+import type { ApplicationCreateDTO } from "./applications.schema";
 
 export async function getApplications(params: {}, serverParams: IServerParams) {
   const { sql } = serverParams.services;
@@ -13,6 +14,14 @@ export async function getApplication(params: { id: string }, serverParams: IServ
   const { sql } = serverParams.services;
 
   const application = await logic.getApplication(params, { sql });
+
+  return application;
+}
+
+export async function createApplication(params: ApplicationCreateDTO, serverParams: IServerParams) {
+  const { sql } = serverParams.services;
+
+  const application = await logic.createApplication(params, { sql });
 
   return application;
 }
