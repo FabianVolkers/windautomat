@@ -2,7 +2,7 @@ import { sql } from "../../db/sql";
 import { logger } from "../../logger";
 import type { AbstractParams, AbstractServices, ServiceModule, TaskCallbacks } from "../types";
 import { enabledApplications } from "../applications";
-import { getApplication } from "../applications/applications.logic";
+import { getApplications } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
 import {
@@ -157,9 +157,9 @@ export async function getNextTaskForMachine(params: { machineId: string }, servi
 
 async function getModuleForTask(
   params: { options: TaskOptions },
-  services = { getApplication, getOperatingSystem }
+  services = { getApplications, getOperatingSystem }
 ) {
-  const { getApplication, getOperatingSystem } = services;
+  const { getApplications, getOperatingSystem } = services;
   const { options } = params;
 
   let module: ServiceModule<AbstractParams, AbstractServices> | undefined = undefined;
@@ -168,7 +168,7 @@ async function getModuleForTask(
   let moduleName: string | undefined = undefined;
 
   if (options.application_id) {
-    const application = await getApplication({ id: options.application_id });
+    const [application] = await getApplications({ id: options.application_id });
 
     if (!application) {
       logger.error(`Application ${options.application_id} does not exist`);
@@ -204,11 +204,11 @@ async function getModuleForTask(
 
 export async function startTask(
   params: { task: Task },
-  services = { getApplication, getOperatingSystem, sql }
+  services = { getApplications, getOperatingSystem, sql }
 ) {
   const { task } = params;
   const { options } = task;
-  const { getApplication, getOperatingSystem, sql } = services;
+  const { getApplications, getOperatingSystem, sql } = services;
 
   if (!options) {
     logger.error(`No options found for task ${task.id}`);
@@ -216,7 +216,7 @@ export async function startTask(
     return;
   }
 
-  const module = await getModuleForTask({ options }, { getApplication, getOperatingSystem });
+  const module = await getModuleForTask({ options }, { getApplications, getOperatingSystem });
 
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
