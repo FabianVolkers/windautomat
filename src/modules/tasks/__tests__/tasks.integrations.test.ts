@@ -43,7 +43,7 @@ test("scheduleTask => db => taskListener", async () => {
 });
 
 describe("taskListener", () => {
-  test("with no running task & next task call startTask", async () => {
+  test("with no running task & next task calls startTask", async () => {
     const { taskListener } = await import("../tasks.listener");
     const { getTasksMockTaskListener, getTasksMockNoTask, getTasksMockScheduledTask, startTaskMock } =
       await import("../__mocks__/mocks.tasks.logic");
