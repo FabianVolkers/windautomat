@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 
 describe("taskListener", () => {
   test("with no running task & next task calls startTask", async () => {
