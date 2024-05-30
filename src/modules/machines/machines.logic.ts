@@ -92,6 +92,10 @@ export async function createMachine(params: MachineCreateDTO, services = { sql }
 
   const [machine] = await sql<Machine[]>`
     INSERT INTO
-      windautomat.machines ${sql(params)};
+      windautomat.machines ${sql(params)}
+    RETURNING
+      *;
   `;
+
+  return machine;
 }
