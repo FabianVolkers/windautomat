@@ -1,5 +1,5 @@
 import { logger } from "../../../logger";
-import { getMachine, getMachineForDeployment } from "../../machines/machines.logic";
+import { getMachine } from "../../machines/machines.logic";
 import type { CheckForUpdateCallbacks } from "../../tasks/tasks.callbacks";
 import type { Task } from "../../tasks/tasks.schema";
 import type { ServiceModule, TaskCallbacks } from "../../types";
