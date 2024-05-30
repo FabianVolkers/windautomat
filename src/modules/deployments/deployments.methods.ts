@@ -17,31 +17,3 @@ export async function getDeployments(params: Partial<Deployment>, serverParams: 
 
   return deployments;
 }
-
-export async function getDeploymentUpdate(params: { id: string }, serverParams: IServerParams) {
-  const { loadConfig } = serverParams.services;
-
-  const { getApplication } = applicationMethods;
-  const { getConfig } = configMethods;
-
-  const deployment = await getDeployment(params, serverParams);
-  const application = await getApplication({ id: deployment.application_id }, serverParams);
-  const module: ServiceModule<AbstractParams, AbstractServices> =
-    serverParams.modules[application.module_name];
-
-  if (!module) throw new Error(`Module ${application.module_name} does not exist`);
-
-  const moduleConfig = await getConfig(
-    { deployment_id: deployment.id, config_table: application.config_table },
-    serverParams
-  );
-  const moduleParams = await loadConfig(moduleConfig);
-
-  const udpdateAvailable = await module.checkForUpdate(moduleParams, serverParams.services);
-
-  if (udpdateAvailable) {
-    return true;
-  }
-
-  return false;
-}

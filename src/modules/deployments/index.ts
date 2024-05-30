@@ -1,10 +1,9 @@
-import { getDeployment, getDeploymentUpdate, getDeployments } from "./deployments.methods";
+import { getDeployment, getDeployments } from "./deployments.methods";
 import * as logic from "./deployments.logic";
 
 export const deploymentMethods = {
   getDeployment,
-  getDeployments,
-  getDeploymentUpdate
+  getDeployments
 };
 
 export const deploymentModule = {
