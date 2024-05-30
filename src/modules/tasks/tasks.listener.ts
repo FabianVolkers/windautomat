@@ -1,8 +1,9 @@
 import { logger } from "../../logger";
-import { getNextTaskForMachine, getRunningTaskForMachine, startTask } from "./tasks.logic";
+import { getTasks, startTask } from "./tasks.logic";
 import type { NotifyPayload } from "./tasks.schema";
 
-export async function taskListener(value: string) {
+export async function taskListener(value: string, services = { getTasks, startTask }) {
+  const { getTasks, startTask } = services;
   logger.debug(`Received task payload ${value}`);
   const payload: NotifyPayload = JSON.parse(value);
 
@@ -12,13 +13,13 @@ export async function taskListener(value: string) {
 
   let runningTaskExists = false;
   if (data.status === "scheduled") {
-    const runningTask = await getRunningTaskForMachine({ machineId: data.machine_id });
+    const [runningTask] = await getTasks({ machine_id: data.machine_id, status: "running" });
     runningTaskExists = runningTask !== undefined;
   }
 
   // if not or if task complete
   if (!runningTaskExists && ["success", "scheduled"].includes(data.status)) {
-    const nextTask = await getNextTaskForMachine({ machineId: data.machine_id });
+    const [nextTask] = await getTasks({ machine_id: data.machine_id, status: "scheduled" });
 
     if (nextTask) {
       await startTask({ task: nextTask });

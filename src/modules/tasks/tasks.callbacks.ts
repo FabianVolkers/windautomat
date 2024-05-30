@@ -1,0 +1,90 @@
+import { logger } from "../../logger";
+import { updateDeployment } from "../deployments/deployments.logic";
+import { updateMachine } from "../machines/machines.logic";
+import type { TaskCallbacks } from "../types";
+import { getTask, updateTaskStatus } from "./tasks.logic";
+import type { TaskCommand } from "./tasks.schema";
+
+async function globalOnSuccess(taskId: string) {
+  logger.info(`Successfully completed task ${taskId}.`);
+  await updateTaskStatus({ taskId, status: "success" });
+}
+
+async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
+  logger.error(`Task ${taskId} failed.`);
+  logger.error(errorObj, errorMsg);
+  await updateTaskStatus({ taskId, status: "failed" });
+}
+
+async function checkForUpdateOnSuccess(
+  taskId: string,
+  params: { applicationUpdateAvailable?: boolean; operatingSystemUpdateAvailable?: boolean }
+) {
+  const task = await getTask({ id: taskId });
+  if (params.applicationUpdateAvailable) {
+    await updateDeployment({
+      id: task.deployment_id,
+      application_update_available: true
+    });
+
+    if (params.operatingSystemUpdateAvailable) {
+      await updateMachine({
+        id: task.machine_id,
+        operating_system_update_available: true
+      });
+    }
+  }
+  globalOnSuccess(taskId);
+}
+
+async function performUpdateOnSuccess(taskId: string) {
+  const task = await getTask({ id: taskId });
+  if (task.options.application_id) {
+    await updateDeployment({
+      id: task.deployment_id,
+      application_update_available: false
+    });
+  }
+
+  if (task.options.operating_system_id) {
+    await updateMachine({
+      id: task.machine_id,
+      operating_system_update_available: false
+    });
+  }
+  globalOnSuccess(taskId);
+}
+
+export const taskCallbacks: { [index in TaskCommand]: TaskCallbacks } = {
+  checkForUpdate: {
+    onSuccess: checkForUpdateOnSuccess,
+    onError: globalOnError
+  },
+  performUpdate: {
+    onSuccess: performUpdateOnSuccess,
+    onError: async (taskId: string) => {
+      throw new Error("performUpdate.onError is not implemented");
+    }
+  },
+  createBackup: {
+    onSuccess: async (taskId: string) => {
+      throw new Error("createBackup.onSuccess is not implemented");
+    },
+    onError: async (taskId: string) => {
+      throw new Error("createBackup.onError is not implemented");
+    }
+  },
+  restoreBackup: {
+    onSuccess: async (taskId: string) => {
+      throw new Error("restoreBackup.onSuccess is not implemented");
+    },
+    onError: async (taskId: string) => {
+      throw new Error("restoreBackup.onError is not implemented");
+    }
+  }
+};
+
+export type CheckForUpdateCallbacks = {
+  onError: typeof globalOnError;
+  onSuccess: typeof checkForUpdateOnSuccess;
+};

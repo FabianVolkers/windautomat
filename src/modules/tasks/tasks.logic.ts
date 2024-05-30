@@ -1,40 +1,103 @@
 import { sql } from "../../db/sql";
 import { logger } from "../../logger";
-import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
+import type { AbstractParams, AbstractServices, ServiceModule, TaskCallbacks } from "../types";
 import { enabledApplications } from "../applications";
 import { getApplication } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
 import { getOperatingSystem } from "../operatingSystems/operatingSystems.logic";
-import { type Task, type TaskId, type TaskOptions, type TaskStatus } from "./tasks.schema";
+import {
+  type Task,
+  type TaskId,
+  type TaskOptions,
+  type TaskScheduleDTO,
+  type TaskStatus
+} from "./tasks.schema";
 
-export async function scheduleTask(
-  params: { command: string; deploymentId: string; options?: TaskOptions },
-  services = { sql }
-) {
-  const { command, deploymentId, options } = params;
+import { taskCallbacks } from "./tasks.callbacks";
+import { sqlAnd, sqlQueryParams } from "../../helpers/db";
+
+export async function getTask(params: TaskId, services = { getTasks }) {
+  const { getTasks } = services;
+  const [task] = await getTasks(params);
+
+  return task;
+}
+
+export async function getTasks(params?: Partial<Task>, services = { sql }) {
+  const { sql } = services;
+
+  const queryParams = sqlQueryParams(params);
+
+  const tasks = await sql<Task[]>`
+    SELECT
+      *
+    FROM
+      windautomat.tasks ${queryParams.length > 0
+      ? sql`
+          WHERE
+            ${sqlAnd(queryParams)}
+        `
+      : sql``}
+    ORDER BY
+      scheduled_at ASC;
+  `;
+  return tasks as Task[];
+}
+
+export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) {
+  const { command, deployment_id, machine_id, options } = params;
   const { sql } = services;
 
   logger.debug(`Scheduling task with params ${JSON.stringify(params)}`);
 
-  const [task] = await sql<TaskId[]>`
-    INSERT INTO
-      windautomat.tasks (command, machine_id, deployment_id, options)
-    VALUES
-      (
-        ${command},
+  if ((!deployment_id && !machine_id) || !command) {
+    logger.error("Unable to schedule task without deployment_id or and command");
+    return;
+  }
+
+  let task;
+
+  if (deployment_id) {
+    [task] = await sql<TaskId[]>`
+      INSERT INTO
+        windautomat.tasks (command, machine_id, options, deployment_id)
+      VALUES
         (
-          SELECT
-            machine_id
-          FROM
-            windautomat.deployments
-          WHERE
-            id = ${deploymentId}
-        ),
-        ${deploymentId},
-        ${options as any}
-    RETURNING
-      tasks.id;
-  `;
+          ${command},
+          (
+            SELECT
+              machine_id
+            FROM
+              windautomat.deployments
+            WHERE
+              id = ${deployment_id}
+          ),
+          ${options as any},
+          ${deployment_id}
+        )
+      RETURNING
+        tasks.id;
+
+      ;
+    `;
+  } else if (machine_id) {
+    [task] = await sql<TaskId[]>`
+      INSERT INTO
+        windautomat.tasks (command, machine_id, options)
+      VALUES
+        (
+          ${command},
+          ${machine_id},
+          ${options as any}
+        )
+      RETURNING
+        tasks.id;
+
+      ;
+    `;
+  }
+
+  if (!task) return;
 
   logger.debug(`Scheduled task ${task.id}`);
 
@@ -168,13 +231,21 @@ export async function startTask(
     logger.error(`Command ${options.command} does not exist in module ${module}`);
   }
 
-  const moduleParams = await module.loadParams(task.deployment_id);
+  const moduleParams = await module.loadParams(task);
+
+  if (!moduleParams) {
+    logger.error(`Failed to load params for module ${module} with task ${task}`);
+    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    return;
+  }
 
   logger.debug(`Starting task ${task.id}`);
   await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
 
+  const taskCallback = taskCallbacks[options.command];
+
   try {
-    await taskMethod(task.id, moduleParams);
+    await taskMethod(task.id, moduleParams, taskCallback);
   } catch (err) {
     logger.error("Error starting task method", err);
     await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });

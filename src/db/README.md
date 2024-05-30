@@ -41,6 +41,7 @@ erDiagram
         version_installed VARCHAR(32)
         auto_update BOOLEAN "DEFAULT false"
         machine_id UUID "REFERENCES machines(id)"
+        application_update_available BOOLEAN
     }
     CONFIG_OPNSENSE {
         deployment_id UUID "REFERENCES deployments(id)"
@@ -78,6 +79,7 @@ erDiagram
         ssh_private_key__bitwarden_secret_id UUID
         ssh_private_key_password__bitwarden_secret_id UUID
         sudo_password__bitwarden_secret_id UUID
+        operating_system_update_available BOOLEAN
     }
 
     VIRTUAL_MACHINE_DETAILS {
@@ -96,6 +98,7 @@ erDiagram
     TMUX_SESSION {
         id UUID
         machine_id UUID "References machines(id)"
+        active BOOLEAN
     }
 
     TASK {

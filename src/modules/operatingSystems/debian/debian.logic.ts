@@ -1,58 +1,55 @@
 import { logger } from "../../../logger";
-import { getMachineForDeployment } from "../../machines/machines.logic";
-import { updateTaskStatus } from "../../tasks/tasks.logic";
-import type { ServiceModule } from "../../types";
+import { getMachine, getMachineForDeployment } from "../../machines/machines.logic";
+import type { CheckForUpdateCallbacks } from "../../tasks/tasks.callbacks";
+import type { Task } from "../../tasks/tasks.schema";
+import type { ServiceModule, TaskCallbacks } from "../../types";
+import { parseListUpgradable } from "./debian.helpers";
 import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 
 const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
-export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams"] = async (id: string) => {
-  const machine = await getMachineForDeployment(id);
+export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams"] = async (task: Task) => {
+  const machine = await getMachine(task.machine_id);
 
+  logger.debug(`Loaded Debian module params ${machine}`);
   return { machine };
 };
 
 export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: CheckForUpdateCallbacks,
   services = debianServices
 ) => {
-  const { sendSshCommand } = services;
+  const { sendSshCommand, sendTmuxCommand } = services;
   const { machine } = params;
-  const res = await sendSshCommand(machine, "apt list --upgradable");
-  const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
-  if (stderr) logger.warn(stderr.toString());
+  logger.debug(`Updating repositories on machine ${machine.id}`);
 
-  if (stdout) {
-    const packagesText = stdout.toString().replace("Listing...\n", "");
-    const packages = packagesText.split("\n");
-    const packObjs = packages
-      .filter((value) => value !== "")
-      .map((value) => {
-        const parts = value.split(" ");
-        const [name, repo] = parts[0].split("/");
-        const versionInstalled = parts[parts.length - 1].replace("]", "");
-        return {
-          name: name,
-          repo: repo,
-          versionAvailable: parts[1],
-          versionInstalled,
-          arch: parts[2]
-        };
-      });
+  sendTmuxCommand(machine, `sudo apt-get update`, async (exitCode: number) => {
+    if (exitCode !== 0) {
+      callbacks.onError(taskId, `apt-get update failed with exitcode ${exitCode}`);
+    } else {
+      logger.debug(`Successfully upgraded repositories on machine ${machine.id}`);
+      logger.debug(`Listing upgradable packages on machine ${machine.id}`);
+      const res = await sendSshCommand(machine, "apt list --upgradable");
+      const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
-    const nUpdates = packages.length;
-    logger.debug(`Found ${nUpdates} packages to be upgraded on machine ${machine.id}`);
+      if (stderr) {
+        callbacks.onError(taskId, stderr.toString());
+      }
 
-    const updatesAvailable = nUpdates > 0;
-    // return {
-    //   updatesAvailable,
-    //   nUpdates,
-    //   packObjs
-    // };
-  }
+      if (stdout) {
+        const packages = parseListUpgradable(stdout);
+
+        logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
+
+        callbacks.onSuccess(taskId, { operatingSystemUpdateAvailable: packages.length > 0 });
+      }
+    }
+  });
+
   return taskId;
 };
 
@@ -62,9 +59,14 @@ export async function updateRepositories(params: DebianParams, services = debian
   const { machine } = params;
 
   const taskId = crypto.randomUUID();
-  sendTmuxCommand(machine, `sudo apt-get update`, tmuxSession, (exitCode: number) => {
-    console.log("Task get updates complete", taskId, exitCode);
-  });
+  sendTmuxCommand(
+    machine,
+    `sudo apt-get update`,
+    (exitCode: number) => {
+      console.log("Task get updates complete", taskId, exitCode);
+    },
+    tmuxSession
+  );
 
   // Get list of upgradable packages
   // const upgradable = await sendSshCommand(machine, "apt list --upgradable")
@@ -74,21 +76,25 @@ export async function updateRepositories(params: DebianParams, services = debian
 export const performUpdate: ServiceModule<DebianParams, DebianServices>["performUpdate"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: TaskCallbacks,
   services = debianServices
 ) => {
   const { sendTmuxCommand, sendSshCommand } = services;
   const { machine } = params;
 
-  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, tmuxSession, async (exitCode: number) => {
-    if (exitCode === 0) {
-      logger.info(`Successfully completed task ${taskId}`);
-      await updateTaskStatus({ taskId: taskId, status: "success" });
-    } else {
-      logger.error(`Task ${taskId} failed. Command exited with exit code ${exitCode}`);
-      await updateTaskStatus({ taskId: taskId, status: "failed" });
-    }
-    console.log("Task upgrade complete", taskId, exitCode);
-  });
+  sendTmuxCommand(
+    machine,
+    `sudo apt-get upgrade -y`,
+    async (exitCode: number) => {
+      if (exitCode === 0) {
+        callbacks.onSuccess(taskId);
+      } else {
+        callbacks.onError(taskId, `Command exited with exit code ${exitCode}`);
+      }
+      console.log("Task upgrade complete", taskId, exitCode);
+    },
+    tmuxSession
+  );
 
   return taskId;
 };
@@ -96,6 +102,7 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
 export const createBackup: ServiceModule<DebianParams, DebianServices>["createBackup"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: TaskCallbacks,
   services = debianServices
 ) => {
   throw new Error("debian.createBackup is not implemented");
@@ -105,6 +112,7 @@ export const createBackup: ServiceModule<DebianParams, DebianServices>["createBa
 export const restoreBackup: ServiceModule<DebianParams, DebianServices>["restoreBackup"] = async (
   taskId: string,
   params: DebianParams,
+  callbacks: TaskCallbacks,
   services = debianServices
 ) => {
   throw new Error("debian.restoreBackup is not implemented");

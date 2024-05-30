@@ -1,2 +1,4 @@
 logLevel = "debug"
 telemetry = false
+[test]
+preload = ["./tests/setup.ts"]

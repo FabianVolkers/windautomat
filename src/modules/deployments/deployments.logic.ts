@@ -1,29 +1,28 @@
 import { sql } from "../../db/sql";
-import type { Deployment } from "./deployments.schema";
+import { sqlAnd, sqlQueryParams } from "../../helpers/db";
+import type { Deployment, DeploymentUpdateDTO } from "./deployments.schema";
 
 export async function getDeployment(params: { id: string }, services = { sql }) {
-  const { sql } = services;
-
-  const [deployment] = await sql<Deployment[]>`
-    SELECT
-      *
-    FROM
-      windautomat.deployments
-    WHERE
-      deployments.id = ${params.id};
-  `;
+  const [deployment] = await getDeployments(params, services);
 
   return deployment;
 }
 
-export async function getDeployments(params?: {}, services = { sql }) {
+export async function getDeployments(params?: Partial<Deployment>, services = { sql }) {
   const { sql } = services;
+
+  const queryParams = sqlQueryParams(params);
 
   const deployments = await sql<Deployment[]>`
     SELECT
       *
     FROM
-      windautomat.deployments;
+      windautomat.deployments ${queryParams.length > 0
+      ? sql`
+          WHERE
+            ${sqlAnd(queryParams)}
+        `
+      : sql``};
   `;
 
   return deployments;
@@ -51,18 +50,20 @@ export async function getDeploymentsForTreeView(params?: {}, services = { sql })
   return deployments;
 }
 
-export async function getDeploymentsUpdateAvailable(params?: {}, services = { sql }) {
+export async function updateDeployment(params: DeploymentUpdateDTO, services = { sql }) {
   const { sql } = services;
 
-  const updatableDeployments = await sql<Deployment[]>`
-    SELECT
-      *
-    FROM
-      windautomat.deployments
+  const deploymentDTO = params;
+
+  const [deployment] = await sql<Deployment[]>`
+    UPDATE windautomat.deployments
+    SET
+      ${sql(deploymentDTO)}
     WHERE
-      operating_system_update_available = TRUE
-      OR application_update_available = TRUE;
+      id = ${deploymentDTO.id}
+    RETURNING
+      *;
   `;
 
-  return updatableDeployments;
+  return deployment;
 }

@@ -1,5 +1,6 @@
 import { sql } from "../../db/sql";
-import type { Machine } from "./machines.schema";
+import { sqlAnd, sqlQueryParams } from "../../helpers/db";
+import type { Machine, MachineUpdateDTO } from "./machines.schema";
 
 export async function getMachineForDeployment(deploymentId: string, services = { sql }) {
   const { sql } = services;
@@ -33,6 +34,44 @@ export async function getMachine(machineId: string, services = { sql }) {
       windautomat.machines
     WHERE
       machines.id = ${machineId};
+  `;
+
+  return machine;
+}
+
+export async function getMachines(params?: Partial<Machine>, services = { sql }) {
+  const { sql } = services;
+
+  const queryParams = sqlQueryParams(params);
+
+  const machines = await sql<Machine[]>`
+    SELECT
+      *
+    FROM
+      windautomat.machines ${queryParams.length > 0
+      ? sql`
+          WHERE
+            ${sqlAnd(queryParams)}
+        `
+      : sql``};
+  `;
+
+  return machines;
+}
+
+export async function updateMachine(params: MachineUpdateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const machineDTO = params;
+
+  const [machine] = await sql<Machine[]>`
+    UPDATE windautomat.deployments
+    SET
+      ${sql(machineDTO)}
+    WHERE
+      id = ${machineDTO.id}
+    RETURNING
+      *;
   `;
 
   return machine;

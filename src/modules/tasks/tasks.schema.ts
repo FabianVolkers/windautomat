@@ -3,8 +3,11 @@ import { z } from "zod";
 export const taskStatusSchema = z.enum(["scheduled", "running", "success", "failed"]);
 export type TaskStatus = z.infer<typeof taskStatusSchema>;
 
+export const taskCommandSchema = z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]);
+export type TaskCommand = z.infer<typeof taskCommandSchema>;
+
 export const taskOptionsSchema = z.object({
-  command: z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]),
+  command: taskCommandSchema,
   tmux_session_id: z.string().uuid().optional(),
   application_id: z.string().uuid().optional(),
   operating_system_id: z.string().uuid().optional()
@@ -14,6 +17,7 @@ export type TaskOptions = z.infer<typeof taskOptionsSchema>;
 
 const taskSchema = z.object({
   id: z.string().uuid(),
+  command: taskCommandSchema,
   needs_task: z.string().uuid(),
   machine_id: z.string().uuid(),
   deployment_id: z.string().uuid(),
@@ -24,6 +28,17 @@ const taskSchema = z.object({
 });
 
 export type Task = z.infer<typeof taskSchema>;
+
+const taskScheduleDTOSchema = taskSchema
+  .pick({
+    command: true,
+    deployment_id: true,
+    machine_id: true,
+    options: true
+  })
+  .partial({ deployment_id: true, machine_id: true });
+
+export type TaskScheduleDTO = z.infer<typeof taskScheduleDTOSchema>;
 
 const notifyPayloadSchema = z.object({
   timestamp: z.date(),
@@ -38,8 +53,6 @@ const notifyPayloadSchema = z.object({
 });
 export type NotifyPayload = z.infer<typeof notifyPayloadSchema>;
 
-export const taskIdSchema = z.object({
-  id: z.string().uuid()
-});
+export const taskIdSchema = taskSchema.pick({ id: true });
 
 export type TaskId = z.infer<typeof taskIdSchema>;

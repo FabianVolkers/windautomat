@@ -12,6 +12,13 @@ async function getDeployment(params: { id: string }, serverParams: IServerParams
   return deployment;
 }
 
+async function getDeployments(params: Partial<Deployment>, serverParams: IServerParams) {
+  const { sql } = serverParams.services;
+  const deployments = await logic.getDeployments(params, { sql });
+
+  return deployments;
+}
+
 async function getDeploymentUpdate(params: { id: string }, serverParams: IServerParams) {
   const { loadConfig } = serverParams.services;
 
@@ -42,5 +49,6 @@ async function getDeploymentUpdate(params: { id: string }, serverParams: IServer
 
 export const deploymentMethods = {
   getDeployment,
+  getDeployments,
   getDeploymentUpdate
 };
