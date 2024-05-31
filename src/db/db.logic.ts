@@ -46,7 +46,20 @@ export async function migrate(
   const versions = direction === "up" ? upVersions : downVersions;
   const nMigrationsAvaible = versions.length;
 
-  if (!startMigration) startMigration = await getCurrentMigration();
+  const currentMigration = await getCurrentMigration();
+
+  // TODO: decide if this is necessary or if manually overriding automatic detection is a good thing.
+  // if(startMigration && startMigration < currentMigration){
+  //   logger.error(`Passed start migration (${startMigration}) older than current migration (${currentMigration}) for this database, aborting`)
+  //   return
+  // }
+
+  // if(startMigration && startMigration > currentMigration){
+  //   logger.error(`Passed start migration (${startMigration}) is too new for this database (${currentMigration})`)
+  //   return
+  // }
+
+  if (!startMigration) startMigration = currentMigration;
 
   await utils.migration_functions();
 
