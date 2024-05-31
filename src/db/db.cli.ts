@@ -6,12 +6,10 @@ async function migrate() {
     args: Bun.argv,
     options: {
       start: {
-        type: "string",
-        default: "0"
+        type: "string"
       },
       end: {
-        type: "string",
-        default: "-1"
+        type: "string"
       },
       direction: {
         type: "string",
@@ -24,7 +22,10 @@ async function migrate() {
 
   const { direction, start, end } = values;
 
-  await db.migrate(direction as db.MigrationDirection, parseInt(start as string), parseInt(end as string));
+  let startParam = start ? parseInt(start) : undefined;
+  let endParam = end ? parseInt(end) : undefined;
+
+  await db.migrate(direction as db.MigrationDirection, startParam, endParam);
 }
 
 async function drop() {

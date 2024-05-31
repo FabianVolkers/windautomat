@@ -40,11 +40,13 @@ export type MigrationDirection = "up" | "down";
 
 export async function migrate(
   direction: MigrationDirection,
-  startMigration: number = 0,
+  startMigration?: number,
   endMigration: number = -1
 ) {
   const versions = direction === "up" ? upVersions : downVersions;
   const nMigrationsAvaible = versions.length;
+
+  if (!startMigration) startMigration = await getCurrentMigration();
 
   await utils.migration_functions();
 
@@ -80,5 +82,5 @@ export async function getCurrentMigration(services = { sql }) {
       1;
   `;
 
-  return currentMigration.id;
+  return currentMigration.id | 0;
 }
