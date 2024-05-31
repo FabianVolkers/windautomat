@@ -65,3 +65,20 @@ export async function migrate(
 
   logger.info("Successfully applied migrations");
 }
+
+export async function getCurrentMigration(services = { sql }) {
+  const { sql } = services;
+
+  const [currentMigration] = await sql<{ id: number }[]>`
+    SELECT
+      id
+    FROM
+      windautomat.migrations
+    ORDER BY
+      ID DESC
+    LIMIT
+      1;
+  `;
+
+  return currentMigration.id;
+}
