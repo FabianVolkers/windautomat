@@ -9,4 +9,11 @@ export async function migration_0004_up() {
     ALTER TABLE windautomat.machines
     ADD COLUMN operating_system_update_available BOOLEAN DEFAULT FALSE;
   `;
+
+  await sql`
+    INSERT INTO
+      windautomat.migrations
+    VALUES
+      (4, TRUE)
+  `;
 }
