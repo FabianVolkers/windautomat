@@ -55,7 +55,10 @@ function handleCommand(command: string, event: any, matrixClient: MatrixClient =
   commandHandler({ ...event, args });
 }
 
-function handleMessage(roomId, event) {
+function handleMessage(
+  roomId: string,
+  event: { event_id: string; sender: string; content: { body: string } }
+) {
   logger.debug(`Handling message event ${event.event_id} in room ${roomId} from ${event.sender}`);
   if (roomId !== (config as ValidConfig).MATRIX_ROOM_ID) {
     logger.info("Received message in wrong room");
