@@ -10,13 +10,14 @@ import { logger } from "../../logger";
 import { registerMessageEvent } from "./commands";
 import { sendMessage } from "./message";
 import { isFeatureEnabled } from "../../helpers/featureFlags";
+import type { ValidConfig } from "../../config/config.schema";
 
 // import { matrixLogin } from './auth';
 
 // await matrixLogin()
 
-const homeserverUrl = config.MATRIX_HOMESERVER_URL || "http:localhost";
-const accessToken = config.MATRIX_ACCESS_TOKEN || "1234";
+const homeserverUrl = (config as ValidConfig).MATRIX_HOMESERVER_URL || "http:localhost";
+const accessToken = (config as ValidConfig).MATRIX_ACCESS_TOKEN || "1234";
 
 const storage = new SimpleFsStorageProvider("bot.json");
 const crypto = new RustSdkCryptoStorageProvider("crypto_sled", 0);
