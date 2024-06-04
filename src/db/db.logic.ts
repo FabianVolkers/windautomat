@@ -59,7 +59,7 @@ export async function migrate(
   //   return
   // }
 
-  if (!startMigration) startMigration = currentMigration;
+  if (!startMigration) startMigration = currentMigration + 1;
 
   await utils.migration_functions();
 
@@ -68,13 +68,13 @@ export async function migrate(
     for (let i = startMigration; i < lastMigration; i++) {
       const migration = versions[i];
       await migration();
-      logger.info(`Successfully performed migration ${i}, ${direction}`);
+      logger.info(`Successfully performed migration ${i.toString().padStart(4, "0")}_${direction}`);
     }
   } else {
     const lastMigration = endMigration !== -1 ? endMigration : 1;
     for (let i = startMigration; i >= lastMigration; i--) {
       await versions[i - 1]();
-      logger.info(`Successfully performed migration ${i}, ${direction}`);
+      logger.info(`Successfully performed migration ${i.toString().padStart(4, "0")}_${direction}`);
     }
   }
 
