@@ -1,15 +1,15 @@
+import { migration_0000_up } from "./migration_0000_up";
 import { migration_0001_up } from "./migration_0001_up";
 import { migration_0002_up } from "./migration_0002_up";
 import { migration_0003_up } from "./migration_0003_up";
 import { migration_0004_up } from "./migration_0004_up";
-import { migration_0005_up } from "./migration_0005_up";
 
 export const upVersions = [
+  migration_0000_up,
   migration_0001_up,
   migration_0002_up,
   migration_0003_up,
-  migration_0004_up,
-  migration_0005_up
+  migration_0004_up
 ];
 
 export const downVersions = [];
