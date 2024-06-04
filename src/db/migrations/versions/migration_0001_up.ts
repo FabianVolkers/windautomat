@@ -1,83 +1,136 @@
 import { sql } from "../../sql";
 
 export async function migration_0001_up() {
-  await sql` CREATE TABLE windautomat.config_tables (name varchar(32) PRIMARY KEY); `;
-
   await sql`
-    CREATE TABLE windautomat.applications (
+    CREATE TABLE IF NOT EXISTS windautomat.tmux_sessions (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      name VARCHAR(80),
-      version_available VARCHAR(80),
-      config_table VARCHAR(32) REFERENCES windautomat.config_tables (name),
-      includes_os_upgrade BOOLEAN DEFAULT FALSE
-    );
-  `;
-
-  await sql`
-    CREATE TABLE windautomat.operating_systems (
-      id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      name VARCHAR(36) NOT NULL,
-      version_available VARCHAR(36)
-    );
-  `;
-
-  await sql`
-    CREATE TABLE windautomat.hypervisors (
-      id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      FQDN VARCHAR(128) NOT NULL,
-      node_name VARCHAR(128) NOT NULL,
-      pve_token_id VARCHAR(64),
-      pve_secret__bitwarden_secret_id UUID,
-      pve_backup_storage VARCHAR(128),
-      pve_storage_pool VARCHAR(128)
-    );
-  `;
-
-  await sql`
-    DO $$ BEGIN
-    IF to_regtype('windautomat.machine_type') IS NULL THEN
-    CREATE TYPE machine_type AS ENUM('virtual', 'baremetal');
-    END IF;
-    END $$;
-  `;
-
-  await sql`
-    CREATE TABLE windautomat.machines (
-      id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      type machine_type NOT NULL,
-      operating_system_id UUID REFERENCES windautomat.operating_systems (id),
-      FQDN VARCHAR(128),
-      ssh_private_key__bitwarden_secret_id UUID,
-      ssh_private_key_password__bitwarden_secret_id UUID,
-      sudo_password__bitwarden_secret_id UUID
-    );
-  `;
-
-  await sql`
-    CREATE TABLE windautomat.virtual_machine_details (
-      id INTEGER PRIMARY KEY,
-      hypervisor_id UUID REFERENCES windautomat.hypervisors (id),
       machine_id UUID REFERENCES windautomat.machines (id)
     );
   `;
 
+  await sql`CREATE TYPE status AS ENUM('scheduled', 'running', 'success', 'failed')`;
+  await sql`CREATE TYPE update_target AS ENUM('application', 'operating_system')`;
+
   await sql`
-    CREATE TABLE windautomat.deployments (
+    CREATE TABLE IF NOT EXISTS windautomat.tasks (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      application_id UUID REFERENCES windautomat.applications (id),
-      version_installed VARCHAR(32),
-      auto_update BOOLEAN DEFAULT FALSE,
-      machine_id UUID REFERENCES windautomat.machines (id)
+      needs_task UUID REFERENCES windautomat.tasks (id),
+      machine_id UUID NOT NULL REFERENCES windautomat.machines (id),
+      deployment_id UUID NOT NULL REFERENCES windautomat.deployments (id),
+      options JSONB,
+      status status NOT NULL DEFAULT 'scheduled',
+      scheduled_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+      finished_at TIMESTAMP WITH TIME ZONE
     );
   `;
 
+  // tasks
+  // EXCLUDE USING gist (
+  //   machine_id WITH =, status WITH =
+  // ) WHERE status="running"
+
   await sql`
-    CREATE TABLE windautomat.config_opnsense (
-      id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
-      deployment_id UUID REFERENCES windautomat.deployments (id),
-      url VARCHAR(128),
-      api_key__bitwarden_secret_id UUID,
-      api_secret__bitwarden_secret_id UUID
-    );
+    CREATE UNIQUE INDEX tasks_machine_id_status_running_key ON windautomat.tasks (machine_id, status)
+    WHERE
+      status = 'running';
+  `;
+
+  // https://gist.github.com/colophonemes/9701b906c5be572a40a84b08f4d2fa4e
+  await sql`
+    CREATE
+    OR REPLACE FUNCTION notify_trigger () RETURNS trigger AS $trigger$
+    DECLARE
+      rec RECORD;
+      payload TEXT;
+      column_name TEXT;
+      column_value TEXT;
+      payload_items TEXT[];
+    BEGIN
+      -- Set record row depending on operation
+      CASE TG_OP
+      WHEN 'INSERT', 'UPDATE' THEN
+         rec := NEW;
+      WHEN 'DELETE' THEN
+         rec := OLD;
+      ELSE
+         RAISE EXCEPTION 'Unknown TG_OP: "%". Should not occur!', TG_OP;
+      END CASE;
+
+      -- Get required fields
+      FOREACH column_name IN ARRAY TG_ARGV LOOP
+        EXECUTE format('SELECT $1.%I::TEXT', column_name)
+        INTO column_value
+        USING rec;
+        payload_items := array_append(payload_items, '"' || replace(column_name, '"', '"') || '":"' || replace(column_value, '"', '"') || '"');
+      END LOOP;
+
+      -- Build the payload
+      payload := ''
+                  || '{'
+                  || '"timestamp":"' || CURRENT_TIMESTAMP                    || '",'
+                  || '"operation":"' || TG_OP                                || '",'
+                  || '"schema":"'    || TG_TABLE_SCHEMA                      || '",'
+                  || '"table":"'     || TG_TABLE_NAME                        || '",'
+                  || '"data":{'      || array_to_string(payload_items, ',')  || '}'
+                  || '}';
+
+      -- Notify the channel
+      PERFORM pg_notify('tasks', payload);
+
+      RETURN rec;
+    END;
+    $trigger$ LANGUAGE plpgsql;
+  `;
+
+  await sql`
+    CREATE
+    OR REPLACE TRIGGER notify_tasks
+    AFTER INSERT
+    OR
+    UPDATE OF status ON windautomat.tasks FOR EACH ROW
+    EXECUTE FUNCTION notify_trigger ('id', 'status', 'machine_id', 'options');
+  `;
+
+  await sql`
+    CREATE
+    OR REPLACE FUNCTION SET_TASK_FINISHED_TIME () RETURNS TRIGGER AS $trigger$
+    BEGIN
+      UPDATE windautomat.tasks SET finished_at = now() WHERE id = NEW.id;
+      RETURN NEW;
+      END;
+        $trigger$ LANGUAGE PLPGSQL;
+  `;
+
+  await sql`
+    CREATE
+    OR REPLACE TRIGGER TASK_FINISHED_TIME
+    AFTER
+    UPDATE OF STATUS ON WINDAUTOMAT.TASKS FOR EACH ROW WHEN (
+      NEW.STATUS = 'failed'
+      OR NEW.STATUS = 'success'
+    )
+    EXECUTE FUNCTION SET_TASK_FINISHED_TIME ();
+  `;
+
+  await sql`
+    ALTER TABLE windautomat.applications
+    ADD COLUMN module_name VARCHAR(128) NOT NULL DEFAULT 'undefined';
+  `;
+
+  await sql`
+    ALTER TABLE windautomat.applications
+    ALTER COLUMN module_name
+    DROP DEFAULT;
+  `;
+
+  await sql`
+    ALTER TABLE windautomat.operating_systems
+    ADD COLUMN module_name VARCHAR(128) NOT NULL DEFAULT 'undefined';
+  `;
+
+  await sql`
+    ALTER TABLE windautomat.operating_systems
+    ALTER COLUMN module_name
+    DROP DEFAULT;
   `;
 }
