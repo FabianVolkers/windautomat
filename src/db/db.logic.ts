@@ -65,6 +65,10 @@ export async function migrate(
 
   if (direction === "up") {
     const lastMigration = endMigration !== -1 ? endMigration : nMigrationsAvaible;
+    if (lastMigration === startMigration) {
+      logger.info("Already applied latest available migration");
+      return;
+    }
     for (let i = startMigration; i < lastMigration; i++) {
       const migration = versions[i];
       await migration();
