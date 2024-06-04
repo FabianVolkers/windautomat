@@ -17,7 +17,7 @@ const checkForApplicationUpdateJob = (services = { getDeployments, scheduleTask 
       deployments.forEach((deployment) => {
         scheduleTask({
           command: "checkForUpdate",
-          deploymentId: deployment.id,
+          deployment_id: deployment.id,
           options: {
             command: "checkForUpdate",
             application_id: deployment.application_id
@@ -38,7 +38,7 @@ const checkForOperatingSystemUpdateJob = (services = { getMachines, scheduleTask
       machines.forEach((machine) => {
         scheduleTask({
           command: "checkForUpdate",
-          machineId: machine.id,
+          machine_id: machine.id,
           options: {
             command: "checkForUpdate",
             operating_system_id: machine.operating_system_id
@@ -67,7 +67,7 @@ const performApplicationUpdateJob = (services = { getDeployments, scheduleTask }
 
         scheduleTask({
           command: "performUpdate",
-          deploymentId: deployment.id,
+          deployment_id: deployment.id,
           options
         });
       });
@@ -90,7 +90,7 @@ const performOsUpdateJob = (services = { getMachines, scheduleTask }) => {
         };
         await scheduleTask({
           command: "performUpdate",
-          deploymentId: machine.id,
+          deployment_id: machine.id,
           options
         });
       });
