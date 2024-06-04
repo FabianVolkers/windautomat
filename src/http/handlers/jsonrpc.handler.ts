@@ -1,6 +1,6 @@
 import type { JSONRPCRequest } from "json-rpc-2.0";
 
-import type { Handler, RequestHandler } from "..";
+import type { Handler } from "..";
 import { sql } from "../../db/sql";
 // import { makeId } from "../../utils";
 // import { writeJsonRPCRequestTimer } from "../../metrics";
