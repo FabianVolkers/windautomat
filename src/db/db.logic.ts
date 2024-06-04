@@ -88,6 +88,20 @@ export async function migrate(
 export async function getCurrentMigration(services = { sql }) {
   const { sql } = services;
 
+  const [migrationsTable] = await sql`
+    SELECT
+      *
+    FROM
+      INFORMATION_SCHEMA.TABLES
+    WHERE
+      TABLE_SCHEMA = 'windautomat'
+      AND TABLE_NAME = 'migrations';
+  `;
+
+  if (!migrationsTable) {
+    return 0;
+  }
+
   const [currentMigration] = await sql<{ id: number }[]>`
     SELECT
       id
@@ -99,5 +113,5 @@ export async function getCurrentMigration(services = { sql }) {
       1;
   `;
 
-  return currentMigration.id | 0;
+  return currentMigration.id;
 }
