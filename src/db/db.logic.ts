@@ -99,7 +99,7 @@ export async function getCurrentMigration(services = { sql }) {
   `;
 
   if (!migrationsTable) {
-    return 0;
+    return -1;
   }
 
   const [currentMigration] = await sql<{ id: number }[]>`
