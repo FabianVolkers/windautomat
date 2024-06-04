@@ -11,7 +11,6 @@ import type { ValidConfig } from "../../config/config.schema";
 async function matrixLogin() {
   await loadInitialConfig();
   await reloadConfig();
-  const conf = config as ValidConfig;
   const homeserverUrl = (config as ValidConfig).MATRIX_HOMESERVER_URL;
 
   if (!homeserverUrl) throw new Error("Matrix homeserver url is missing from config");
