@@ -9,6 +9,7 @@ import { modules } from "../../modules";
 // import { getUserForReq } from "../../auth";
 import { handleRequest } from "../../rpc";
 import { cryptr } from "../../cryptr";
+import { loadConfig } from "../../helpers";
 
 export const jsonRPCHandler: Handler = async (req: Request) => {
   const requestStartTime = Date.now();
@@ -24,7 +25,7 @@ export const jsonRPCHandler: Handler = async (req: Request) => {
     role: "USER"
   };
 
-  const services = { sql, cryptr };
+  const services = { loadConfig, sql, cryptr };
 
   const jsonRPCRequest = (await req.json()) as JSONRPCRequest;
   const jsonRPCResponse = await handleRequest(jsonRPCRequest, {
