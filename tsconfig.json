@@ -24,9 +24,5 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
-  },
-  "typedocOptions": {
-    "entryPoints": ["src/modules/applications/applications.methods.ts"],
-    "out": "docs/typedoc"
   }
 }
