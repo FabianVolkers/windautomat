@@ -4,10 +4,11 @@ import { startHttpServer } from "./http";
 import { registerRoutes } from "./http/router";
 import { logger } from "./logger";
 import { registerMethods, registerUnlock } from "./modules";
-import { server } from "./rpc";
+import { server, type IServerParams } from "./rpc";
 import { registerTaskListener } from "./modules/tasks";
 import { registerJsxPages } from "./http/handlers/jsx.handler";
 import { registerCronJobs } from "./cron";
+import type { JSONRPCServer } from "json-rpc-2.0";
 
 export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   clearInterval(intervalId);
@@ -19,7 +20,7 @@ export async function startFullServer(intervalId: Timer, unlockServer: Server) {
 
   await reloadConfig();
 
-  await registerMethods(server);
+  await registerMethods(server as JSONRPCServer<IServerParams>);
 
   await registerRoutes();
 

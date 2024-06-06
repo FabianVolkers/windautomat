@@ -31,6 +31,7 @@ export const getTasksMockNoTask = mock(async (params?: Partial<Task>) => []);
 export const getTasksMockScheduledTask = mock(async (params: Partial<Task>) => {
   const task: Task = {
     id: crypto.randomUUID(),
+    command: "checkForUpdate",
     needs_task: crypto.randomUUID(),
     machine_id: params.machine_id ? params.machine_id : crypto.randomUUID(),
     deployment_id: params.deployment_id ? params.deployment_id : crypto.randomUUID(),

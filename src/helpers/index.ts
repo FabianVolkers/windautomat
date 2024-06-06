@@ -1,7 +1,7 @@
 import { getSecret } from "../bitwarden";
-import type { AbstractConfig } from "../modules";
+import type { AbstractParams } from "../modules/types";
 
-export const loadConfig = async (instanceConfig: AbstractConfig) => {
+export const loadConfig = async (instanceConfig: AbstractParams) => {
   // resolve bitwarden secrets for each key ending with bitwarden_secret_id
 
   const bw_secret_identifier = "bitwarden_secret_id";

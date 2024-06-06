@@ -11,9 +11,9 @@ import type { ValidConfig } from "../../config/config.schema";
 async function matrixLogin() {
   await loadInitialConfig();
   await reloadConfig();
-  const conf = config as ValidConfig;
-  const homeserverUrl = config.MATRIX_HOMESERVER_URL;
+  const homeserverUrl = (config as ValidConfig).MATRIX_HOMESERVER_URL;
 
+  if (!homeserverUrl) throw new Error("Matrix homeserver url is missing from config");
   const auth = new MatrixAuth(homeserverUrl);
   const username = process.env.MATRIX_USERNAME || "";
   const password = process.env.MATRIX_PASSWORD || "";
@@ -24,7 +24,7 @@ async function matrixLogin() {
   console.log(client.accessToken);
 
   logger.debug(`Copy this access token to your bot's config: ${client.accessToken}`);
-  config.MATRIX_ACCESS_TOKEN = client.accessToken;
+  (config as ValidConfig).MATRIX_ACCESS_TOKEN = client.accessToken;
 
   return client.accessToken;
 }

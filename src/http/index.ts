@@ -1,7 +1,6 @@
 import { logger } from "../logger";
 import { config } from "../config";
 import { router } from "./router";
-import { machine } from "../modules/operatingSystems/debian";
 import type { Machine } from "../modules/machines/machines.schema";
 import type { Server } from "bun";
 

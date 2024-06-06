@@ -1,5 +1,6 @@
 import { client } from ".";
 import { config } from "../../config";
+import type { ValidConfig } from "../../config/config.schema";
 import { logger } from "../../logger";
 
 type MessageTemplates = "updateAvailable" | "updateSuccess";
@@ -32,5 +33,9 @@ export async function sendMessage(kind: MessageTemplates, params: MessageParams)
 
   const template = messageTemplates[kind];
 
-  await client.sendHtmlText(config.MATRIX_ROOM_ID, template(params));
+  const roomId = (config as ValidConfig).MATRIX_ROOM_ID;
+
+  if (!roomId) throw new Error("Missing matrix room ID");
+
+  await client.sendHtmlText(roomId, template(params));
 }

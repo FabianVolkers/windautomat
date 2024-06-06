@@ -10,7 +10,13 @@ import type { Sql } from "postgres";
 // import { exceptionMiddleware } from "./errors";
 // import { writeJsonRPCRequestTimer } from "./metrics";
 
-export interface IServerParams {
+export interface UnlockServerParams {
+  services: {
+    cryptr: typeof cryptr;
+  };
+}
+
+export interface IServerParams extends UnlockServerParams {
   user: {
     subjectId: string;
     role: "MOD" | "USER";
@@ -24,7 +30,7 @@ export interface IServerParams {
   modules: typeof modules;
 }
 
-export const server = new JSONRPCServer<IServerParams>({
+export const server = new JSONRPCServer<UnlockServerParams | IServerParams>({
   errorListener: (message: string, data: unknown): void => {
     logger.error(data, message);
   }
@@ -37,7 +43,7 @@ export const server = new JSONRPCServer<IServerParams>({
 //   registerUnlock(server);
 // }
 
-export const handleRequest = async (request: JSONRPCRequest, params: IServerParams) => {
+export const handleRequest = async (request: JSONRPCRequest, params: UnlockServerParams | IServerParams) => {
   const jsonRPCResponse = await server.receive(request, params);
   return jsonRPCResponse;
 };

@@ -22,9 +22,9 @@ export const reloadConfig = async (overrideConfig?: Partial<ValidConfig>) => {
 };
 
 export async function loadInitialConfig(): Promise<void> {
-  initialConfig = await loadConfig<InitialConfig>(process.env, initialConfigSchema, () => {
+  initialConfig = (await loadConfig(process.env, initialConfigSchema, () => {
     process.exit(1);
-  });
+  })) as InitialConfig;
   config = initialConfig;
   config = initialConfig.BITWARDEN_ACCESS_TOKEN
     ? { ...(await loadFullConfig()), ...initialConfig }
@@ -32,7 +32,7 @@ export async function loadInitialConfig(): Promise<void> {
 }
 
 async function loadFullConfig(): Promise<ValidConfig> {
-  return await loadConfig<ValidConfig>(process.env, fullConfigSchema, () => {
+  return (await loadConfig(process.env, fullConfigSchema, () => {
     process.exit(1);
-  });
+  })) as ValidConfig;
 }

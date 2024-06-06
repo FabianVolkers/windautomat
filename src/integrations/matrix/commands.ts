@@ -3,6 +3,7 @@ import { type ILogger, LogService, MatrixClient } from "matrix-bot-sdk";
 import { client } from ".";
 import { config } from "../../config";
 import { logger } from "../../logger";
+import type { ValidConfig } from "../../config/config.schema";
 
 const altLogger: ILogger = {
   info(module: string, ...messageOrObject: any[]) {
@@ -26,8 +27,10 @@ LogService.setLogger(altLogger);
 
 const commands: { [index: string]: (event: any, matrixClient?: MatrixClient) => void } = {
   help: (event, matrixClient: MatrixClient = client) => {
+    const roomId = (config as ValidConfig).MATRIX_ROOM_ID;
+    if (!roomId) throw new Error("Missing matrix room id");
     client.replyHtmlNotice(
-      config.MATRIX_ROOM_ID,
+      roomId,
       event,
       `
             <h1>WindAutomat Help</h1>
@@ -52,9 +55,12 @@ function handleCommand(command: string, event: any, matrixClient: MatrixClient =
   commandHandler({ ...event, args });
 }
 
-function handleMessage(roomId, event) {
+function handleMessage(
+  roomId: string,
+  event: { event_id: string; sender: string; content: { body: string } }
+) {
   logger.debug(`Handling message event ${event.event_id} in room ${roomId} from ${event.sender}`);
-  if (roomId !== config.MATRIX_ROOM_ID) {
+  if (roomId !== (config as ValidConfig).MATRIX_ROOM_ID) {
     logger.info("Received message in wrong room");
     return;
   }

@@ -1,7 +1,7 @@
-import type { IServerParams } from "../../rpc";
+import type { IServerParams, UnlockServerParams } from "../../rpc";
 import * as encryption from "./encryption.logic";
 
-export async function unlock(params: { password: string }, serverParams: IServerParams) {
+export async function unlock(params: { password: string }, serverParams: UnlockServerParams) {
   if (await encryption.unlock(params, serverParams.services)) {
     return "success";
   } else {
@@ -9,7 +9,7 @@ export async function unlock(params: { password: string }, serverParams: IServer
   }
 }
 
-export async function lock(params: { password: string; secret: string }, serverParams: IServerParams) {
+export async function lock(params: { password: string; secret: string }, serverParams: UnlockServerParams) {
   if (await encryption.lock(params, serverParams.services)) {
     return "success";
   } else {

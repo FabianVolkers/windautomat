@@ -12,7 +12,7 @@ test("scheduleTask => db => taskListener", async () => {
 
   taskId = await scheduleTask({
     command: "checkForUpdate",
-    deploymentId: deployment.id,
+    deployment_id: deployment.id,
     options: {
       command: "checkForUpdate",
       application_id: deployment.application_id

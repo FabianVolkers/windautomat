@@ -1,11 +1,17 @@
 import { logger } from "../logger";
-import { fullConfigSchema, initialConfigSchema, secrets } from "./config.schema";
+import {
+  fullConfigSchema,
+  initialConfigSchema,
+  secrets,
+  type InitialConfig,
+  type ValidConfig
+} from "./config.schema";
 
-export const loadConfig = async <ConfigSchema extends Object>(
+export const loadConfig = async (
   env: any,
   configSchema: typeof initialConfigSchema | typeof fullConfigSchema,
   onError?: (err: any) => void
-): Promise<ConfigSchema> => {
+): Promise<InitialConfig | ValidConfig> => {
   if (configSchema === initialConfigSchema) {
     logger.info("Loading initital config");
   } else {
@@ -47,7 +53,7 @@ export const loadConfig = async <ConfigSchema extends Object>(
 
   logger.info("Validating ENV...");
   try {
-    const parsedConfig: ConfigSchema = configSchema.parse(loadedConfig);
+    const parsedConfig: InitialConfig | ValidConfig = configSchema.parse(loadedConfig);
     logger.info("Validated ENV ✓");
     for (const [key, val] of Object.entries(parsedConfig)) {
       logger.debug(`${key}: ${val}`);
