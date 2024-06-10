@@ -21,14 +21,6 @@ const httpRequestTimer = new promClient.Histogram({
   buckets: [0.1, 5, 15, 50, 100, 200, 300, 400, 500, 1000]
 });
 
-const jsonRPCRequestTimer = new promClient.Histogram({
-  name: "json_rpc_request_duration_ms",
-  help: "Duration of JSON RPC requests in ms",
-  labelNames: ["method", "result", "error"],
-  // buckets for response time from 0.1ms to 1s
-  buckets: [0.1, 5, 15, 50, 100, 200, 300, 400, 500, 1000]
-});
-
 export const writeHttpRequestTimer = (
   req: IncomingMessage,
   res: ServerResponse<IncomingMessage>,
@@ -39,6 +31,14 @@ export const writeHttpRequestTimer = (
     .labels(req.method || "", req.url || "", res.statusCode.toString())
     .observe(Date.now() - startTime);
 };
+
+const jsonRPCRequestTimer = new promClient.Histogram({
+  name: "json_rpc_request_duration_ms",
+  help: "Duration of JSON RPC requests in ms",
+  labelNames: ["method", "result", "error"],
+  // buckets for response time from 0.1ms to 1s
+  buckets: [0.1, 5, 15, 50, 100, 200, 300, 400, 500, 1000]
+});
 
 export const writeJsonRPCRequestTimer = (
   req: JSONRPCRequest,
