@@ -1,4 +1,3 @@
-import { IncomingMessage, ServerResponse } from "http";
 import type { JSONRPCRequest, JSONRPCResponse } from "json-rpc-2.0";
 import promClient from "prom-client";
 
