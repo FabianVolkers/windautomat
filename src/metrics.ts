@@ -76,13 +76,11 @@ export const writeUpdatePerformedCounter = (
   labels: { machine: Machine; deployment: Deployment; status: string },
   amount: number = 1
 ) => {
+  const { machine, deployment, status } = labels;
   logger.debug(
-    `Incrementing update performed counter by ${amount} for machine ${labels.machine.id} with deployment ${labels.deployment.id} and status ${labels.status}`
+    `Incrementing update performed counter by ${amount} for machine ${machine.id} with deployment ${deployment.id} and status ${status}`
   );
-  updatePerformedCounter.inc(
-    { machine: labels.machine.id, deployment: labels.deployment.id, status: labels.status },
-    amount
-  );
+  updatePerformedCounter.inc({ machine: machine.id, deployment: deployment.id, status: status }, amount);
 };
 
 const registerMetrics: promClient.Metric[] = [
