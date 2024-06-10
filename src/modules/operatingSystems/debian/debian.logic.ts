@@ -1,4 +1,5 @@
 import { logger } from "../../../logger";
+import { writeUpdatesAvailableGauge } from "../../../metrics";
 import { getMachine } from "../../machines/machines.logic";
 import type { CheckForUpdateCallbacks } from "../../tasks/tasks.callbacks";
 import type { Task } from "../../tasks/tasks.schema";
@@ -46,6 +47,8 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
         const packages = parseListUpgradable(stdout);
 
         logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
+
+        writeUpdatesAvailableGauge({ machine }, packages.length);
 
         callbacks.onSuccess(taskId, { operatingSystemUpdateAvailable: packages.length > 0 });
       }
