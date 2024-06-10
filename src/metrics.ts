@@ -55,11 +55,16 @@ const updatesAvailableGauge = new promClient.Gauge({
   labelNames: ["machine", "deployment"]
 });
 
-export const writeUpdatesAvailableGauge = (machine: Machine, deployment: Deployment, amount: number) => {
-  logger.debug(
-    `Setting update available gauge to ${amount} for machine ${machine.id} with deployment ${deployment.id}`
-  );
-  updatesAvailableGauge.labels(machine.id, deployment.id).set(amount);
+export const writeUpdatesAvailableGauge = (
+  labels: { machine?: Machine; deployment?: Deployment },
+  amount: number
+) => {
+  const { machine, deployment } = labels;
+
+  const metricLabels = { machine: machine?.id, deployment: deployment?.id };
+
+  logger.debug(`Setting update available gauge to ${amount} with labels ${metricLabels}`);
+  updatesAvailableGauge.labels(metricLabels).set(amount);
 };
 
 const updatesPerformedCounter = new promClient.Counter({
