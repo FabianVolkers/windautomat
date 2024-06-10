@@ -53,26 +53,26 @@ export const writeJsonRPCRequestTimer = (
   jsonRPCRequestTimer.labels(req.method, result, errorCode || "").observe(Date.now() - startTime);
 };
 
-const updateAvailableGauge = new promClient.Gauge({
-  name: "update_available",
+const updatesAvailableGauge = new promClient.Gauge({
+  name: "updates_available",
   help: "Count of available updates",
   labelNames: ["machine", "deployment"]
 });
 
-export const writeUpdateAvailableGauge = (machine: Machine, deployment: Deployment, amount: number) => {
+export const writeUpdatesAvailableGauge = (machine: Machine, deployment: Deployment, amount: number) => {
   logger.debug(
     `Setting update available gauge to ${amount} for machine ${machine.id} with deployment ${deployment.id}`
   );
-  updateAvailableGauge.labels(machine.id, deployment.id).set(amount);
+  updatesAvailableGauge.labels(machine.id, deployment.id).set(amount);
 };
 
-const updatePerformedCounter = new promClient.Counter({
+const updatesPerformedCounter = new promClient.Counter({
   name: "updates_performed",
   help: "Count of performed updates",
   labelNames: ["machine", "deployment", "status"]
 });
 
-export const writeUpdatePerformedCounter = (
+export const writeUpdatesPerformedCounter = (
   labels: { machine: Machine; deployment: Deployment; status: string },
   amount: number = 1
 ) => {
@@ -80,14 +80,14 @@ export const writeUpdatePerformedCounter = (
   logger.debug(
     `Incrementing update performed counter by ${amount} for machine ${machine.id} with deployment ${deployment.id} and status ${status}`
   );
-  updatePerformedCounter.labels(machine.id, deployment.id, status).inc(amount);
+  updatesPerformedCounter.labels(machine.id, deployment.id, status).inc(amount);
 };
 
 const registerMetrics: promClient.Metric[] = [
   httpRequestTimer,
   jsonRPCRequestTimer,
-  updateAvailableGauge,
-  updatePerformedCounter
+  updatesAvailableGauge,
+  updatesPerformedCounter
 ];
 
 for (const metric of registerMetrics) {
