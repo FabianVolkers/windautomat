@@ -3,6 +3,7 @@ import { config } from "../config";
 import { logger } from "../logger";
 import { fileHandler } from "./handlers/file.handler";
 import { jsxHandler } from "./handlers/jsx.handler";
+import { metricsHandler } from "./handlers/metrics.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
 import { redirect } from "./handlers/redirect.handler";
 import { websocketUpgradeHandler } from "./handlers/websocketUpgrade.handler";
@@ -28,6 +29,7 @@ export async function registerRoutes() {
       ["POST", /\/json-rpc/, jsonRPCHandler],
       ["GET", /^\/pty-socket$/, websocketUpgradeHandler],
       ["GET", /^\/(?:home|update-password)$/, jsxHandler],
+      ["GET", /^\/metrics$/, metricsHandler],
       ["GET", /^\/\S*$/, fileHandler]
     ];
   } else {
