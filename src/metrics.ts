@@ -3,6 +3,8 @@ import type { JSONRPCRequest, JSONRPCResponse } from "json-rpc-2.0";
 import promClient from "prom-client";
 
 import { logger } from "./logger";
+import type { Machine } from "./modules/machines/machines.schema";
+import type { Deployment } from "./modules/deployments/deployments.schema";
 
 export const register = new promClient.Registry();
 register.setDefaultLabels({
@@ -51,7 +53,44 @@ export const writeJsonRPCRequestTimer = (
   jsonRPCRequestTimer.labels(req.method, result, errorCode || "").observe(Date.now() - startTime);
 };
 
-const registerMetrics: promClient.Metric[] = [httpRequestTimer, jsonRPCRequestTimer];
+const updateAvailableGauge = new promClient.Gauge({
+  name: "update_available",
+  help: "Count of available updates",
+  labelNames: ["machine", "deployment"]
+});
+
+export const writeUpdateAvailableGauge = (machine: Machine, deployment: Deployment, amount: number) => {
+  logger.debug(
+    `Setting update available gauge to ${amount} for machine ${machine.id} with deployment ${deployment.id}`
+  );
+  updateAvailableGauge.labels(machine.id, deployment.id).set(amount);
+};
+
+const updatePerformedCounter = new promClient.Counter({
+  name: "updates_performed",
+  help: "Count of performed updates",
+  labelNames: ["machine", "deployment", "status"]
+});
+
+export const writeUpdatePerformedCounter = (
+  labels: { machine: Machine; deployment: Deployment; status: string },
+  amount: number = 1
+) => {
+  logger.debug(
+    `Incrementing update performed counter by ${amount} for machine ${labels.machine.id} with deployment ${labels.deployment.id} and status ${labels.status}`
+  );
+  updatePerformedCounter.inc(
+    { machine: labels.machine.id, deployment: labels.deployment.id, status: labels.status },
+    amount
+  );
+};
+
+const registerMetrics: promClient.Metric[] = [
+  httpRequestTimer,
+  jsonRPCRequestTimer,
+  updateAvailableGauge,
+  updatePerformedCounter
+];
 
 for (const metric of registerMetrics) {
   register.registerMetric(metric);
