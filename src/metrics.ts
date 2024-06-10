@@ -23,14 +23,10 @@ const httpRequestTimer = new promClient.Histogram({
   buckets: [0.1, 5, 15, 50, 100, 200, 300, 400, 500, 1000]
 });
 
-export const writeHttpRequestTimer = (
-  req: IncomingMessage,
-  res: ServerResponse<IncomingMessage>,
-  startTime: number
-) => {
-  logger.debug(`Writing metrics for ${req.method} ${req.url || ""} ${res.statusCode.toString()}`);
+export const writeHttpRequestTimer = (req: Request, res: Response, startTime: number) => {
+  logger.debug(`Writing metrics for ${req.method} ${req.url || ""} ${res.status.toString()}`);
   httpRequestTimer
-    .labels(req.method || "", req.url || "", res.statusCode.toString())
+    .labels(req.method || "", req.url || "", res.status.toString())
     .observe(Date.now() - startTime);
 };
 
