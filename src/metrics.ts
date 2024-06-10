@@ -34,7 +34,7 @@ export const writeHttpRequestTimer = (
   res: ServerResponse<IncomingMessage>,
   startTime: number
 ) => {
-  logger.debug("Writing metrics for ", req.method, req.url || "", res.statusCode.toString());
+  logger.debug(`Writing metrics for ${req.method} ${req.url || ""} ${res.statusCode.toString()}`);
   httpRequestTimer
     .labels(req.method || "", req.url || "", res.statusCode.toString())
     .observe(Date.now() - startTime);
@@ -47,7 +47,7 @@ export const writeJsonRPCRequestTimer = (
 ) => {
   const result = res?.result ? "SUCCESS" : "FAIL";
   const errorCode = res?.error?.code ? String(res.error.code) : undefined;
-  logger.debug("Writing metrics for ", req.method, result, errorCode || "");
+  logger.debug(`Writing metrics for ${req.method} ${result} ${errorCode || ""}`);
   jsonRPCRequestTimer.labels(req.method, result, errorCode || "").observe(Date.now() - startTime);
 };
 
