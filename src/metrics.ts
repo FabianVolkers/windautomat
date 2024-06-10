@@ -6,8 +6,8 @@ import { logger } from "./logger";
 
 export const register = new promClient.Registry();
 register.setDefaultLabels({
-  app: "hrefs-backend",
-  hostname: process.env.HOSTNAME,
+  app: "windautomat",
+  hostname: process.env.HOST,
   pod_name: process.env.POD_NAME
 });
 
