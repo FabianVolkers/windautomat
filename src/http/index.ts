@@ -4,7 +4,6 @@ import { router } from "./router";
 import type { Machine } from "../modules/machines/machines.schema";
 import type { Server } from "bun";
 
-// import { metricsHandler } from "./handlers/metrics.handler";
 import { writeHttpRequestTimer } from "../metrics";
 
 let headers: [string, string][] = [];
