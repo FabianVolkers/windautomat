@@ -159,7 +159,9 @@ ${resultJson}
 
   const markdown = `${baseMarkdown}${tableOfContents}${modulesMarkdown}`;
 
-  await Bun.write("./docs/api/methods-generated.md", markdown);
+  await Bun.write("./docs/api/methods.md", markdown);
+
+  await $`bun run prettier ./docs/api/methods.md --write`;
 }
 
 async function generate() {
