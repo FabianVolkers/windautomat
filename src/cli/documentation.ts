@@ -86,6 +86,82 @@ async function generateResults(enabledMethods: any) {
   await $`bun run prettier ./docs/api/results --write `;
 }
 
+async function generateMarkdown(enabledMethods: any) {
+  const baseMarkdown = `# JSON-RPC Methods
+
+All JSON-RPC methods are available at the following endpoint.
+
+\`\`\`
+POST https://windautomat.windreserve.de/json-rpc
+\`\`\`
+
+## Contents
+
+`;
+
+  let tableOfContents = "";
+  let modulesMarkdown = "";
+  let currentModule = "";
+  let n = 0;
+
+  for (const methodName in enabledMethods) {
+    const [operation, module] = parseMethodName(methodName);
+    if (operation && module) {
+      if (currentModule !== module) {
+        tableOfContents += `- [${module}](#${module})\n`;
+        modulesMarkdown += `## ${module}\n\n`;
+        currentModule = module;
+      }
+      const schemaFile = Bun.file(
+        `./docs/api/schemas/${module}${operation.charAt(0).toUpperCase() + operation.slice(1)}DTOSchema.json`
+      );
+      let schemaJson;
+      if (await schemaFile.exists()) schemaJson = await schemaFile.text();
+
+      const exampleFile = Bun.file(`./docs/api/examples/${module}s.${operation}.json`);
+      let exampleJson;
+      if (await exampleFile.exists()) exampleJson = await exampleFile.text();
+
+      const resultFile = Bun.file(`./docs/api/results/${module}s.${operation}.json`);
+      let resultJson;
+      if (await resultFile.exists()) resultJson = await resultFile.text();
+
+      tableOfContents += `\t- [${methodName}](#${methodName})
+\t\t- [DTO Schema](#dto-schema${n ? `-${n}` : ""})
+\t\t- [Example](#example${n ? `-${n}` : ""})
+\t\t- [Result](#result${n ? `-${n}` : ""})
+`;
+
+      modulesMarkdown += `### ${methodName}
+
+#### DTO Schema
+
+\`\`\`json
+${schemaJson}
+\`\`\`
+
+#### Example
+
+\`\`\`json
+${exampleJson}
+\`\`\`
+
+#### Results
+
+\`\`\`json
+${resultJson}
+\`\`\`
+
+`;
+      n++;
+    }
+  }
+
+  const markdown = `${baseMarkdown}${tableOfContents}${modulesMarkdown}`;
+
+  await Bun.write("./docs/api/methods-generated.md", markdown);
+}
+
 async function generate() {
   const { enabledRPCMethods } = await import("../modules/enabledRPCMethods");
   // generate json schema for types
@@ -96,6 +172,8 @@ async function generate() {
 
   // generate results
   await generateResults(enabledRPCMethods);
+
+  await generateMarkdown(enabledRPCMethods);
 }
 
 export const documentationCliMethods = {
