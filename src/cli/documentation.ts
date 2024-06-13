@@ -20,7 +20,6 @@ async function generateJsonSchema(enabledMethods: any) {
   const schemas: { [index: string]: any } = {};
 
   for (const methodName in enabledMethods) {
-    console.log(methodName);
     const [operation, module] = parseMethodName(methodName);
     if (operation && module) {
       const schemaName = `${module}${operation.charAt(0).toUpperCase() + operation.slice(1)}DTOSchema`;
