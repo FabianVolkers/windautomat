@@ -27,11 +27,14 @@ async function generateJsonSchema(enabledMethods: any) {
 
       const schemaModule = `${module}s.schema`;
 
-      try {
+      const schemaFilePath = `./src/modules/${module}s/${schemaModule}.ts`;
+      const schemaFile = Bun.file(schemaFilePath);
+
+      if (await schemaFile.exists()) {
         const schema = (await import(`../modules/${module}s/${schemaModule}`))[schemaName];
         if (schema) schemas[schemaName] = schema;
-      } catch (e) {
-        console.log(e);
+      } else {
+        logger.warn(`No schema found at ${schemaFilePath} for ${operation} ${module}`);
       }
     }
   }
@@ -41,6 +44,8 @@ async function generateJsonSchema(enabledMethods: any) {
     const jsonSchema = zodToJsonSchema(schema, schemaName);
     await Bun.write(`./docs/api/schemas/${schemaName}.json`, JSON.stringify(jsonSchema));
   }
+
+  await $`bun run prettier ./docs/api/schemas --write`;
 }
 
 async function generateExamples(enabledMethods: any) {
