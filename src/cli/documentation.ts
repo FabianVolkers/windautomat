@@ -34,7 +34,7 @@ async function generateJsonSchema(enabledMethods: any) {
         const schema = (await import(schemaFilePath.replace("./src", "..")))[schemaName];
         if (schema) schemas[schemaName] = schema;
       } else {
-        logger.warn(`No schema found at ${schemaFilePath} for ${operation} ${module}`);
+        logger.warn(`No schema found for ${operation} ${module} at ${schemaFilePath}`);
       }
     }
   }
