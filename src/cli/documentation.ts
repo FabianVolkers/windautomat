@@ -67,6 +67,25 @@ async function generateExamples(enabledMethods: any) {
   await $`bun run prettier ./docs/api/examples --write `;
 }
 
+async function generateResults(enabledMethods: any) {
+  for (const methodName in enabledMethods) {
+    const [operation, module] = parseMethodName(methodName);
+    if (operation && module) {
+      const resultPath = `./src/modules/${module}s/__tests__/data/${module}s.${operation}.output.json`;
+      const resultFile = Bun.file(resultPath);
+      if (await resultFile.exists()) {
+        // const result = await import(resultPath.replace("./src", ".."))
+        const result = await resultFile.json();
+        await Bun.write(`./docs/api/results/${module}s.${operation}.json`, JSON.stringify(result));
+      } else {
+        logger.warn(`No result found for ${operation} ${module}`);
+      }
+    }
+  }
+
+  await $`bun run prettier ./docs/api/results --write `;
+}
+
 async function generate() {
   const { enabledRPCMethods } = await import("../modules/enabledRPCMethods");
   // generate json schema for types
@@ -74,6 +93,9 @@ async function generate() {
 
   // generate examples
   await generateExamples(enabledRPCMethods);
+
+  // generate results
+  await generateResults(enabledRPCMethods);
 }
 
 export const documentationCliMethods = {
