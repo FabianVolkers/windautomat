@@ -24,7 +24,8 @@
     "pino-pretty": "^11.0.0",
     "prettier": "^3.2.5",
     "prettier-plugin-embed": "^0.4.15",
-    "prettier-plugin-sql": "^0.18.0"
+    "prettier-plugin-sql": "^0.18.0",
+    "zod-to-json-schema": "^3.23.0"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"
