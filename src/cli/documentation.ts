@@ -31,7 +31,7 @@ async function generateJsonSchema(enabledMethods: any) {
       const schemaFile = Bun.file(schemaFilePath);
 
       if (await schemaFile.exists()) {
-        const schema = (await import(`../modules/${module}s/${schemaModule}`))[schemaName];
+        const schema = (await import(schemaFilePath.replace("./src", "..")))[schemaName];
         if (schema) schemas[schemaName] = schema;
       } else {
         logger.warn(`No schema found at ${schemaFilePath} for ${operation} ${module}`);
