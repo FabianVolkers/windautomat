@@ -1,0 +1,11 @@
+{
+  "jsonrpc": "2.0",
+  "method": "createApplication",
+  "params": {
+    "name": "tactical-rmm",
+    "version_available": "v0.18.3",
+    "config_table": "config_tactical_rmm",
+    "module_name": "tacticalRmm"
+  },
+  "id": 17
+}
