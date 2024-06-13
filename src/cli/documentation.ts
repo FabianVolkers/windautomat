@@ -1,5 +1,6 @@
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { logger } from "../logger";
+import { $ } from "bun";
 
 function parseMethodName(methodName: string) {
   const methodRegex = /(create|get|update|delete)([A-Z][a-zA-Z]+)/;
@@ -44,7 +45,21 @@ async function generateJsonSchema(enabledMethods: any) {
 
 async function generateExamples(enabledMethods: any) {
   for (const methodName in enabledMethods) {
+    const [operation, module] = parseMethodName(methodName);
+    if (operation && module) {
+      const examplePath = `./src/modules/${module}s/__tests__/data/${module}s.${operation}.input.json`;
+      const exampleFile = Bun.file(examplePath);
+      if (await exampleFile.exists()) {
+        // const example = await import(examplePath.replace("./src", ".."))
+        const example = await exampleFile.json();
+        await Bun.write(`./docs/api/examples/${module}s.${operation}.json`, JSON.stringify(example));
+      } else {
+        logger.warn(`No example found for ${operation} ${module}`);
+      }
+    }
   }
+
+  await $`bun run prettier ./docs/api/examples --write `;
 }
 
 async function generate() {
