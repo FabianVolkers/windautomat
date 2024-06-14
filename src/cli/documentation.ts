@@ -103,12 +103,12 @@ async function generate() {
       const result = await generateResult(operation, module);
 
       if (currentModule !== module) {
-        tableOfContents += `- [${module}](#${module})\n`;
+        tableOfContents += `- [${module}](#${module.toLowerCase()})\n`;
         modulesMarkdown += `## ${module}\n\n`;
         currentModule = module;
       }
 
-      tableOfContents += `    - [${methodName}](#${methodName})\n`;
+      tableOfContents += `    - [${methodName}](#${methodName.toLowerCase()})\n`;
 
       modulesMarkdown += `### ${methodName}
 
