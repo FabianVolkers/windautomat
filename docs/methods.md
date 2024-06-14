@@ -9,38 +9,38 @@ POST https://windautomat.windreserve.de/json-rpc
 ## Contents
 
 -   [application](#application)
-    -   [createApplication](#createApplication)
-    -   [deleteApplication](#deleteApplication)
-    -   [getApplication](#getApplication)
+    -   [createApplication](#createapplication)
+    -   [deleteApplication](#deleteapplication)
+    -   [getApplication](#getapplication)
 -   [applications](#applications)
-    -   [getApplications](#getApplications)
+    -   [getApplications](#getapplications)
 -   [application](#application)
-    -   [updateApplication](#updateApplication)
+    -   [updateApplication](#updateapplication)
 -   [config](#config)
-    -   [getConfig](#getConfig)
-    -   [createConfig](#createConfig)
+    -   [getConfig](#getconfig)
+    -   [createConfig](#createconfig)
 -   [password](#password)
-    -   [updatePassword](#updatePassword)
--   [operatingSystem](#operatingSystem)
-    -   [createOperatingSystem](#createOperatingSystem)
-    -   [deleteOperatingSystem](#deleteOperatingSystem)
-    -   [getOperatingSystem](#getOperatingSystem)
--   [operatingSystems](#operatingSystems)
-    -   [getOperatingSystems](#getOperatingSystems)
--   [operatingSystem](#operatingSystem)
-    -   [updateOperatingSystem](#updateOperatingSystem)
+    -   [updatePassword](#updatepassword)
+-   [operatingSystem](#operatingsystem)
+    -   [createOperatingSystem](#createoperatingsystem)
+    -   [deleteOperatingSystem](#deleteoperatingsystem)
+    -   [getOperatingSystem](#getoperatingsystem)
+-   [operatingSystems](#operatingsystems)
+    -   [getOperatingSystems](#getoperatingsystems)
+-   [operatingSystem](#operatingsystem)
+    -   [updateOperatingSystem](#updateoperatingsystem)
 -   [machines](#machines)
-    -   [getMachines](#getMachines)
+    -   [getMachines](#getmachines)
 -   [deployment](#deployment)
-    -   [createDeployment](#createDeployment)
-    -   [deleteDeployment](#deleteDeployment)
-    -   [getDeployment](#getDeployment)
+    -   [createDeployment](#createdeployment)
+    -   [deleteDeployment](#deletedeployment)
+    -   [getDeployment](#getdeployment)
 -   [deployments](#deployments)
-    -   [getDeployments](#getDeployments)
+    -   [getDeployments](#getdeployments)
 -   [deployment](#deployment)
-    -   [updateDeployment](#updateDeployment)
+    -   [updateDeployment](#updatedeployment)
 -   [tasks](#tasks)
-    -   [getTasks](#getTasks)
+    -   [getTasks](#gettasks)
 
 ## application
 
@@ -461,10 +461,7 @@ undefined
                 },
                 "auto_update": { "type": "boolean", "default": false },
                 "machine_id": { "type": "string", "format": "uuid" },
-                "application_update_available": {
-                    "type": "boolean",
-                    "default": false
-                }
+                "application_update_available": { "type": "boolean", "default": false }
             },
             "required": ["application_id", "version_installed", "machine_id"],
             "additionalProperties": false
@@ -569,10 +566,7 @@ undefined
                 },
                 "auto_update": { "type": "boolean", "default": false },
                 "machine_id": { "type": "string", "format": "uuid" },
-                "application_update_available": {
-                    "type": "boolean",
-                    "default": false
-                }
+                "application_update_available": { "type": "boolean", "default": false }
             },
             "required": ["id"],
             "additionalProperties": false

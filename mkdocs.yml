@@ -6,7 +6,7 @@ nav:
   - Home: "index.md"
   - Architecture: "architecture.md"
   - Security: "security.md"
-  - API Reference: "api/methods.md"
+  - API Reference: "methods.md"
 theme:
   name: null
   custom_dir: "docs/theme/"
