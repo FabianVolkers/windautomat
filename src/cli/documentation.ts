@@ -187,10 +187,7 @@ async function generateParamJsonSchema(operation: string, module: string) {
 
   if (schema) {
     const jsonSchema = zodToJsonSchema(schema, schemaName);
-    const formattedSchema = await prettier.format(JSON.stringify(jsonSchema), {
-      config: "./.prettierrc.json",
-      parser: "json"
-    });
+    const formattedSchema = await formatJson(jsonSchema);
     return formattedSchema;
   } else {
     logger.warn(`No schema found for ${operation} ${module} at ${schemaFilePath}`);
