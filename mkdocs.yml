@@ -2,6 +2,9 @@ site_name: WindAutomat Docs
 site_url: https://docs.windautomat.windreserve.de
 repo_url: https://github.com/WindReserve/windautomat
 edit_uri: edit/main/docs/
-# theme:
-#   name: null
-#   custom_dir: 'docs_theme/'
+nav:
+  - Home: "index.md"
+  - Reference: "api/methods.md"
+theme:
+  name: null
+  custom_dir: "docs/theme/"
