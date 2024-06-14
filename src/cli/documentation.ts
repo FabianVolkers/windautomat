@@ -194,6 +194,19 @@ async function generateParamJsonSchema(operation: string, module: string) {
   }
 }
 
+async function generateExample(operation: string, module: string) {
+  const examplePath = `./src/modules/${module}s/__tests__/data/${module}s.${operation}.input.json`;
+  const exampleFile = Bun.file(examplePath);
+  if (await exampleFile.exists()) {
+    // const example = await import(examplePath.replace("./src", ".."))
+    const example = await exampleFile.json();
+    const formattedExample = await formatJson(example);
+    return formattedExample;
+  } else {
+    logger.warn(`No example found for ${operation} ${module}`);
+  }
+}
+
 async function generateResult(operation: string, module: string) {
   const resultPath = `./src/modules/${module}s/__tests__/data/${module}s.${operation}.output.json`;
   const resultFile = Bun.file(resultPath);
@@ -219,6 +232,7 @@ async function generate() {
     const [operation, module] = parseMethodName(methodName);
     if (operation && module) {
       const paramSchema = await generateParamJsonSchema(operation, module);
+      const example = await generateExample(operation, module);
       const result = await generateResult(operation, module);
     }
   }
