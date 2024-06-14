@@ -10,97 +10,37 @@ POST https://windautomat.windreserve.de/json-rpc
 
 - [application](#application)
   - [createApplication](#createApplication)
-    - [DTO Schema](#dto-schema)
-    - [Example](#example)
-    - [Result](#result)
   - [deleteApplication](#deleteApplication)
-    - [DTO Schema](#dto-schema-1)
-    - [Example](#example-1)
-    - [Result](#result-1)
   - [getApplication](#getApplication)
-    - [DTO Schema](#dto-schema-2)
-    - [Example](#example-2)
-    - [Result](#result-2)
 - [applications](#applications)
   - [getApplications](#getApplications)
-    - [DTO Schema](#dto-schema-3)
-    - [Example](#example-3)
-    - [Result](#result-3)
 - [application](#application)
   - [updateApplication](#updateApplication)
-    - [DTO Schema](#dto-schema-4)
-    - [Example](#example-4)
-    - [Result](#result-4)
 - [config](#config)
   - [getConfig](#getConfig)
-    - [DTO Schema](#dto-schema-5)
-    - [Example](#example-5)
-    - [Result](#result-5)
   - [createConfig](#createConfig)
-    - [DTO Schema](#dto-schema-6)
-    - [Example](#example-6)
-    - [Result](#result-6)
 - [password](#password)
   - [updatePassword](#updatePassword)
-    - [DTO Schema](#dto-schema-7)
-    - [Example](#example-7)
-    - [Result](#result-7)
 - [operatingSystem](#operatingSystem)
   - [createOperatingSystem](#createOperatingSystem)
-    - [DTO Schema](#dto-schema-8)
-    - [Example](#example-8)
-    - [Result](#result-8)
   - [deleteOperatingSystem](#deleteOperatingSystem)
-    - [DTO Schema](#dto-schema-9)
-    - [Example](#example-9)
-    - [Result](#result-9)
   - [getOperatingSystem](#getOperatingSystem)
-    - [DTO Schema](#dto-schema-10)
-    - [Example](#example-10)
-    - [Result](#result-10)
 - [operatingSystems](#operatingSystems)
   - [getOperatingSystems](#getOperatingSystems)
-    - [DTO Schema](#dto-schema-11)
-    - [Example](#example-11)
-    - [Result](#result-11)
 - [operatingSystem](#operatingSystem)
   - [updateOperatingSystem](#updateOperatingSystem)
-    - [DTO Schema](#dto-schema-12)
-    - [Example](#example-12)
-    - [Result](#result-12)
 - [machines](#machines)
   - [getMachines](#getMachines)
-    - [DTO Schema](#dto-schema-13)
-    - [Example](#example-13)
-    - [Result](#result-13)
 - [deployment](#deployment)
   - [createDeployment](#createDeployment)
-    - [DTO Schema](#dto-schema-14)
-    - [Example](#example-14)
-    - [Result](#result-14)
   - [deleteDeployment](#deleteDeployment)
-    - [DTO Schema](#dto-schema-15)
-    - [Example](#example-15)
-    - [Result](#result-15)
   - [getDeployment](#getDeployment)
-    - [DTO Schema](#dto-schema-16)
-    - [Example](#example-16)
-    - [Result](#result-16)
 - [deployments](#deployments)
   - [getDeployments](#getDeployments)
-    - [DTO Schema](#dto-schema-17)
-    - [Example](#example-17)
-    - [Result](#result-17)
 - [deployment](#deployment)
   - [updateDeployment](#updateDeployment)
-    - [DTO Schema](#dto-schema-18)
-    - [Example](#example-18)
-    - [Result](#result-18)
 - [tasks](#tasks)
   - [getTasks](#getTasks)
-    - [DTO Schema](#dto-schema-19)
-    - [Example](#example-19)
-    - [Result](#result-19)
 
 ## application
 
@@ -521,7 +461,10 @@ undefined
         },
         "auto_update": { "type": "boolean", "default": false },
         "machine_id": { "type": "string", "format": "uuid" },
-        "application_update_available": { "type": "boolean", "default": false }
+        "application_update_available": {
+          "type": "boolean",
+          "default": false
+        }
       },
       "required": ["application_id", "version_installed", "machine_id"],
       "additionalProperties": false
@@ -626,7 +569,10 @@ undefined
         },
         "auto_update": { "type": "boolean", "default": false },
         "machine_id": { "type": "string", "format": "uuid" },
-        "application_update_available": { "type": "boolean", "default": false }
+        "application_update_available": {
+          "type": "boolean",
+          "default": false
+        }
       },
       "required": ["id"],
       "additionalProperties": false

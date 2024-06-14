@@ -107,7 +107,8 @@ POST https://windautomat.windreserve.de/json-rpc
     const [operation, module] = parseMethodName(methodName);
     if (operation && module) {
       if (currentModule !== module) {
-        tableOfContents += `- [${module}](#${module})\n`;
+        tableOfContents += `- [${module}](#${module})
+`;
         modulesMarkdown += `## ${module}\n\n`;
         currentModule = module;
       }
@@ -125,10 +126,7 @@ POST https://windautomat.windreserve.de/json-rpc
       let resultJson;
       if (await resultFile.exists()) resultJson = await resultFile.text();
 
-      tableOfContents += `\t- [${methodName}](#${methodName})
-\t\t- [DTO Schema](#dto-schema${n ? `-${n}` : ""})
-\t\t- [Example](#example${n ? `-${n}` : ""})
-\t\t- [Result](#result${n ? `-${n}` : ""})
+      tableOfContents += `    - [${methodName}](#${methodName})
 `;
 
       modulesMarkdown += `### ${methodName}
@@ -160,7 +158,7 @@ ${resultJson}
 
   await Bun.write("./docs/api/methods.md", markdown);
 
-  await $`bun run prettier ./docs/api/methods.md --write`;
+  await $`bun run prettier ./docs/api/methods.md --tab-width 4 --write`;
 }
 
 async function generate() {
