@@ -17,6 +17,14 @@ function parseMethodName(methodName: string) {
   return [];
 }
 
+async function formatJson(jsonObject: any) {
+  const formattedJson = await prettier.format(JSON.stringify(jsonObject), {
+    config: "./.prettierrc.json",
+    parser: "json"
+  });
+  return formattedJson;
+}
+
 async function generateJsonSchemas(enabledMethods: any) {
   const schemas: { [index: string]: any } = {};
 
@@ -189,6 +197,19 @@ async function generateParamJsonSchema(operation: string, module: string) {
   }
 }
 
+async function generateResult(operation: string, module: string) {
+  const resultPath = `./src/modules/${module}s/__tests__/data/${module}s.${operation}.output.json`;
+  const resultFile = Bun.file(resultPath);
+  if (await resultFile.exists()) {
+    // const result = await import(resultPath.replace("./src", ".."))
+    const result = await resultFile.json();
+    const formattedResult = await formatJson(result);
+    return formattedResult;
+  } else {
+    logger.warn(`No result found for ${operation} ${module}`);
+  }
+}
+
 async function generate() {
   const { enabledRPCMethods } = await import("../modules/enabledRPCMethods");
 
@@ -201,6 +222,7 @@ async function generate() {
     const [operation, module] = parseMethodName(methodName);
     if (operation && module) {
       const paramSchema = await generateParamJsonSchema(operation, module);
+      const result = await generateResult(operation, module);
     }
   }
 
