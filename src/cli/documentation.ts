@@ -220,6 +220,18 @@ async function generateResult(operation: string, module: string) {
   }
 }
 
+const baseMarkdown = `# JSON-RPC Methods
+
+All JSON-RPC methods are available at the following endpoint.
+
+\`\`\`
+POST https://windautomat.windreserve.de/json-rpc
+\`\`\`
+
+## Contents
+
+`;
+
 async function generate() {
   const { enabledRPCMethods } = await import("../modules/enabledRPCMethods");
 
@@ -234,9 +246,44 @@ async function generate() {
       const paramSchema = await generateParamJsonSchema(operation, module);
       const example = await generateExample(operation, module);
       const result = await generateResult(operation, module);
+
+      if (currentModule !== module) {
+        tableOfContents += `- [${module}](#${module})\n`;
+        modulesMarkdown += `## ${module}\n\n`;
+        currentModule = module;
+      }
+
+      tableOfContents += `    - [${methodName}](#${methodName})\n`;
+
+      modulesMarkdown += `### ${methodName}
+
+#### DTO Schema
+
+\`\`\`json
+${paramSchema}
+\`\`\`
+
+#### Example
+
+\`\`\`json
+${example}
+\`\`\`
+
+#### Results
+
+\`\`\`json
+${result}
+\`\`\`
+
+`;
     }
   }
 
+  const markdown = `${baseMarkdown}${tableOfContents}${modulesMarkdown}`;
+
+  await Bun.write("./docs/methods.md", markdown);
+
+  await $`bun run prettier ./docs/methods.md --tab-width 4 --write`;
   return;
   // generate json schema for types
   await generateJsonSchemas(enabledRPCMethods);
