@@ -1,24 +1,18 @@
 <!doctype html>
 <html>
   <head>
-    <title>
-      {% if page.title %}{{ page.title }} - {% endif %}{{ config.site_name }}
-    </title>
+    <title>{% if page.title %}{{ page.title }} - {% endif %}{{ config.site_name }}</title>
     {%- for path in config.extra_css %}
     <link href="{{ path | url }}" rel="stylesheet" />
     {%- endfor %}
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/default.min.css"
-    />
+    <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/default.min.css" />
     <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <style>
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-          "Segoe UI Symbol";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+          "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
       }
 
       li.current {
@@ -86,15 +80,10 @@
       {% endif %} {{ page.content }}
 
       <div class="read-next">
-        <a href="{{ page.previous_page.abs_url}}"
-          >Previous: {{ page.previous_page.title}}</a
-        >
-        <a href="{{ page.next_page.abs_url}}"
-          >Next: {{ page.next_page.title}}</a
-        >
+        <a href="{{ page.previous_page.abs_url}}">Previous: {{ page.previous_page.title}}</a>
+        <a href="{{ page.next_page.abs_url}}">Next: {{ page.next_page.title}}</a>
       </div>
-      {%- for script in config.extra_javascript %} {{ script | script_tag }} {%-
-      endfor %}
+      {%- for script in config.extra_javascript %} {{ script | script_tag }} {%- endfor %}
     </main>
 
     <script>
