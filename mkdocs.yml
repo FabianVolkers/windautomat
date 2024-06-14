@@ -4,6 +4,7 @@ repo_url: https://github.com/WindReserve/windautomat
 edit_uri: edit/main/docs/
 nav:
   - Home: "index.md"
+  - Architecture: "architecture.md"
   - Reference: "api/methods.md"
 theme:
   name: null
