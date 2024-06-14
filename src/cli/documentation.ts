@@ -75,6 +75,35 @@ async function generateResult(operation: string, module: string) {
   }
 }
 
+function generateMethodMarkdown(
+  methodName?: string,
+  paramSchema?: string,
+  example?: string,
+  result?: string
+) {
+  return `### ${methodName}
+
+  #### DTO Schema
+  
+  \`\`\`json
+  ${paramSchema}
+  \`\`\`
+  
+  #### Example
+  
+  \`\`\`json
+  ${example}
+  \`\`\`
+  
+  #### Results
+  
+  \`\`\`json
+  ${result}
+  \`\`\`
+  
+  `;
+}
+
 const baseMarkdown = `# JSON-RPC Methods
 
 All JSON-RPC methods are available at the following endpoint.
@@ -110,27 +139,7 @@ async function generate() {
 
       tableOfContents += `    - [${methodName}](#${methodName.toLowerCase()})\n`;
 
-      modulesMarkdown += `### ${methodName}
-
-#### DTO Schema
-
-\`\`\`json
-${paramSchema}
-\`\`\`
-
-#### Example
-
-\`\`\`json
-${example}
-\`\`\`
-
-#### Results
-
-\`\`\`json
-${result}
-\`\`\`
-
-`;
+      modulesMarkdown += generateMethodMarkdown(methodName, paramSchema, example, result);
     }
   }
 
