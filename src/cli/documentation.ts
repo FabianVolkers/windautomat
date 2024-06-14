@@ -1,6 +1,7 @@
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { logger } from "../logger";
 import { $ } from "bun";
+import * as prettier from "prettier";
 
 function parseMethodName(methodName: string) {
   const methodRegex = /(create|get|update|delete)([A-Z][a-zA-Z]+)/;
@@ -16,7 +17,7 @@ function parseMethodName(methodName: string) {
   return [];
 }
 
-async function generateJsonSchema(enabledMethods: any) {
+async function generateJsonSchemas(enabledMethods: any) {
   const schemas: { [index: string]: any } = {};
 
   for (const methodName in enabledMethods) {
@@ -161,10 +162,51 @@ ${resultJson}
   await $`bun run prettier ./docs/api/methods.md --tab-width 4 --write`;
 }
 
+async function generateParamJsonSchema(operation: string, module: string) {
+  let schema;
+  const schemaName = `${module}${operation.charAt(0).toUpperCase() + operation.slice(1)}DTOSchema`;
+
+  const schemaModule = `${module}s.schema`;
+
+  const schemaFilePath = `./src/modules/${module}s/${schemaModule}.ts`;
+  const schemaFile = Bun.file(schemaFilePath);
+
+  if (await schemaFile.exists()) {
+    schema = (await import(schemaFilePath.replace("./src", "..")))[schemaName];
+  } else {
+    logger.warn(`No schema found for ${operation} ${module} at ${schemaFilePath}`);
+  }
+
+  if (schema) {
+    const jsonSchema = zodToJsonSchema(schema, schemaName);
+    const formattedSchema = await prettier.format(JSON.stringify(jsonSchema), {
+      config: "./.prettierrc.json",
+      parser: "json"
+    });
+    return formattedSchema;
+  } else {
+    logger.warn(`No schema found for ${operation} ${module} at ${schemaFilePath}`);
+  }
+}
+
 async function generate() {
   const { enabledRPCMethods } = await import("../modules/enabledRPCMethods");
+
+  let tableOfContents = "";
+  let modulesMarkdown = "";
+  let currentModule = "";
+  let n = 0;
+
+  for (const methodName in enabledRPCMethods) {
+    const [operation, module] = parseMethodName(methodName);
+    if (operation && module) {
+      const paramSchema = await generateParamJsonSchema(operation, module);
+    }
+  }
+
+  return;
   // generate json schema for types
-  await generateJsonSchema(enabledRPCMethods);
+  await generateJsonSchemas(enabledRPCMethods);
 
   // generate examples
   await generateExamples(enabledRPCMethods);
