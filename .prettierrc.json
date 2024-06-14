@@ -8,5 +8,13 @@
   "importOrderSortSpecifiers": true,
   "language": "postgresql",
   "keywordCase": "upper",
-  "embeddedSqlTags": ["sql"]
+  "embeddedSqlTags": ["sql"],
+  "overrides": [
+    {
+      "files": "**/*.md",
+      "options": {
+        "tabWidth": 4
+      }
+    }
+  ]
 }

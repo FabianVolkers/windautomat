@@ -33,8 +33,8 @@ https://pve.proxmox.com/pve-docs/api-viewer/index.html#/nodes/{node}/qemu/{vmid}
 
 ## Proxmox Permissions
 
-- Create user windautomat@pve using the Proxmox VE Authentication server
-- Create API token
-  > Disable privilege separation
-- Add user permissions
-  - VM Audit on /vms
+-   Create user windautomat@pve using the Proxmox VE Authentication server
+-   Create API token
+    > Disable privilege separation
+-   Add user permissions
+    -   VM Audit on /vms
