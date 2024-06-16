@@ -77,7 +77,26 @@
           {% endif %} {% endfor %}
         </ul>
       </nav>
-      {% endif %} {{ page.content }}
+      {% endif %} {{ page.content }} {%- block repo %} {%- if page and page.edit_url %}
+      <a href="{{ page.edit_url }}" class="nav-link">
+        {%- if config.repo_name == 'GitHub' -%}
+        <i class="fa-brands fa-github"></i> {% trans repo_name=config.repo_name %}Edit on {{ repo_name }}{%
+        endtrans %} {%- elif config.repo_name == 'Bitbucket' -%} <i class="fa-brands fa-bitbucket"></i> {%
+        trans repo_name=config.repo_name %}Edit on {{ repo_name }}{% endtrans %} {%- elif config.repo_name ==
+        'GitLab' -%} <i class="fa-brands fa-gitlab"></i> {% trans repo_name=config.repo_name %}Edit on {{
+        repo_name }}{% endtrans %} {%- elif config.repo_name -%} {% trans repo_name=config.repo_name%}Edit on
+        {{ repo_name }}{% endtrans %} {% else %} {% trans repo_name=config.repo_name%}Edit{% endtrans %} {%-
+        endif -%}
+      </a>
+      {%- elif config.repo_url %}
+      <a href="{{ config.repo_url }}" class="nav-link">
+        {%- if config.repo_name == 'GitHub' -%}
+        <i class="fa-brands fa-github"></i> {{ config.repo_name }} {%- elif config.repo_name == 'Bitbucket'
+        -%} <i class="fa-brands fa-bitbucket"></i> {{ config.repo_name }} {%- elif config.repo_name ==
+        'GitLab' -%} <i class="fa-brands fa-gitlab"></i> {{ config.repo_name }} {%- else -%} {{
+        config.repo_name }} {%- endif -%}
+      </a>
+      {%- endif %} {%- endblock %}
 
       <div class="read-next">
         <a href="{{ page.previous_page.abs_url}}">Previous: {{ page.previous_page.title}}</a>
