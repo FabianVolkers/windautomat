@@ -9,3 +9,7 @@
 # WindAutomat
 
 ![server-room-housekeeper](./img/server-room-housekeeper-small.png)
+
+```text
+Insert general description
+```
