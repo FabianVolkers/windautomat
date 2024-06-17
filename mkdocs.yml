@@ -4,10 +4,13 @@ repo_url: https://github.com/WindReserve/windautomat
 edit_uri: edit/main/docs/
 nav:
   - Home: "index.md"
-  - Architecture: "architecture.md"
-  - Tasks: "tasks.md"
-  - Security: "security.md"
-  - API Reference: "methods.md"
+  - Architecture:
+      - Overview: "architecture/overview.md"
+      - Tasks: "architecture/tasks.md"
+      - Security: "architecture/security.md"
+  - Usage:
+      - API Reference: "usage/methods.md"
+      - CLI: "usage/cli.md"
 theme:
   name: null
   custom_dir: "docs/theme/"
