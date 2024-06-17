@@ -9,6 +9,7 @@ nav:
       - Tasks: "architecture/tasks.md"
       - Security: "architecture/security.md"
   - Usage:
+      - General: "usage/general.md"
       - API Reference: "usage/methods.md"
       - CLI: "usage/cli.md"
 theme:
