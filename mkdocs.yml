@@ -12,7 +12,6 @@ nav:
       - Overview: "architecture/overview.md"
       - Tasks: "architecture/tasks.md"
       - Security: "architecture/security.md"
-
-theme:
-  name: null
-  custom_dir: "docs/theme/"
+# theme:
+#   name: null
+#   custom_dir: "docs/theme/"
