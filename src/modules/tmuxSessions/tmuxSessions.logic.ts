@@ -42,7 +42,10 @@ export async function createTmuxSession(params: { machineId: string }, services 
 
   const machine = await getMachine(machineId);
 
-  const res = await sendSshCommand(machine, `tmux new-session -d -s ${tmuxSession.id}`);
+  const res = await sendSshCommand(
+    machine,
+    `tmux new-session -d -s ${tmuxSession.id} \; pipe-pane 'cat > /var/windautomat/${tmuxSession.id}'`
+  );
 
   if (res && (res as ShellOutput).exitCode === 0) {
     logger.debug(`Created new tmux session ${tmuxSession.id} on ${machine.id}`);
