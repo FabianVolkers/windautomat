@@ -114,3 +114,12 @@ export async function checkIfTmuxSessionExists(
     return true;
   }
 }
+
+export async function getTmuxSessionLog(params: { tmuxSessionId: string }, services = { sendSshCommand }) {
+  const tmuxSession = await getTmuxSession(params);
+  const machine = await getMachine(tmuxSession.machine_id);
+  sendSshCommand(
+    machine,
+    `'cat > /var/windautomat/sessions_log/${tmuxSession.id}}' < /var/windautomat/${tmuxSession.id}`
+  );
+}
