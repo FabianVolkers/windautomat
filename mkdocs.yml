@@ -1,12 +1,17 @@
-site_name: WindAutomat Docs
-site_url: https://docs.windautomat.windreserve.de
+site_name: WindAutomat
+site_url: https://windreserve.github.io/windautomat/
 repo_url: https://github.com/WindReserve/windautomat
 edit_uri: edit/main/docs/
 nav:
   - Home: "index.md"
-  - Architecture: "architecture.md"
-  - Security: "security.md"
-  - API Reference: "methods.md"
-theme:
-  name: null
-  custom_dir: "docs/theme/"
+  - Usage:
+      - General: "usage/general.md"
+      - API Reference: "usage/methods.md"
+      - CLI: "usage/cli.md"
+  - Architecture:
+      - Overview: "architecture/overview.md"
+      - Tasks: "architecture/tasks.md"
+      - Security: "architecture/security.md"
+# theme:
+#   name: null
+#   custom_dir: "docs/theme/"
