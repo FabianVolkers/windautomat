@@ -65,7 +65,7 @@ export async function updateMachine(params: MachineUpdateDTO, services = { sql }
   const machineDTO = params;
 
   const [machine] = await sql<Machine[]>`
-    UPDATE windautomat.deployments
+    UPDATE windautomat.machines
     SET
       ${sql(machineDTO)}
     WHERE
