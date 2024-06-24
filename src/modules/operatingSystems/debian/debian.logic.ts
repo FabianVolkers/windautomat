@@ -40,13 +40,19 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
       const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
       if (res && res.exitCode > 0) {
-        callbacks.onError(taskId, stderr.toString());
+        callbacks.onError(taskId, (stderr as Buffer).toString());
         return;
       }
 
       if (stdout) {
         console.log(stdout.toString());
         const packages = parseSimulateUpgrade(stdout);
+
+        if (!packages) {
+          logger.error("Unable to parse upgradable packages");
+          callbacks.onError(taskId, "Unable to parse upgradable packages");
+          return;
+        }
 
         logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
 

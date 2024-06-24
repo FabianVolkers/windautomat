@@ -1,6 +1,32 @@
 export function parseSimulateUpgrade(stdout: Buffer) {
-  const packagesText = stdout.toString().replace("Listing...\n", "");
-  const packages = packagesText.split("\n");
+  // const packageUpgradeRegex = /^Inst (\S+) \[(\S+)\] \((\S+)/gm
+  const packageUpgradeRegex = /^Inst (\S+) \[(\S+)\] \((\S+).+repository:(\S+) \[(\S+)\]\)$/gm;
+  const packagesText = stdout.toString();
+
+  const regexMatches = packagesText.matchAll(packageUpgradeRegex);
+
+  const packages = [];
+
+  for (const match of regexMatches) {
+    const [, packageName, versionInstalled, versionAvailable, repo, arch] = match;
+    packages.push({
+      name: packageName,
+      versionAvailable,
+      versionInstalled,
+      repo,
+      arch
+    });
+  }
+
+  return packages;
+
+  // while(packageUpgradeRegex.test(packagesText)){
+  //   console.log(packageUpgradeRegex.lastIndex)
+
+  //   console.log(packagesText.charAt(packageUpgradeRegex.lastIndex))
+  // }
+
+  // const packages = packagesText.split("\n");
   const packObjs = packages
     .filter((value) => value !== "")
     .map((value) => {
@@ -16,6 +42,7 @@ export function parseSimulateUpgrade(stdout: Buffer) {
       };
     });
 
+  return;
   return packObjs;
 
   const nUpdates = packages.length;
