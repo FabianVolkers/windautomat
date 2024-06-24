@@ -121,14 +121,16 @@ export async function sendSshCommand(
     await createPrivateKeyFile(machine);
   }
 
-  try {
-    const response =
-      await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
-      ${timeout ? `timeout ${timeout}` : ""} ${Array.isArray(args) ? args.join(" ") : args}`.quiet();
+  const response =
+    await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
+    ${timeout ? `timeout ${timeout}` : ""} ${Array.isArray(args) ? args.join(" ") : args}`
+      .nothrow()
+      .quiet();
 
-    return response;
-  } catch (err: any) {
-    logger.error(err, `ssh command failed with exit code ${err.exitCode}`);
-    throw err;
-  }
+  return response;
+  // try {
+  // } catch (err: any) {
+  //   logger.error(err, `ssh command failed with exit code ${err.exitCode}`);
+  //   throw err;
+  // }
 }
