@@ -1,7 +1,7 @@
 import type { Server } from "bun";
 import { logger } from "../../logger";
 
-export const websocketUpgradeHandler = (req: Request, pathname: string, server?: Server) => {
+export const websocketUpgradeHandler = async (req: Request, pathname: string, server?: Server) => {
   if (!server) throw Error("Cannot handle websocket request without parameter server");
   const serverUpgrade = () => {
     const url = new URL(req.url);
