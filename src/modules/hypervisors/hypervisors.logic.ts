@@ -4,10 +4,12 @@ import type {
   Hypervisor,
   HypervisorCreateDTO,
   HypervisorDB,
+  HypervisorDeleteDTO,
+  HypervisorGetDTO,
   HypervisorUpdateDTO
 } from "./hypervisors.schema";
 
-export async function getHypervisor(params: { id: Hypervisor["id"] }, services = { getHypervisors }) {
+export async function getHypervisor(params: HypervisorGetDTO, services = { getHypervisors }) {
   const { getHypervisors } = services;
 
   const [hypervisor] = await getHypervisors(params);
@@ -62,4 +64,14 @@ export async function updateHypervisor(params: HypervisorUpdateDTO, services = {
   `;
 
   return hypervisor;
+}
+
+export async function deleteHypervisor(params: HypervisorDeleteDTO, services = { sql }) {
+  const { sql } = services;
+
+  await sql`
+    DELETE FROM windautomat.hypervisors
+    WHERE
+      id = ${params.id}
+  `;
 }

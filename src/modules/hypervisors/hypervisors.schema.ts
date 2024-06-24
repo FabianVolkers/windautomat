@@ -22,6 +22,11 @@ export const hypervisorSchema = abstractHypervisorSchema.merge(
   })
 );
 
+const hypervisorIdSchema = hypervisorSchema.pick({ id: true });
+type HypervisorId = z.infer<typeof hypervisorIdSchema>;
+export type HypervisorDeleteDTO = HypervisorId;
+export type HypervisorGetDTO = HypervisorId;
+
 export const hypervisorCreateDTOSchema = hypervisorSchemaDB.omit({ id: true });
 export type HypervisorCreateDTO = z.infer<typeof hypervisorCreateDTOSchema>;
 
