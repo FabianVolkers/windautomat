@@ -132,7 +132,7 @@ export const createBackup: ServiceModule<DebianParams, DebianServices>["createBa
           callbacks.onError(taskId, `PVE task ${taskUpId} failed with exitstatus ${res.exitstatus}`);
         }
       }
-    });
+    }, 5000);
   } else {
     throw new Error("debian.createBackup is not implemented for baremetal machines");
   }
