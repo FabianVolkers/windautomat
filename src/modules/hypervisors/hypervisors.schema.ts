@@ -25,5 +25,8 @@ export const hypervisorSchema = abstractHypervisorSchema.merge(
 export const hypervisorCreateDTOSchema = hypervisorSchemaDB.omit({ id: true });
 export type HypervisorCreateDTO = z.infer<typeof hypervisorCreateDTOSchema>;
 
+export const hypervisorUpdateDTOSchema = hypervisorSchemaDB.partial().required({ id: true });
+export type HypervisorUpdateDTO = z.infer<typeof hypervisorUpdateDTOSchema>;
+
 export type HypervisorDB = z.infer<typeof hypervisorSchemaDB>;
 export type Hypervisor = z.infer<typeof hypervisorSchema>;
