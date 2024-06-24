@@ -1,5 +1,6 @@
 import { logger } from "../../../logger";
 import { writeUpdatesAvailableGauge } from "../../../metrics";
+import { getHypervisor } from "../../hypervisors/hypervisors.logic";
 import { getMachine } from "../../machines/machines.logic";
 import type { CheckForUpdateCallbacks } from "../../tasks/tasks.callbacks";
 import type { Task } from "../../tasks/tasks.schema";
@@ -7,6 +8,8 @@ import type { ServiceModule, TaskCallbacks } from "../../types";
 import { parseSimulateUpgrade } from "./debian.helpers";
 import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
+import * as pveBackup from "../../../integrations/proxmox/backup";
+import { getTaskStatus } from "../../../integrations/proxmox/helpers";
 
 // const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
@@ -109,7 +112,31 @@ export const createBackup: ServiceModule<DebianParams, DebianServices>["createBa
   callbacks: TaskCallbacks,
   services = debianServices
 ) => {
-  throw new Error("debian.createBackup is not implemented");
+  const { machine } = params;
+
+  if (machine.vm_id && machine.hypervisor_id) {
+    // proxmox backup
+    const pve = await getHypervisor({ id: machine.hypervisor_id });
+
+    const [backupUUID, taskUpId] = await pveBackup.createBackup(machine.vm_id, pve);
+
+    // wait for pve task to finish
+    const timer = setInterval(async () => {
+      const res = await getTaskStatus(taskUpId, pve);
+      if (res.status === "stopped") {
+        clearInterval(timer);
+        logger.info(`PVE task ${taskUpId} completed with exitstatus ${res.exitstatus}`);
+        if (res.exitstatus === "OK") {
+          callbacks.onSuccess(taskId, { backupUUID });
+        } else {
+          callbacks.onError(taskId, `PVE task ${taskUpId} failed with exitstatus ${res.exitstatus}`);
+        }
+      }
+    });
+  } else {
+    throw new Error("debian.createBackup is not implemented for baremetal machines");
+  }
+
   return taskId;
 };
 
