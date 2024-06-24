@@ -2,9 +2,12 @@ import type { ServerWebSocket } from "bun";
 import { logger } from "../../logger";
 import { getPtyProcess } from "../../pty";
 import { getMachineForDeployment } from "../../modules/machines/machines.logic";
-import { sql } from "../../db/sql";
 import { createPrivateKeyFile, privateKeyFileName } from "../../helpers/ssh";
-import { getActiveTmuxSessionForMachine } from "../../modules/tmuxSessions/tmuxSessions.logic";
+import {
+  checkIfTmuxSessionExists,
+  createTmuxSession,
+  getActiveTmuxSessionForMachine
+} from "../../modules/tmuxSessions/tmuxSessions.logic";
 
 let ptyProcess: any;
 
@@ -17,7 +20,7 @@ async function open(ws: ServerWebSocket<{ deploymentId: string }>) {
 
   logger.debug(`Opened websocket for deployment ${deploymentId}`);
 
-  const machine = await getMachineForDeployment(deploymentId, { sql });
+  const machine = await getMachineForDeployment(deploymentId);
 
   if (!machine) {
     logger.warn(`No machine found for deployment ${deploymentId}`);
@@ -25,12 +28,23 @@ async function open(ws: ServerWebSocket<{ deploymentId: string }>) {
     return;
   }
 
-  const tmuxSession = await getActiveTmuxSessionForMachine({ machineId: machine.id });
+  let tmuxSession = await getActiveTmuxSessionForMachine({ machineId: machine.id });
   if (!tmuxSession) {
     logger.warn(`No tmux session available`);
     ws.close();
     return;
   }
+
+  if (!(await checkIfTmuxSessionExists({ tmuxSessionId: tmuxSession.id }))) {
+    logger.debug(`Machine ${machine.id} has no active tmux session, creating new session`);
+    tmuxSession = await createTmuxSession({ machineId: machine.id });
+  }
+
+  if (!tmuxSession) {
+    logger.error("No tmux session to connect to");
+    return;
+  }
+
   await createPrivateKeyFile(machine);
 
   logger.info(`Connecting web terminal to machine ${machine.id} at ${machine.fqdn}`);
