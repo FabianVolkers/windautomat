@@ -24,7 +24,7 @@ async function useEffect() {
   });
 }
 
-useEffect();
+await useEffect();
 
 export const DeploymentsWindow = (props: any) => {
   return (
@@ -35,8 +35,9 @@ export const DeploymentsWindow = (props: any) => {
           <TreeViewExpandable sectionName={k} sectionItems={v}/>
         ))} */}
           <TreeViewExpandable
-            sectionName="test"
-            sectionItems={[{ id: "124", name: "test-compiter", machine_fqdn: "hostname" }]}
+            sectionName="Baremetal"
+            // sectionItems={[{ id: "124", name: "test-compiter", machine_fqdn: "hostname" }]}
+            sectionItems={deploymentsByHypervisor.baremetal}
           />
           <li>
             <details open>

@@ -42,7 +42,14 @@ export async function createTmuxSession(params: { machineId: string }, services 
 
   const machine = await getMachine(machineId);
 
-  const res = await sendSshCommand(machine, `tmux new-session -d -s ${tmuxSession.id}`);
+  // ensure logs dir exists
+
+  await sendSshCommand(machine, `mkdir -p ~/sessions`);
+
+  const res = await sendSshCommand(
+    machine,
+    `tmux new-session -d -s ${tmuxSession.id} \\; pipe-pane 'cat > ~/sessions/${tmuxSession.id}.log'`
+  );
 
   if (res && (res as ShellOutput).exitCode === 0) {
     logger.debug(`Created new tmux session ${tmuxSession.id} on ${machine.id}`);
@@ -110,4 +117,13 @@ export async function checkIfTmuxSessionExists(
   } else {
     return true;
   }
+}
+
+export async function getTmuxSessionLog(params: { tmuxSessionId: string }, services = { sendSshCommand }) {
+  const tmuxSession = await getTmuxSession(params);
+  const machine = await getMachine(tmuxSession.machine_id);
+  sendSshCommand(
+    machine,
+    `'cat > /var/windautomat/sessions_log/${tmuxSession.id}}' < ~/sessions/${tmuxSession.id}.log`
+  );
 }

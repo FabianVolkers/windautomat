@@ -4,8 +4,7 @@ import { router } from "./router";
 import type { Machine } from "../modules/machines/machines.schema";
 import type { Server } from "bun";
 
-// import { metricsHandler } from "./handlers/metrics.handler";
-// import { writeHttpRequestTimer } from "../metrics";
+import { writeHttpRequestTimer } from "../metrics";
 
 let headers: [string, string][] = [];
 export let socketMachine: Machine;
@@ -22,13 +21,12 @@ export type Handler = (req: Request, pathname: string, server?: Server) => Promi
 export const startHttpServer = async (port: number = config.PORT) => {
   let serveOptions: any = {
     async fetch(req: Request, server: Server) {
+      const requestStartTime = Date.now();
       let response: Response | undefined;
       const [url, handler] = router(req);
 
       if (handler) {
         response = await handler(req, url.pathname, server);
-
-        // writeHttpRequestTimer(req, res, requestStartTime);
       } else {
         response = new Response("Page not found", { status: 404 });
       }
@@ -38,7 +36,7 @@ export const startHttpServer = async (port: number = config.PORT) => {
       headers.forEach(([name, value]) => response.headers.set(name, value));
 
       logger.info(`${response.status} ${req.method} ${url.pathname}`);
-      // writeHttpRequestTimer(req, res, requestStartTime);
+      writeHttpRequestTimer(req, response, requestStartTime);
       return response;
     },
     port: port

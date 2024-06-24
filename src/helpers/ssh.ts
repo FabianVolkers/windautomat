@@ -1,7 +1,11 @@
 import { $, type ShellOutput } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
-import { checkIfTmuxSessionExists, createTmuxSession } from "../modules/tmuxSessions/tmuxSessions.logic";
+import {
+  checkIfTmuxSessionExists,
+  createTmuxSession,
+  getActiveTmuxSessionForMachine
+} from "../modules/tmuxSessions/tmuxSessions.logic";
 import type { TmuxSession } from "../modules/tmuxSessions/tmuxSessions.schema";
 
 export function privateKeyFileName(machineId: string) {
@@ -50,8 +54,6 @@ export async function sendTmuxCommand(
 ) {
   let session: TmuxSession | undefined;
 
-  let needsNewSession = false;
-
   // TODO: check if tmuxSession exists on host
   if (tmuxSessionId) {
     if (await checkIfTmuxSessionExists({ tmuxSessionId })) {
@@ -63,11 +65,12 @@ export async function sendTmuxCommand(
       };
     } else {
       logger.info("Passed tmux session does not exist");
-      needsNewSession = true;
     }
+  } else {
+    session = await getActiveTmuxSessionForMachine({ machineId: machine.id });
   }
 
-  if (!tmuxSessionId || needsNewSession) {
+  if (!session) {
     logger.debug(`Creating new tmux session`);
     session = await createTmuxSession({ machineId: machine.id });
   }
@@ -121,14 +124,16 @@ export async function sendSshCommand(
     await createPrivateKeyFile(machine);
   }
 
-  try {
-    const response =
-      await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
-      ${timeout ? `timeout ${timeout}` : ""} ${Array.isArray(args) ? args.join(" ") : args}`.quiet();
+  const response =
+    await $`ssh -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn} \
+    ${timeout ? `timeout ${timeout}` : ""} ${Array.isArray(args) ? args.join(" ") : args}`
+      .nothrow()
+      .quiet();
 
-    return response;
-  } catch (err: any) {
-    logger.error(err, `ssh command failed with exit code ${err.exitCode}`);
-    throw err;
-  }
+  return response;
+  // try {
+  // } catch (err: any) {
+  //   logger.error(err, `ssh command failed with exit code ${err.exitCode}`);
+  //   throw err;
+  // }
 }

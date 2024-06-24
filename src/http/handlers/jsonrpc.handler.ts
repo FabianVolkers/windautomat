@@ -3,7 +3,7 @@ import type { JSONRPCRequest } from "json-rpc-2.0";
 import type { Handler } from "..";
 import { sql } from "../../db/sql";
 // import { makeId } from "../../utils";
-// import { writeJsonRPCRequestTimer } from "../../metrics";
+import { writeJsonRPCRequestTimer } from "../../metrics";
 import { logger } from "../../logger";
 import { modules } from "../../modules";
 // import { getUserForReq } from "../../auth";
@@ -36,7 +36,7 @@ export const jsonRPCHandler: Handler = async (req: Request) => {
 
   const res = new Response(JSON.stringify(jsonRPCResponse), { status: jsonRPCResponse ? 200 : 204 });
 
-  // writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime)
+  writeJsonRPCRequestTimer(jsonRPCRequest, jsonRPCResponse, requestStartTime);
 
   logger.info(`${res.status} ${req.method} ${req.url} ${jsonRPCRequest.id} ${jsonRPCRequest.method}`);
 

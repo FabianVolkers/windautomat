@@ -96,6 +96,6 @@ For the windautomat to access and control a machine, some steps are required in 
     3.  - others
 
     ```
-    windautomat ALL=(ALL) NOPASSWD:/usr/bin/apt-get update, /usr/bin/apt-get upgrade -y
+    windautomat ALL=(ALL) NOPASSWD:/usr/bin/apt-get update, /usr/bin/apt-get upgrade -y, /usr/bin/apt-get --simulate upgrade
     Defaults verifypw = any
     ```
