@@ -5,18 +5,18 @@ const { values, positionals } = parseArgs({
   args: Bun.argv,
   options: {
     user: {
-      type: "string",
+      type: "string"
     },
     target: {
-      type: "string",
+      type: "string"
     },
     version: {
       type: "string",
-      default: "latest",
-    },
+      default: "latest"
+    }
   },
   strict: true,
-  allowPositionals: true,
+  allowPositionals: true
 });
 
 const githubToken = Bun.env.GITHUB_TOKEN;
@@ -33,16 +33,13 @@ const sshCommand = `ssh ${user}@${target}`;
 
 async function main() {
   if (version === "latest") {
-    const res = await fetch(
-      "https://api.github.com/repos/FabianVolkers/windautomat/releases/latest",
-      {
-        headers: {
-          Accept: "application/vnd.github+json",
-          Authorization: `Bearer ${githubToken}`,
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-      },
-    );
+    const res = await fetch("https://api.github.com/repos/FabianVolkers/windautomat/releases/latest", {
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${githubToken}`,
+        "X-GitHub-Api-Version": "2022-11-28"
+      }
+    });
 
     const data: any = await res.json();
 

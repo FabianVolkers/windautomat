@@ -499,3 +499,7 @@ windautomat-darwin-arm64*
 windautomat-darwin-x64*
 windautomat-linux-arm64*
 windautomat-linux-x64*
+
+docs/api/schemas/*
+docs/api/examples/*
+docs/api/results/*
