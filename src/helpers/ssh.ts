@@ -1,7 +1,11 @@
 import { $, type ShellOutput } from "bun";
 import type { Machine } from "../modules/machines/machines.schema";
 import { logger } from "../logger";
-import { checkIfTmuxSessionExists, createTmuxSession } from "../modules/tmuxSessions/tmuxSessions.logic";
+import {
+  checkIfTmuxSessionExists,
+  createTmuxSession,
+  getActiveTmuxSessionForMachine
+} from "../modules/tmuxSessions/tmuxSessions.logic";
 import type { TmuxSession } from "../modules/tmuxSessions/tmuxSessions.schema";
 
 export function privateKeyFileName(machineId: string) {
@@ -50,8 +54,6 @@ export async function sendTmuxCommand(
 ) {
   let session: TmuxSession | undefined;
 
-  let needsNewSession = false;
-
   // TODO: check if tmuxSession exists on host
   if (tmuxSessionId) {
     if (await checkIfTmuxSessionExists({ tmuxSessionId })) {
@@ -63,11 +65,12 @@ export async function sendTmuxCommand(
       };
     } else {
       logger.info("Passed tmux session does not exist");
-      needsNewSession = true;
     }
+  } else {
+    session = await getActiveTmuxSessionForMachine({ machineId: machine.id });
   }
 
-  if (!tmuxSessionId || needsNewSession) {
+  if (!session) {
     logger.debug(`Creating new tmux session`);
     session = await createTmuxSession({ machineId: machine.id });
   }
