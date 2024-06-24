@@ -1,4 +1,4 @@
-export function parseListUpgradable(stdout: Buffer) {
+export function parseSimulateUpgrade(stdout: Buffer) {
   const packagesText = stdout.toString().replace("Listing...\n", "");
   const packages = packagesText.split("\n");
   const packObjs = packages

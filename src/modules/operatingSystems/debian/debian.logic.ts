@@ -4,7 +4,7 @@ import { getMachine } from "../../machines/machines.logic";
 import type { CheckForUpdateCallbacks } from "../../tasks/tasks.callbacks";
 import type { Task } from "../../tasks/tasks.schema";
 import type { ServiceModule, TaskCallbacks } from "../../types";
-import { parseListUpgradable } from "./debian.helpers";
+import { parseSimulateUpgrade } from "./debian.helpers";
 import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 
@@ -35,16 +35,18 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
     } else {
       logger.debug(`Successfully upgraded repositories on machine ${machine.id}`);
       logger.debug(`Listing upgradable packages on machine ${machine.id}`);
-      const res = await sendSshCommand(machine, "apt list --upgradable");
+      // const res = await sendSshCommand(machine, "apt list --upgradable");
+      const res = await sendSshCommand(machine, `sudo apt-get --simulate upgrade`);
       const { stdout, stderr } = res ? res : { stdout: undefined, stderr: undefined };
 
-      if (stderr) {
+      if (res && res.exitCode > 0) {
         callbacks.onError(taskId, stderr.toString());
         return;
       }
 
       if (stdout) {
-        const packages = parseListUpgradable(stdout);
+        console.log(stdout.toString());
+        const packages = parseSimulateUpgrade(stdout);
 
         logger.debug(`Found ${packages.length} upgradable packages on machine ${machine.id}`);
 
