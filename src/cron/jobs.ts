@@ -3,7 +3,7 @@ import { getDeployments } from "../modules/deployments/deployments.logic";
 import { scheduleTask } from "../modules/tasks/tasks.logic";
 import { config } from "../config";
 import type { ValidConfig } from "../config/config.schema";
-import type { TaskOptions } from "../modules/tasks/tasks.schema";
+import type { TaskCommand, TaskOptions } from "../modules/tasks/tasks.schema";
 import { getMachines } from "../modules/machines/machines.logic";
 import { logger } from "../logger";
 
@@ -84,15 +84,20 @@ const performOsUpdateJob = (services = { getMachines, scheduleTask }) => {
       const updatableMachines = await getMachines({ operating_system_update_available: true });
 
       updatableMachines.forEach(async (machine) => {
-        const options: TaskOptions = {
-          command: "performUpdate",
-          operating_system_id: machine.operating_system_id
-        };
-        await scheduleTask({
-          command: "performUpdate",
-          deployment_id: machine.id,
-          options
-        });
+        const commands: TaskCommand[] = ["createBackup", "performUpdate"];
+        let needsTask;
+        for (const command of commands) {
+          const options: TaskOptions = {
+            command,
+            operating_system_id: machine.operating_system_id
+          };
+          needsTask = await scheduleTask({
+            command,
+            machine_id: machine.id,
+            options,
+            needs_task: needsTask
+          });
+        }
       });
     }
   };
