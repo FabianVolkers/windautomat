@@ -26,4 +26,16 @@ export async function migration_0005_up() {
     )
     EXECUTE FUNCTION SKIP_DEPENDENT_TASKS ();
   `;
+
+  await sql`
+    CREATE
+    OR REPLACE TRIGGER notify_tasks
+    AFTER INSERT
+    OR
+    UPDATE OF status ON windautomat.tasks FOR EACH ROW WHEN (
+      NEW.STATUS = 'scheduled'
+      OR NEW.STATUS = 'success'
+    )
+    EXECUTE FUNCTION notify_trigger ('id', 'status', 'machine_id', 'options');
+  `;
 }
