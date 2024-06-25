@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const taskStatusSchema = z.enum(["scheduled", "running", "success", "failed"]);
+export const taskStatusSchema = z.enum(["scheduled", "running", "success", "failed", "skipped"]);
 export type TaskStatus = z.infer<typeof taskStatusSchema>;
 
 export const taskCommandSchema = z.enum(["checkForUpdate", "performUpdate", "createBackup", "restoreBackup"]);
@@ -34,9 +34,10 @@ const taskScheduleDTOSchema = taskSchema
     command: true,
     deployment_id: true,
     machine_id: true,
-    options: true
+    options: true,
+    needs_task: true
   })
-  .partial({ deployment_id: true, machine_id: true });
+  .partial({ deployment_id: true, machine_id: true, needs_task: true });
 
 export type TaskScheduleDTO = z.infer<typeof taskScheduleDTOSchema>;
 
