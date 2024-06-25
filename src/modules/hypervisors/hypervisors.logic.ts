@@ -1,4 +1,4 @@
-import { getSecret, resolveSecrets } from "../../bitwarden";
+import { resolveSecrets } from "../../bitwarden";
 import { sql } from "../../db/sql";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import { logger } from "../../logger";
@@ -11,8 +11,8 @@ import type {
   HypervisorUpdateDTO
 } from "./hypervisors.schema";
 
-export async function getHypervisor(params: HypervisorGetDTO, services = { getHypervisors }) {
-  const { getHypervisors } = services;
+export async function getHypervisor(params: HypervisorGetDTO, services = { getHypervisors, resolveSecrets }) {
+  const { getHypervisors, resolveSecrets } = services;
 
   const [hv] = await getHypervisors(params);
 
