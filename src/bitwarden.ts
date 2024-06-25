@@ -88,7 +88,6 @@ export async function resolveSecrets(dbo: { [index: string]: string }) {
   const bwSecrets = Object.entries(dbo).filter(([k]) => k.endsWith(DB_SECRET_IDENTIFIER));
 
   for (const [key, value] of bwSecrets) {
-    console.log(key, value);
     const secret = await getSecret(value);
     if (secret) {
       dbo[key.replace(DB_SECRET_IDENTIFIER, "")] = secret;
@@ -96,8 +95,6 @@ export async function resolveSecrets(dbo: { [index: string]: string }) {
       logger.error(`Unable to find secret ${key} ${value}`);
     }
   }
-
-  console.log(dbo);
 
   return dbo;
 }
