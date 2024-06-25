@@ -48,7 +48,6 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
       }
 
       if (stdout) {
-        console.log(stdout.toString());
         const packages = parseSimulateUpgrade(stdout);
 
         if (!packages) {
