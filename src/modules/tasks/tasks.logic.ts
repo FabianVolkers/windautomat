@@ -45,7 +45,7 @@ export async function getTasks(params?: Partial<Task>, services = { sql }) {
 }
 
 export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) {
-  const { command, deployment_id, machine_id, options } = params;
+  const { command, deployment_id, machine_id, options, needs_task } = params;
   const { sql } = services;
 
   logger.debug(`Scheduling task with params ${JSON.stringify(params)}`);
@@ -60,7 +60,17 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
   if (deployment_id) {
     [task] = await sql<TaskId[]>`
       INSERT INTO
-        windautomat.tasks (command, machine_id, options, deployment_id)
+        windautomat.tasks (
+          command,
+          machine_id,
+          options,
+          deployment_id${needs_task
+        ? sql`
+            ,
+            needs_task
+          `
+        : sql``}
+        )
       VALUES
         (
           ${command},
@@ -73,7 +83,12 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
               id = ${deployment_id}
           ),
           ${options as any},
-          ${deployment_id}
+          ${deployment_id} ${needs_task
+        ? sql`
+            ,
+            ${needs_task}
+          `
+        : sql``}
         )
       RETURNING
         tasks.id;
@@ -83,12 +98,26 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
   } else if (machine_id) {
     [task] = await sql<TaskId[]>`
       INSERT INTO
-        windautomat.tasks (command, machine_id, options)
+        windautomat.tasks (
+          command,
+          machine_id,
+          options${needs_task
+        ? sql`
+            ,
+            needs_task
+          `
+        : sql``}
+        )
       VALUES
         (
           ${command},
           ${machine_id},
-          ${options as any}
+          ${options as any} ${needs_task
+        ? sql`
+            ,
+            ${needs_task}
+          `
+        : sql``}
         )
       RETURNING
         tasks.id;
