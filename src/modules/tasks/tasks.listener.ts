@@ -2,6 +2,8 @@ import { logger } from "../../logger";
 import { getTasks, startTask } from "./tasks.logic";
 import type { NotifyPayload } from "./tasks.schema";
 
+const runningTasks: string[] = [];
+
 export async function taskListener(value: string, services = { getTasks, startTask }) {
   const { getTasks, startTask } = services;
   logger.debug(`Received task payload ${value}`);
@@ -21,9 +23,14 @@ export async function taskListener(value: string, services = { getTasks, startTa
   if (!runningTaskExists && ["success", "scheduled"].includes(data.status)) {
     const [nextTask] = await getTasks({ machine_id: data.machine_id, status: "scheduled" });
 
-    if (nextTask) {
+    if (nextTask && !(nextTask.id in runningTasks)) {
+      runningTasks.push(nextTask.id);
       await startTask({ task: nextTask });
     }
+  }
+
+  if (data.status in ["success", "failed"]) {
+    runningTasks.splice(runningTasks.indexOf(data.id), 1);
   }
 
   if (data.status === "failed") {
