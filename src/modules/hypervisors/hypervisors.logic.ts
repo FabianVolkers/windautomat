@@ -1,4 +1,4 @@
-import { getSecret } from "../../bitwarden";
+import { getSecret, resolveSecrets } from "../../bitwarden";
 import { sql } from "../../db/sql";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import { logger } from "../../logger";
@@ -16,15 +16,14 @@ export async function getHypervisor(params: HypervisorGetDTO, services = { getHy
 
   const [hv] = await getHypervisors(params);
 
-  const pve_secret = await getSecret(hv.pve_secret__bitwarden_secret_id);
+  //   const pve_secret = await getSecret(hv.pve_secret__bitwarden_secret_id);
 
-  if (!pve_secret) {
-    logger.error(`pve secret not found in bitwarden`);
-    return;
-  }
+  //   if (!pve_secret) {
+  //     logger.error(`pve secret not found in bitwarden`);
+  //     return;
+  //   }
 
-  const hypervisor: Hypervisor = { ...hv, pve_secret };
-
+  const hypervisor = (await resolveSecrets(hv)) as Hypervisor;
   return hypervisor;
 }
 

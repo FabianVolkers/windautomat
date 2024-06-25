@@ -82,3 +82,15 @@ export const getSecret = async (secretId: string) => {
 //   // List secrets
 // const secrets = await client.secrets().list(organisationId);
 // }
+
+export async function resolveSecrets(dbo: { [index: string]: string }) {
+  const DB_SECRET_IDENTIFIER = "__bitwarden_secret_id";
+  for (const [key, value] of Object.entries(dbo)) {
+    if (key.endsWith(DB_SECRET_IDENTIFIER)) {
+      const secret = await getSecret(value);
+      if (secret) dbo[key.replace(DB_SECRET_IDENTIFIER, "")] = secret;
+    }
+  }
+
+  return dbo;
+}
