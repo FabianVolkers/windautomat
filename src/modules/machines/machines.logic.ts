@@ -29,9 +29,17 @@ export async function getMachine(machineId: string, services = { sql }) {
 
   const [machine] = await sql<Machine[]>`
     SELECT
-      *
+      machines.id,
+      machines.type,
+      machines.operating_system_id,
+      machines.fqdn,
+      machines.ssh_private_key__bitwarden_secret_id,
+      machines.operating_system_update_available,
+      virtual_machine_details.id AS vm_id,
+      virtual_machine_details.hypervisor_id
     FROM
       windautomat.machines
+      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
     WHERE
       machines.id = ${machineId};
   `;

@@ -19,11 +19,11 @@ export async function performApiCall(
 
   if (response.status >= 400) {
     logger.error(`${response.status} ${response.statusText}`);
-    response.json().then((data: any) => (data.errors ? logger.error(data.errors) : ""));
+    // response.json().then((data: any) => (data.errors ? logger.error(data.errors) : ""));
     return;
   }
 
-  return response.json();
+  return await response.json();
 }
 
 export async function isVMType(vmid: number, vmType: "qemu" | "lxc", pve: Hypervisor) {

@@ -57,7 +57,7 @@ You might see this error when starting the project:
 Cannot find module "@matrix-org/matrix-sdk-crypto-nodejs-darwin-arm64"
 ```
 
-To fix change into the `node_modules/@matrix-org/matrix-sdk-crypto-nodejs` directory and run `npm install`.
+To fix, change into the `node_modules/@matrix-org/matrix-sdk-crypto-nodejs` directory and run `npm install`.
 
 # Docs
 
@@ -83,10 +83,10 @@ Defaults verifypw = any
 
 For the windautomat to access and control a machine, some steps are required in preparation. (This should be automated eventually).
 
-1. Create user windautomat on machine
-2. Generate new ssh key pair
+1. Create the user windautomat on the machine
+2. Generate new SSH key pair
 3. ssh-copy-id public key to authorized keys
-4. disable ssh password auth for user windautomat
+4. disable SSH password auth for user windautomat
 5. Store private key in bitwarden (project = hostname/application name)
 6. Add machine to DB
 7. Configure passwordless sudo for windautomat user (only for required commands)

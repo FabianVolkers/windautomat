@@ -230,7 +230,7 @@ export async function startTask(
   try {
     await taskMethod(task.id, moduleParams, taskCallback);
   } catch (err) {
-    logger.error("Error starting task method", err);
+    logger.error(err, "Error starting task method");
     await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
   }
 }
