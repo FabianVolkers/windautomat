@@ -120,6 +120,11 @@ export const createBackup: ServiceModule<DebianParams, DebianServices>["createBa
 
     const [backupUUID, taskUpId] = await pveBackup.createBackup(machine.vm_id, pve);
 
+    if (!backupUUID && !taskUpId) {
+      callbacks.onError(taskId, "Unable to create backup");
+      return;
+    }
+
     // wait for pve task to finish
     const timer = setInterval(async () => {
       const res = await getTaskStatus(taskUpId, pve);

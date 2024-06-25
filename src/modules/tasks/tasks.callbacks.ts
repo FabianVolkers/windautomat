@@ -70,8 +70,9 @@ export const taskCallbacks: { [index in TaskCommand]: TaskCallbacks } = {
     onSuccess: async (taskId: string) => {
       throw new Error("createBackup.onSuccess is not implemented");
     },
-    onError: async (taskId: string) => {
-      throw new Error("createBackup.onError is not implemented");
+    onError: async (taskId: string, errorMsg: string, errorObj?: any) => {
+      globalOnError(taskId, errorMsg, errorObj);
+      // throw new Error("createBackup.onError is not implemented");
     }
   },
   restoreBackup: {

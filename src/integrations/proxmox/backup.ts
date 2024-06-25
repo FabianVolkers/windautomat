@@ -32,10 +32,14 @@ export async function createBackup(vmid: number, pve: Hypervisor) {
     .join("&");
 
   const response: any = await performApiCall("POST", `/vzdump?${encodeURI(requestParamsString)}`, pve);
-  const taskUpId = response.data;
-  // returns: data: "UPID:pve-a:0001A18B:0011ABF3:662FB058:vzdump:301:windautomat@pve!windautomat002:"
+  if (response) {
+    const taskUpId = response.data;
+    return [backupUUID, taskUpId];
+  }
 
-  return [backupUUID, taskUpId];
+  logger.error(`Unable to create backup`);
+  return [undefined, undefined];
+  // returns: data: "UPID:pve-a:0001A18B:0011ABF3:662FB058:vzdump:301:windautomat@pve!windautomat002:"
 }
 
 export async function getBackup(backupUUID: string, vmid: number, pve: Hypervisor) {
