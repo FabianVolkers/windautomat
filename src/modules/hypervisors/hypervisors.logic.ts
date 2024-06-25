@@ -1,5 +1,7 @@
+import { getSecret } from "../../bitwarden";
 import { sql } from "../../db/sql";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
+import { logger } from "../../logger";
 import type {
   Hypervisor,
   HypervisorCreateDTO,
@@ -12,7 +14,16 @@ import type {
 export async function getHypervisor(params: HypervisorGetDTO, services = { getHypervisors }) {
   const { getHypervisors } = services;
 
-  const [hypervisor] = await getHypervisors(params);
+  const [hv] = await getHypervisors(params);
+
+  const pve_secret = await getSecret(hv.pve_secret__bitwarden_secret_id);
+
+  if (!pve_secret) {
+    logger.error(`pve secret not found in bitwarden`);
+    return;
+  }
+
+  const hypervisor: Hypervisor = { ...hv, pve_secret };
 
   return hypervisor;
 }
@@ -22,7 +33,7 @@ export async function getHypervisors(params?: Partial<Hypervisor>, services = { 
 
   const queryParams = sqlQueryParams(params);
 
-  const hypervisors = await sql<Hypervisor[]>`
+  const hypervisors = await sql<HypervisorDB[]>`
     SELECT
       *
     FROM
@@ -34,7 +45,7 @@ export async function getHypervisors(params?: Partial<Hypervisor>, services = { 
       : sql``};
   `;
 
-  return hypervisors as Hypervisor[];
+  return hypervisors as HypervisorDB[];
 }
 
 export async function createHypervisor(params: HypervisorCreateDTO, services = { sql }) {
