@@ -35,6 +35,7 @@ export async function migration_0005_up() {
     UPDATE OF status ON windautomat.tasks FOR EACH ROW WHEN (
       NEW.STATUS = 'scheduled'
       OR NEW.STATUS = 'success'
+      OR NEW.STATUS = 'failed'
     )
     EXECUTE FUNCTION notify_trigger ('id', 'status', 'machine_id', 'options');
   `;
