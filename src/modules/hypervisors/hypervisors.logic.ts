@@ -1,7 +1,6 @@
 import { resolveSecrets } from "../../bitwarden";
 import { sql } from "../../db/sql";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
-import { logger } from "../../logger";
 import type {
   Hypervisor,
   HypervisorCreateDTO,
