@@ -122,7 +122,7 @@ export const createBackup: ServiceModule<DebianParams, DebianServices>["createBa
 
     if (!backupUUID && !taskUpId) {
       callbacks.onError(taskId, "Unable to create backup");
-      return;
+      return taskId;
     }
 
     // wait for pve task to finish
