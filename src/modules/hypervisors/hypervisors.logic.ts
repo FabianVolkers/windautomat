@@ -16,13 +16,6 @@ export async function getHypervisor(params: HypervisorGetDTO, services = { getHy
 
   const [hv] = await getHypervisors(params);
 
-  //   const pve_secret = await getSecret(hv.pve_secret__bitwarden_secret_id);
-
-  //   if (!pve_secret) {
-  //     logger.error(`pve secret not found in bitwarden`);
-  //     return;
-  //   }
-
   const hypervisor = (await resolveSecrets(hv)) as Hypervisor;
   return hypervisor;
 }
