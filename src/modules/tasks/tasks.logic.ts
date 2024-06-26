@@ -10,7 +10,8 @@ import {
   type TaskId,
   type TaskOptions,
   type TaskScheduleDTO,
-  type TaskStatus
+  type TaskStatus,
+  type TaskUpdateDTO
 } from "./tasks.schema";
 
 import { taskCallbacks } from "./tasks.callbacks";
@@ -133,19 +134,28 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
   return task.id;
 }
 
-export async function updateTaskStatus(params: { taskId: string; status: TaskStatus }, services = { sql }) {
+export async function updateTask(params: TaskUpdateDTO, services = { sql }) {
   const { sql } = services;
-  const { taskId, status } = params;
 
-  logger.debug(`Updating task ${taskId}: status = ${status}`);
+  const taskDTO = params;
 
-  await sql`
+  logger.debug(
+    `Updating task ${taskDTO.id}: ${Object.entries(taskDTO)
+      .filter(([k, v]) => k !== "id")
+      .map(([k, v]) => `${k} = ${typeof v !== "string" ? JSON.stringify(v) : v}`, "")}`
+  );
+
+  const [task] = await sql<Task[]>`
     UPDATE windautomat.tasks
     SET
-      status = ${status}
+      ${sql(taskDTO)}
     WHERE
-      id = ${taskId}
+      id = ${taskDTO.id}
+    RETURNING
+      *;
   `;
+
+  return task;
 }
 
 export async function getNextTaskForMachine(params: { machineId: string }, services = { sql }) {
@@ -224,7 +234,7 @@ export async function startTask(
 
   if (!options) {
     logger.error(`No options found for task ${task.id}`);
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
     return;
   }
 
@@ -233,7 +243,7 @@ export async function startTask(
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
     // update task status = failed
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
     return;
   }
 
@@ -247,12 +257,12 @@ export async function startTask(
 
   if (!moduleParams) {
     logger.error(`Failed to load params for module ${module} with task ${task}`);
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
     return;
   }
 
   logger.debug(`Starting task ${task.id}`);
-  await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
+  await updateTask({ id: task.id, status: "running" }, { sql });
 
   const taskCallback = taskCallbacks[options.command];
 
@@ -260,7 +270,7 @@ export async function startTask(
     await taskMethod(task.id, moduleParams, taskCallback);
   } catch (err) {
     logger.error(err, "Error starting task method");
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
   }
 }
 

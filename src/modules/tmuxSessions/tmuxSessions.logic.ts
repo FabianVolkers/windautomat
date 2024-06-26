@@ -1,9 +1,11 @@
-import type { ShellOutput } from "bun";
+import { $, type ShellOutput } from "bun";
 import { sql } from "../../db/sql";
-import { sendSshCommand } from "../../helpers/ssh";
+import { createPrivateKeyFile, privateKeyFileName, sendSshCommand } from "../../helpers/ssh";
 import { getMachine } from "../machines/machines.logic";
-import type { TmuxSession } from "./tmuxSessions.schema";
+import type { TmuxSession, TmuxSessionUpdateDTO } from "./tmuxSessions.schema";
 import { logger } from "../../logger";
+import { config } from "../../config";
+import type { ValidConfig } from "../../config/config.schema";
 
 export async function getActiveTmuxSessionForMachine(params: { machineId: string }, services = { sql }) {
   const { machineId } = params;
@@ -76,6 +78,38 @@ export async function getTmuxSession(params: { tmuxSessionId: string }, services
   return tmuxSession;
 }
 
+export async function updateTmuxSession(params: TmuxSessionUpdateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const tmuxSessionDTO = params;
+
+  logger.debug(
+    `Updating tmux session ${tmuxSessionDTO.id}: ${Object.entries(tmuxSessionDTO)
+      .filter(([k, v]) => k !== "id")
+      .map(([k, v]) => `${k} = ${typeof v !== "string" ? JSON.stringify(v) : v}`, "")}`
+  );
+
+  const [tmuxSession] = await sql<TmuxSession[]>`
+    UPDATE windautomat.tmux_sessions
+    SET
+      ${sql(tmuxSessionDTO)}
+    WHERE
+      id = ${tmuxSessionDTO.id}
+    RETURNING
+      *;
+  `;
+
+  if (Object.hasOwn(tmuxSessionDTO, "active") && !tmuxSessionDTO.active) {
+    const machine = await getMachine(tmuxSession.machine_id);
+
+    await sendSshCommand(machine, `tmux kill-session -t ${tmuxSession.id}`);
+
+    await getTmuxSessionLog({ tmuxSessionId: tmuxSession.id });
+  }
+
+  return tmuxSession;
+}
+
 export async function checkIfTmuxSessionExists(
   params: { tmuxSessionId: string },
   services = { sql, sendSshCommand }
@@ -120,10 +154,26 @@ export async function checkIfTmuxSessionExists(
 }
 
 export async function getTmuxSessionLog(params: { tmuxSessionId: string }, services = { sendSshCommand }) {
+  const { sendSshCommand } = services;
   const tmuxSession = await getTmuxSession(params);
   const machine = await getMachine(tmuxSession.machine_id);
-  sendSshCommand(
-    machine,
-    `'cat > /var/windautomat/sessions_log/${tmuxSession.id}}' < ~/sessions/${tmuxSession.id}.log`
-  );
+
+  if (!machine) {
+    logger.error("Machine not specified");
+    return;
+  }
+  const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
+
+  if (!(await privateKeyFile.exists())) {
+    logger.info(`No private key found for machine ${machine.id}`);
+    await createPrivateKeyFile(machine);
+  }
+
+  await $`mkdir -p ${(config as ValidConfig).TMUX_SESSIONS_LOG_DIR}`;
+
+  await $`scp -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn}:~/sessions/${tmuxSession.id}.log ${(config as ValidConfig).TMUX_SESSIONS_LOG_DIR}/${tmuxSession.id}`;
+  // sendSshCommand(
+  //   machine,
+  //   `'cat > /var/windautomat/sessions_log/${tmuxSession.id}}' < ~/sessions/${tmuxSession.id}.log`
+  // );
 }

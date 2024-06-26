@@ -34,7 +34,8 @@ const configSchema = z.object({
   MATRIX_ACCESS_TOKEN: z.string().optional(),
   MATRIX_ROOM_ID: z.string().optional(),
   CRON_TIME_CHECK_FOR_UPDATE: z.string().default("0 0 18 * * *"),
-  CRON_TIME_PERFORM_UPDATE: z.string().default("0 0 20 * * *")
+  CRON_TIME_PERFORM_UPDATE: z.string().default("0 0 20 * * *"),
+  TMUX_SESSIONS_LOG_DIR: z.string().default("/var/windautomat/sessions_log")
 });
 
 // export type ValidConfig = z.infer<typeof configSchema>;

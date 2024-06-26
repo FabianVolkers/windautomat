@@ -4,9 +4,11 @@ import { logger } from "../logger";
 import {
   checkIfTmuxSessionExists,
   createTmuxSession,
-  getActiveTmuxSessionForMachine
+  getActiveTmuxSessionForMachine,
+  updateTmuxSession
 } from "../modules/tmuxSessions/tmuxSessions.logic";
 import type { TmuxSession } from "../modules/tmuxSessions/tmuxSessions.schema";
+import { getTask, updateTask } from "../modules/tasks/tasks.logic";
 
 export function privateKeyFileName(machineId: string) {
   if (!machineId) {
@@ -46,15 +48,9 @@ export async function createPrivateKeyFile(machine: Machine) {
   }
 }
 
-export async function sendTmuxCommand(
-  machine: Machine,
-  args: string[] | string,
-  callback: Function,
-  tmuxSessionId?: string
-) {
+export async function getOrCreateTmuxSession(machine: Machine, tmuxSessionId?: string) {
   let session: TmuxSession | undefined;
 
-  // TODO: check if tmuxSession exists on host
   if (tmuxSessionId) {
     if (await checkIfTmuxSessionExists({ tmuxSessionId })) {
       logger.debug(`Using active tmux session ${tmuxSessionId}`);
@@ -75,9 +71,29 @@ export async function sendTmuxCommand(
     session = await createTmuxSession({ machineId: machine.id });
   }
 
+  return session;
+}
+
+export async function sendTmuxCommand(
+  machine: Machine,
+  args: string[] | string,
+  callback: Function,
+  taskId?: string
+) {
+  let session = await getOrCreateTmuxSession(machine);
+
   if (!session) {
     logger.error("No active tmux session available, aborting command");
     return;
+  }
+
+  if (taskId) {
+    const task = await getTask({ id: taskId });
+    task.options.tmux_session_id = session.id;
+
+    const taskDTO = { id: task.id, options: task.options };
+
+    await updateTask(taskDTO);
   }
 
   const waitForSignal = crypto.randomUUID();
@@ -88,11 +104,11 @@ export async function sendTmuxCommand(
     `tmux send-keys -t ${session.id}.0 "${Array.isArray(args) ? args.join(" ") : args}; \
     echo $? > ${exitCodeFile}; tmux wait -S ${waitForSignal}" ENTER`
   ).catch((e) => {
-    logger.error(`Failed to send command to tmux session ${session.id} on ${machine.id}`);
+    logger.error(`Failed to send command to tmux session ${session?.id} on ${machine.id}`);
     callback(e.exitCode);
   });
 
-  if (!res) return;
+  if (!res) return session;
 
   logger.debug(`Sent command to tmux session ${session.id} on ${machine.id}`);
 
@@ -101,9 +117,12 @@ export async function sendTmuxCommand(
     const result = await sendSshCommand(machine, `tmux wait ${waitForSignal}; exit $(cat ${exitCodeFile})`);
     if (result) {
       logger.debug(`Executing callback with exitcode ${result.exitCode}`);
-      await callback(result.exitCode);
+
+      await callback(result.exitCode, session.id);
     }
   }
+
+  session = await updateTmuxSession({ id: session.id, active: false });
 
   return session;
 }

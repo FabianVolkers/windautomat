@@ -7,3 +7,6 @@ const tmuxSessionSchema = z.object({
 });
 
 export type TmuxSession = z.infer<typeof tmuxSessionSchema>;
+
+const tmuxSessionUpdateDTOSchema = tmuxSessionSchema.partial().required({ id: true });
+export type TmuxSessionUpdateDTO = z.infer<typeof tmuxSessionUpdateDTOSchema>;

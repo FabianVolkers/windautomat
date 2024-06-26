@@ -11,6 +11,7 @@ WINDAUTOMAT_PATH=/usr/local/bin/windautomat
 WINDAUTOMAT_WORKING_DIR=/etc/windautomat
 WINDAUTOMAT_USER=windautomat
 WINDAUTOMAT_SERVICE_NAME=windautomat.service
+# WINDAUTOMAT_TMUX_SESSIONS_LOG_DIR=/var/windautomat/sessions_log
 
 DEPENDENCIES="curl jq"
 
@@ -92,12 +93,16 @@ rm /tmp/$NAME*
 echo "Ensure $WINDAUTOMAT_WORKING_DIR exists"
 sudo mkdir -p $WINDAUTOMAT_WORKING_DIR
 
+echo "Ensure $WINDAUTOMAT_TMUX_SESSIONS_LOG_DIR exists"
+sudo mkdir -p $WINDAUTOMAT_TMUX_SESSIONS_LOG_DIR
+
 # Write ENV vars starting with WINDAUTOMAT_ to .env file
 echo "Writing ENV vars to .env file"
 env | grep ^WINDAUTOMAT_ | sed "s/WINDAUTOMAT_//g" | sudo tee $WINDAUTOMAT_WORKING_DIR/.env
 
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_WORKING_DIR
 sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_PATH
+sudo chown -R $WINDAUTOMAT_USER:$WINDAUTOMAT_USER $WINDAUTOMAT_TMUX_SESSIONS_LOG_DIR
 
 ##################
 # Database setup #
