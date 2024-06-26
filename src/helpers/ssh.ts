@@ -4,7 +4,8 @@ import { logger } from "../logger";
 import {
   checkIfTmuxSessionExists,
   createTmuxSession,
-  getActiveTmuxSessionForMachine
+  getActiveTmuxSessionForMachine,
+  updateTmuxSession
 } from "../modules/tmuxSessions/tmuxSessions.logic";
 import type { TmuxSession } from "../modules/tmuxSessions/tmuxSessions.schema";
 import { getTask, updateTask } from "../modules/tasks/tasks.logic";
@@ -79,7 +80,7 @@ export async function sendTmuxCommand(
   callback: Function,
   taskId?: string
 ) {
-  const session = await getOrCreateTmuxSession(machine);
+  let session = await getOrCreateTmuxSession(machine);
 
   if (!session) {
     logger.error("No active tmux session available, aborting command");
@@ -120,6 +121,8 @@ export async function sendTmuxCommand(
       await callback(result.exitCode, session.id);
     }
   }
+
+  session = await updateTmuxSession({ id: session.id, active: false });
 
   return session;
 }
