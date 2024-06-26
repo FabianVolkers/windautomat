@@ -2,7 +2,7 @@ import { $, type ShellOutput } from "bun";
 import { sql } from "../../db/sql";
 import { createPrivateKeyFile, privateKeyFileName, sendSshCommand } from "../../helpers/ssh";
 import { getMachine } from "../machines/machines.logic";
-import type { TmuxSession } from "./tmuxSessions.schema";
+import type { TmuxSession, TmuxSessionUpdateDTO } from "./tmuxSessions.schema";
 import { logger } from "../../logger";
 
 export async function getActiveTmuxSessionForMachine(params: { machineId: string }, services = { sql }) {
@@ -74,6 +74,30 @@ export async function getTmuxSession(params: { tmuxSessionId: string }, services
   `;
 
   return tmuxSession;
+}
+
+export async function updateTmuxSession(params: TmuxSessionUpdateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const tmuxSessionDTO = params;
+
+  logger.debug(
+    `Updating tmux session ${tmuxSessionDTO.id}: ${Object.entries(tmuxSessionDTO)
+      .filter(([k, v]) => k !== "id")
+      .map(([k, v]) => `${k} = ${typeof v !== "string" ? JSON.stringify(v) : v}`, "")}`
+  );
+
+  const [task] = await sql<TmuxSession[]>`
+    UPDATE windautomat.tmux_sessions
+    SET
+      ${sql(tmuxSessionDTO)}
+    WHERE
+      id = ${tmuxSessionDTO.id}
+    RETURNING
+      *;
+  `;
+
+  return task;
 }
 
 export async function checkIfTmuxSessionExists(
