@@ -87,7 +87,7 @@ export async function updateTmuxSession(params: TmuxSessionUpdateDTO, services =
       .map(([k, v]) => `${k} = ${typeof v !== "string" ? JSON.stringify(v) : v}`, "")}`
   );
 
-  const [task] = await sql<TmuxSession[]>`
+  const [tmuxSession] = await sql<TmuxSession[]>`
     UPDATE windautomat.tmux_sessions
     SET
       ${sql(tmuxSessionDTO)}
@@ -97,7 +97,13 @@ export async function updateTmuxSession(params: TmuxSessionUpdateDTO, services =
       *;
   `;
 
-  return task;
+  if (Object.hasOwn(tmuxSessionDTO, "active") && !tmuxSessionDTO.active) {
+    const machine = await getMachine(tmuxSession.machine_id);
+
+    await sendSshCommand(machine, `tmux kill-session -t ${tmuxSession.id}`);
+  }
+
+  return tmuxSession;
 }
 
 export async function checkIfTmuxSessionExists(
