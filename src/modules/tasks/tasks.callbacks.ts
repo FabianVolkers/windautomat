@@ -2,18 +2,18 @@ import { logger } from "../../logger";
 import { updateDeployment } from "../deployments/deployments.logic";
 import { updateMachine } from "../machines/machines.logic";
 import type { TaskCallbacks } from "../types";
-import { getTask, updateTaskStatus } from "./tasks.logic";
+import { getTask, updateTask } from "./tasks.logic";
 import type { TaskCommand } from "./tasks.schema";
 
 async function globalOnSuccess(taskId: string) {
   logger.info(`Successfully completed task ${taskId}.`);
-  await updateTaskStatus({ taskId, status: "success" });
+  await updateTask({ id: taskId, status: "success" });
 }
 
 async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
   logger.error(`Task ${taskId} failed.`);
   logger.error(errorObj, errorMsg);
-  await updateTaskStatus({ taskId, status: "failed" });
+  await updateTask({ id: taskId, status: "failed" });
 }
 
 async function checkForUpdateOnSuccess(

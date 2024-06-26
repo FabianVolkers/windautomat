@@ -243,7 +243,7 @@ export async function startTask(
 
   if (!options) {
     logger.error(`No options found for task ${task.id}`);
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
     return;
   }
 
@@ -252,7 +252,7 @@ export async function startTask(
   if (!module) {
     logger.error(`Task ${task.id} failed with missing module`);
     // update task status = failed
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
     return;
   }
 
@@ -266,12 +266,12 @@ export async function startTask(
 
   if (!moduleParams) {
     logger.error(`Failed to load params for module ${module} with task ${task}`);
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
     return;
   }
 
   logger.debug(`Starting task ${task.id}`);
-  await updateTaskStatus({ taskId: task.id, status: "running" }, { sql });
+  await updateTask({ id: task.id, status: "running" }, { sql });
 
   const taskCallback = taskCallbacks[options.command];
 
@@ -279,7 +279,7 @@ export async function startTask(
     await taskMethod(task.id, moduleParams, taskCallback);
   } catch (err) {
     logger.error(err, "Error starting task method");
-    await updateTaskStatus({ taskId: task.id, status: "failed" }, { sql });
+    await updateTask({ id: task.id, status: "failed" }, { sql });
   }
 }
 
