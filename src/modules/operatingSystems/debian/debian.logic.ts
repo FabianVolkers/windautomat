@@ -10,6 +10,8 @@ import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 import * as pveBackup from "../../../integrations/proxmox/backup";
 import { getTaskStatus } from "../../../integrations/proxmox/helpers";
+import { getTmuxSessionLog } from "../../tmuxSessions/tmuxSessions.logic";
+import { getTask, updateTask } from "../../tasks/tasks.logic";
 
 // const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
@@ -63,6 +65,13 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
         callbacks.onSuccess(taskId, { operatingSystemUpdateAvailable: packages.length > 0 });
       }
     }
+  }).then(async (session) => {
+    const task = await getTask({ id: taskId });
+    task.options.tmux_session_id = session?.id;
+
+    const taskDTO = { id: task.id, options: task.options };
+
+    await updateTask(taskDTO);
   });
 
   return taskId;
@@ -89,10 +98,10 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
   callbacks: TaskCallbacks,
   services = debianServices
 ) => {
-  const { sendTmuxCommand, sendSshCommand } = services;
+  const { sendTmuxCommand } = services;
   const { machine } = params;
 
-  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, async (exitCode: number) => {
+  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, async (exitCode: number, sessionId: string) => {
     if (exitCode === 0) {
       logger.info(`Successfully upgraded packages on machine ${machine.id}`);
       callbacks.onSuccess(taskId);
