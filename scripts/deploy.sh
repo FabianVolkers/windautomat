@@ -11,7 +11,7 @@ WINDAUTOMAT_PATH=/usr/local/bin/windautomat
 WINDAUTOMAT_WORKING_DIR=/etc/windautomat
 WINDAUTOMAT_USER=windautomat
 WINDAUTOMAT_SERVICE_NAME=windautomat.service
-WINDAUTOMAT_TMUX_SESSIONS_LOG_DIR=/var/windautomat/sessions_log
+# WINDAUTOMAT_TMUX_SESSIONS_LOG_DIR=/var/windautomat/sessions_log
 
 DEPENDENCIES="curl jq"
 
