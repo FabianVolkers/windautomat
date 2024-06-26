@@ -97,7 +97,7 @@ export async function sendTmuxCommand(
     callback(e.exitCode);
   });
 
-  if (!res) return;
+  if (!res) return session;
 
   logger.debug(`Sent command to tmux session ${session.id} on ${machine.id}`);
 
