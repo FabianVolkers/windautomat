@@ -10,7 +10,8 @@ import {
   type TaskId,
   type TaskOptions,
   type TaskScheduleDTO,
-  type TaskStatus
+  type TaskStatus,
+  type TaskUpdateDTO
 } from "./tasks.schema";
 
 import { taskCallbacks } from "./tasks.callbacks";
@@ -146,6 +147,24 @@ export async function updateTaskStatus(params: { taskId: string; status: TaskSta
     WHERE
       id = ${taskId}
   `;
+}
+
+export async function updateTask(params: TaskUpdateDTO, services = { sql }) {
+  const { sql } = services;
+
+  const taskDTO = params;
+
+  const [task] = await sql<Task[]>`
+    UPDATE windautomat.tasks
+    SET
+      ${sql(taskDTO)}
+    WHERE
+      id = ${taskDTO.id}
+    RETURNING
+      *;
+  `;
+
+  return task;
 }
 
 export async function getNextTaskForMachine(params: { machineId: string }, services = { sql }) {
