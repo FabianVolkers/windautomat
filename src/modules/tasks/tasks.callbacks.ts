@@ -1,6 +1,8 @@
+import { $ } from "bun";
 import { logger } from "../../logger";
 import { updateDeployment } from "../deployments/deployments.logic";
 import { updateMachine } from "../machines/machines.logic";
+import { getTmuxSessionLog } from "../tmuxSessions/tmuxSessions.logic";
 import type { TaskCallbacks } from "../types";
 import { getTask, updateTask } from "./tasks.logic";
 import type { TaskCommand } from "./tasks.schema";
@@ -13,6 +15,13 @@ async function globalOnSuccess(taskId: string) {
 async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
   logger.error(`Task ${taskId} failed.`);
   logger.error(errorObj, errorMsg);
+  const task = await getTask({ id: taskId });
+
+  if (task && task.options.tmux_session_id) {
+    await getTmuxSessionLog({ tmuxSessionId: task.options.tmux_session_id });
+    const logTail = await $`tail $(pwd)/sessions_log/${task.options.tmux_session_id}`.text();
+    logger.warn(logTail);
+  }
   await updateTask({ id: taskId, status: "failed" });
 }
 
