@@ -101,15 +101,20 @@ export const performUpdate: ServiceModule<DebianParams, DebianServices>["perform
   const { sendTmuxCommand } = services;
   const { machine } = params;
 
-  sendTmuxCommand(machine, `sudo apt-get upgrade -y`, async (exitCode: number, sessionId: string) => {
-    if (exitCode === 0) {
-      logger.info(`Successfully upgraded packages on machine ${machine.id}`);
-      callbacks.onSuccess(taskId);
-    } else {
-      logger.warn(`Error upgrading packages on machine ${machine.id}`);
-      callbacks.onError(taskId, `Command exited with exit code ${exitCode}`);
-    }
-  });
+  await sendTmuxCommand(
+    machine,
+    `sudo apt-get upgrade -y`,
+    async (exitCode: number) => {
+      if (exitCode === 0) {
+        logger.info(`Successfully upgraded packages on machine ${machine.id}`);
+        callbacks.onSuccess(taskId);
+      } else {
+        logger.warn(`Error upgrading packages on machine ${machine.id}`);
+        callbacks.onError(taskId, `Command exited with exit code ${exitCode}`);
+      }
+    },
+    taskId
+  );
 
   return taskId;
 };
