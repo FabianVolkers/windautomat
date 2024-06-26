@@ -104,7 +104,7 @@ export async function sendTmuxCommand(
     `tmux send-keys -t ${session.id}.0 "${Array.isArray(args) ? args.join(" ") : args}; \
     echo $? > ${exitCodeFile}; tmux wait -S ${waitForSignal}" ENTER`
   ).catch((e) => {
-    logger.error(`Failed to send command to tmux session ${session.id} on ${machine.id}`);
+    logger.error(`Failed to send command to tmux session ${session?.id} on ${machine.id}`);
     callback(e.exitCode);
   });
 
