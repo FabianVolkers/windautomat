@@ -139,7 +139,11 @@ export async function updateTask(params: TaskUpdateDTO, services = { sql }) {
 
   const taskDTO = params;
 
-  logger.debug(`Updating task ${taskDTO.id}: ${Object.entries(taskDTO).map(([k, v]) => `${k} = ${v}`, "")}`);
+  logger.debug(
+    `Updating task ${taskDTO.id}: ${Object.entries(taskDTO)
+      .filter(([k, v]) => k !== "id")
+      .map(([k, v]) => `${k} = ${typeof v !== "string" ? JSON.stringify(v) : v}`, "")}`
+  );
 
   const [task] = await sql<Task[]>`
     UPDATE windautomat.tasks
