@@ -101,6 +101,8 @@ export async function updateTmuxSession(params: TmuxSessionUpdateDTO, services =
     const machine = await getMachine(tmuxSession.machine_id);
 
     await sendSshCommand(machine, `tmux kill-session -t ${tmuxSession.id}`);
+
+    await getTmuxSessionLog({ tmuxSessionId: tmuxSession.id });
   }
 
   return tmuxSession;

@@ -18,7 +18,6 @@ async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
   const task = await getTask({ id: taskId });
 
   if (task && task.options.tmux_session_id) {
-    await getTmuxSessionLog({ tmuxSessionId: task.options.tmux_session_id });
     const logTail = await $`tail $(pwd)/sessions_log/${task.options.tmux_session_id}`.text();
     logger.warn(logTail);
   }
