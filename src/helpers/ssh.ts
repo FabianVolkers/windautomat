@@ -46,15 +46,9 @@ export async function createPrivateKeyFile(machine: Machine) {
   }
 }
 
-export async function sendTmuxCommand(
-  machine: Machine,
-  args: string[] | string,
-  callback: Function,
-  tmuxSessionId?: string
-) {
+export async function getOrCreateTmuxSession(machine: Machine, tmuxSessionId?: string) {
   let session: TmuxSession | undefined;
 
-  // TODO: check if tmuxSession exists on host
   if (tmuxSessionId) {
     if (await checkIfTmuxSessionExists({ tmuxSessionId })) {
       logger.debug(`Using active tmux session ${tmuxSessionId}`);
@@ -74,6 +68,17 @@ export async function sendTmuxCommand(
     logger.debug(`Creating new tmux session`);
     session = await createTmuxSession({ machineId: machine.id });
   }
+
+  return session;
+}
+
+export async function sendTmuxCommand(
+  machine: Machine,
+  args: string[] | string,
+  callback: Function,
+  tmuxSessionId?: string
+) {
+  const session = await getOrCreateTmuxSession(machine, tmuxSessionId);
 
   if (!session) {
     logger.error("No active tmux session available, aborting command");
@@ -101,7 +106,8 @@ export async function sendTmuxCommand(
     const result = await sendSshCommand(machine, `tmux wait ${waitForSignal}; exit $(cat ${exitCodeFile})`);
     if (result) {
       logger.debug(`Executing callback with exitcode ${result.exitCode}`);
-      await callback(result.exitCode);
+
+      await callback(result.exitCode, session.id);
     }
   }
 
