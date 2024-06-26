@@ -120,6 +120,7 @@ export async function checkIfTmuxSessionExists(
 }
 
 export async function getTmuxSessionLog(params: { tmuxSessionId: string }, services = { sendSshCommand }) {
+  const { sendSshCommand } = services;
   const tmuxSession = await getTmuxSession(params);
   const machine = await getMachine(tmuxSession.machine_id);
   sendSshCommand(
