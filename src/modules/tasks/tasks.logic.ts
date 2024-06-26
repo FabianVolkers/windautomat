@@ -134,21 +134,6 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
   return task.id;
 }
 
-export async function updateTaskStatus(params: { taskId: string; status: TaskStatus }, services = { sql }) {
-  const { sql } = services;
-  const { taskId, status } = params;
-
-  logger.debug(`Updating task ${taskId}: status = ${status}`);
-
-  await sql`
-    UPDATE windautomat.tasks
-    SET
-      status = ${status}
-    WHERE
-      id = ${taskId}
-  `;
-}
-
 export async function updateTask(params: TaskUpdateDTO, services = { sql }) {
   const { sql } = services;
 
