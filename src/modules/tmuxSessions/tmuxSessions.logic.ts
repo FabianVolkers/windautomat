@@ -1,6 +1,6 @@
-import type { ShellOutput } from "bun";
+import { $, type ShellOutput } from "bun";
 import { sql } from "../../db/sql";
-import { sendSshCommand } from "../../helpers/ssh";
+import { createPrivateKeyFile, privateKeyFileName, sendSshCommand } from "../../helpers/ssh";
 import { getMachine } from "../machines/machines.logic";
 import type { TmuxSession } from "./tmuxSessions.schema";
 import { logger } from "../../logger";
@@ -123,8 +123,23 @@ export async function getTmuxSessionLog(params: { tmuxSessionId: string }, servi
   const { sendSshCommand } = services;
   const tmuxSession = await getTmuxSession(params);
   const machine = await getMachine(tmuxSession.machine_id);
-  sendSshCommand(
-    machine,
-    `'cat > /var/windautomat/sessions_log/${tmuxSession.id}}' < ~/sessions/${tmuxSession.id}.log`
-  );
+
+  if (!machine) {
+    logger.error("Machine not specified");
+    return;
+  }
+  const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
+
+  if (!(await privateKeyFile.exists())) {
+    logger.info(`No private key found for machine ${machine.id}`);
+    await createPrivateKeyFile(machine);
+  }
+
+  await $`mkdir -p $(pwd)/sessions_log`;
+
+  await $`scp -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn}:~/sessions/${tmuxSession.id}.log $(pwd)/sessions_log/${tmuxSession.id}`;
+  // sendSshCommand(
+  //   machine,
+  //   `'cat > /var/windautomat/sessions_log/${tmuxSession.id}}' < ~/sessions/${tmuxSession.id}.log`
+  // );
 }
