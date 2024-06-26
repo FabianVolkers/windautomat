@@ -503,3 +503,6 @@ windautomat-linux-x64*
 docs/api/schemas/*
 docs/api/examples/*
 docs/api/results/*
+
+session_logs
+sessions_log
