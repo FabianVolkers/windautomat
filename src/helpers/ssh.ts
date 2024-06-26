@@ -7,6 +7,7 @@ import {
   getActiveTmuxSessionForMachine
 } from "../modules/tmuxSessions/tmuxSessions.logic";
 import type { TmuxSession } from "../modules/tmuxSessions/tmuxSessions.schema";
+import { getTask, updateTask } from "../modules/tasks/tasks.logic";
 
 export function privateKeyFileName(machineId: string) {
   if (!machineId) {
@@ -76,13 +77,22 @@ export async function sendTmuxCommand(
   machine: Machine,
   args: string[] | string,
   callback: Function,
-  tmuxSessionId?: string
+  taskId?: string
 ) {
-  const session = await getOrCreateTmuxSession(machine, tmuxSessionId);
+  const session = await getOrCreateTmuxSession(machine);
 
   if (!session) {
     logger.error("No active tmux session available, aborting command");
     return;
+  }
+
+  if (taskId) {
+    const task = await getTask({ id: taskId });
+    task.options.tmux_session_id = session.id;
+
+    const taskDTO = { id: task.id, options: task.options };
+
+    await updateTask(taskDTO);
   }
 
   const waitForSignal = crypto.randomUUID();
