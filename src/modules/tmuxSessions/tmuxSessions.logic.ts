@@ -4,6 +4,8 @@ import { createPrivateKeyFile, privateKeyFileName, sendSshCommand } from "../../
 import { getMachine } from "../machines/machines.logic";
 import type { TmuxSession, TmuxSessionUpdateDTO } from "./tmuxSessions.schema";
 import { logger } from "../../logger";
+import { config } from "../../config";
+import type { ValidConfig } from "../../config/config.schema";
 
 export async function getActiveTmuxSessionForMachine(params: { machineId: string }, services = { sql }) {
   const { machineId } = params;
@@ -167,9 +169,9 @@ export async function getTmuxSessionLog(params: { tmuxSessionId: string }, servi
     await createPrivateKeyFile(machine);
   }
 
-  await $`mkdir -p $(pwd)/sessions_log`;
+  await $`mkdir -p ${(config as ValidConfig).TMUX_SESSIONS_LOG_DIR}`;
 
-  await $`scp -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn}:~/sessions/${tmuxSession.id}.log $(pwd)/sessions_log/${tmuxSession.id}`;
+  await $`scp -oStrictHostKeyChecking=no -oIdentitiesOnly=yes -i ${privateKeyFile} windautomat@${machine.fqdn}:~/sessions/${tmuxSession.id}.log ${(config as ValidConfig).TMUX_SESSIONS_LOG_DIR}/${tmuxSession.id}`;
   // sendSshCommand(
   //   machine,
   //   `'cat > /var/windautomat/sessions_log/${tmuxSession.id}}' < ~/sessions/${tmuxSession.id}.log`

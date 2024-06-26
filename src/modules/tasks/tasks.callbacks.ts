@@ -6,6 +6,8 @@ import { getTmuxSessionLog } from "../tmuxSessions/tmuxSessions.logic";
 import type { TaskCallbacks } from "../types";
 import { getTask, updateTask } from "./tasks.logic";
 import type { TaskCommand } from "./tasks.schema";
+import { config } from "../../config";
+import type { ValidConfig } from "../../config/config.schema";
 
 async function globalOnSuccess(taskId: string) {
   logger.info(`Successfully completed task ${taskId}.`);
@@ -18,7 +20,8 @@ async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
   const task = await getTask({ id: taskId });
 
   if (task && task.options.tmux_session_id) {
-    const logTail = await $`tail $(pwd)/sessions_log/${task.options.tmux_session_id}`.text();
+    const logTail =
+      await $`tail ${(config as ValidConfig).TMUX_SESSIONS_LOG_DIR}/${task.options.tmux_session_id}`.text();
     logger.warn(logTail);
   }
   await updateTask({ id: taskId, status: "failed" });
