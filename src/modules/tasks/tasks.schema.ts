@@ -41,6 +41,9 @@ const taskScheduleDTOSchema = taskSchema
 
 export type TaskScheduleDTO = z.infer<typeof taskScheduleDTOSchema>;
 
+const taskUpdateDTOSchema = taskSchema.partial().required({ id: true });
+export type TaskUpdateDTO = z.infer<typeof taskUpdateDTOSchema>;
+
 const notifyPayloadSchema = z.object({
   timestamp: z.date(),
   operation: z.enum(["UPDATE", "INSERT", "DELETE"]),
