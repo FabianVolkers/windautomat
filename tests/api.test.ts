@@ -1,5 +1,5 @@
 import { test, beforeAll, expect } from "bun:test";
-import { JSONRPCClient, type JSONRPCResponse } from "json-rpc-2.0";
+import { JSONRPCClient } from "json-rpc-2.0";
 import { machineSchema } from "../src/modules/machines/machines.schema";
 
 let client: JSONRPCClient;
