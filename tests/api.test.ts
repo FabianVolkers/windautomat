@@ -23,24 +23,54 @@ beforeAll(async () => {
   );
 });
 
-const resources = [["machine"], ["application"]];
+const resources = [
+  ["machine"],
+  ["application"],
+  ["deployment"],
+  ["config"],
+  ["hypervisor"],
+  ["task"],
+  ["operatingSystem"]
+];
+const methodVerbs = ["get", "create", "update", "delete"];
 
 describe.each(resources)("%s has required test modules", async (resource) => {
-  test.each(["get", "create", "update", "delete"])("%s output.json exists", (verb) => {
-    const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
-    const methodName = `${verb}${resourceTitleCase}`;
-    expect(async () => {
-      await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.output.json`);
-    }).not.toThrow();
-  });
+  const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
+  describe.each(methodVerbs)(`%s${resourceTitleCase} dependencies exists`, (verb) => {
+    test.each(["input", "output"])(`${resource}s.${verb}.%s.json exists`, (direction) => {
+      expect(async () => {
+        await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.${direction}.json`);
+      }).not.toThrow();
+    });
 
-  test.each(["get", "create", "update", "delete"])("%s input.json exists", (verb) => {
-    const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
-    const methodName = `${verb}${resourceTitleCase}`;
-    expect(async () => {
-      await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.input.json`);
-    }).not.toThrow();
+    const verbTitleCase = verb.charAt(0).toUpperCase() + verb.slice(1);
+
+    test(`${resource}${verbTitleCase}DTOSchema exists`, () => {
+      let dtoSchema;
+      expect(async () => {
+        dtoSchema = (await import(`../src/modules/${resource}s/${resource}s.schema`))[
+          `${resource}${verbTitleCase}DTOSchema`
+        ];
+      }).not.toThrow();
+
+      expect(dtoSchema).not.toBeUndefined();
+    });
   });
+  //   test.each(["get", "create", "update", "delete"])("%s output.json exists", (verb) => {
+  //     const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
+  //     const methodName = `${verb}${resourceTitleCase}`;
+  //     expect(async () => {
+  //       await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.output.json`);
+  //     }).not.toThrow();
+  //   });
+
+  //   test.each(["get", "create", "update", "delete"])("%s input.json exists", (verb) => {
+  //     const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
+  //     const methodName = `${verb}${resourceTitleCase}`;
+  //     expect(async () => {
+  //       await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.input.json`);
+  //     }).not.toThrow();
+  //   });
   // const getMethodName = `get${resourceTitleCase}s`
   // test(`${getMethodName} test files exist`, () => {
   //     expect(async () => {
@@ -51,6 +81,10 @@ describe.each(resources)("%s has required test modules", async (resource) => {
 
 describe.each(resources)("%s CRUD", async (resource) => {
   const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
+
+  test.each(methodVerbs)(`%s${resourceTitleCase}`, async (verb) => {
+    const methodName = `${verb}${resourceTitleCase}s`;
+  });
 
   const getMethodName = `get${resourceTitleCase}s`;
   const getMethodOutput = await import(
