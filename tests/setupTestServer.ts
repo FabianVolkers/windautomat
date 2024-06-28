@@ -8,12 +8,12 @@ beforeAll(async () => {
   logger.info("Starting test environment");
   proc = Bun.spawn(["bun", "run", "src/index.ts"], {
     env: {
-      POSTGRES_HOST: "127.0.0.1",
-      POSTGRES_DATABASE: "windautomat-test",
-      POSTGRES_USER: "windautomat",
-      POSTGRES_PASSWORD: "windautomat",
-      POSTGRES_REJECT_UNAUTHORIZED: "false",
-      POSTGRES_DISABLE_SSL: "true"
+      POSTGRES_HOST: Bun.env.WINDAUTOMAT_TEST_POSTGRES_HOST,
+      POSTGRES_DATABASE: Bun.env.WINDAUTOMAT_TEST_POSTGRES_DATABASE,
+      POSTGRES_USER: Bun.env.WINDAUTOMAT_TEST_POSTGRES_USER,
+      POSTGRES_PASSWORD: Bun.env.WINDAUTOMAT_TEST_POSTGRES_PASSWORD,
+      POSTGRES_REJECT_UNAUTHORIZED: Bun.env.WINDAUTOMAT_TEST_POSTGRES_REJECT_UNAUTHORIZED,
+      POSTGRES_DISABLE_SSL: Bun.env.WINDAUTOMAT_TEST_POSTGRES_DISABLE_SSL
     }
   });
 
