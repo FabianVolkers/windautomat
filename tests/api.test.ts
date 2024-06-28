@@ -62,33 +62,50 @@ describe.each(resources)("%s CRUD", async (resource) => {
   const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
 
   test.each(methodVerbs)(`%s${resourceTitleCase}`, async (verb) => {
-    const methodName = `${verb}${resourceTitleCase}s`;
+    const methodName = `${verb}${resourceTitleCase}`;
+    const methodInput = (
+      await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.input.json`)
+    ).params;
+    const methodOutput = (
+      await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.output.json`)
+    ).result;
+    const resourceSchema = (await import(`../src/modules/${resource}s/${resource}s.schema`))[
+      `${resource}Schema`
+    ];
+
+    let res = await client.request(methodName, methodInput);
+
+    expect(res).not.toBeUndefined();
+    expect(resourceSchema.parse(res)).toEqual(res);
+    delete res.id;
+    delete methodOutput.id;
+    expect(res).toEqual(methodOutput);
   });
 
-  const getMethodName = `get${resourceTitleCase}s`;
-  const getMethodOutput = await import(
-    `../src/modules/${resource}s/__tests__/data/${resource}s.get.output.json`
-  );
-  const resourceSchema = (await import(`../src/modules/${resource}s/${resource}s.schema`))[
-    `${resource}Schema`
-  ];
-  test(getMethodName, async () => {
-    const res = await client.request(getMethodName, {});
-    expect(res.length > 0);
-    expect(resourceSchema.parse(res[0])).toEqual(res[0]);
-  });
+  //   const getMethodName = `get${resourceTitleCase}s`;
+  //   const getMethodOutput = await import(
+  //     `../src/modules/${resource}s/__tests__/data/${resource}s.get.output.json`
+  //   );
+  //   const resourceSchema = (await import(`../src/modules/${resource}s/${resource}s.schema`))[
+  //     `${resource}Schema`
+  //   ];
+  //   test(getMethodName, async () => {
+  //     const res = await client.request(getMethodName, {});
+  //     expect(res.length > 0);
+  //     expect(resourceSchema.parse(res[0])).toEqual(res[0]);
+  //   });
 
-  test.skip("getMachines", async () => {
-    const res = await client.request("getMachines", {});
+  //   test.skip("getMachines", async () => {
+  //     const res = await client.request("getMachines", {});
 
-    expect(res.length > 0);
-    expect(machineSchema.parse(res[0])).toEqual(res[0]);
-  });
+  //     expect(res.length > 0);
+  //     expect(machineSchema.parse(res[0])).toEqual(res[0]);
+  //   });
 
-  test.skip("createMachine", async () => {
-    const machineDTO = (await import("../src/modules/machines/__tests__/data/machines.create.input.json"))
-      .params;
+  //   test.skip("createMachine", async () => {
+  //     const machineDTO = (await import("../src/modules/machines/__tests__/data/machines.create.input.json"))
+  //       .params;
 
-    const res = await client.request("createMachine", machineDTO);
-  });
+  //     const res = await client.request("createMachine", machineDTO);
+  //   });
 });
