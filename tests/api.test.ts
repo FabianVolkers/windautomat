@@ -63,15 +63,12 @@ describe.each(resources)("%s CRUD", async (resource) => {
 
   test.each(methodVerbs)(`%s${resourceTitleCase}`, async (verb) => {
     const methodName = `${verb}${resourceTitleCase}`;
-    const methodInput = (
-      await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.input.json`)
-    ).params;
-    const methodOutput = (
-      await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.output.json`)
-    ).result;
-    const resourceSchema = (await import(`../src/modules/${resource}s/${resource}s.schema`))[
-      `${resource}Schema`
-    ];
+    const resourceModule = `../src/modules/${resource}s`;
+    const methodInput = (await import(`${resourceModule}/__tests__/data/${resource}s.${verb}.input.json`))
+      .params;
+    const methodOutput = (await import(`${resourceModule}/__tests__/data/${resource}s.${verb}.output.json`))
+      .result;
+    const resourceSchema = (await import(`${resourceModule}/${resource}s.schema`))[`${resource}Schema`];
 
     let res = await client.request(methodName, methodInput);
 
