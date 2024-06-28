@@ -7,6 +7,10 @@ beforeAll(async () => {
     .filter(([k, v]) => k.startsWith(envVarPrefix))
     .map(([k, v]) => `export ${k.replace(envVarPrefix, "")}=${v};`)
     .join(" ");
-  console.log(configVars);
+
   await $`${{ raw: configVars }} bash scripts/setup_test_db.sh`;
+
+  const migrate = (await import("../src/db/db.logic")).migrate;
+
+  await migrate("up");
 });
