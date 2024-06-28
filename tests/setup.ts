@@ -11,8 +11,8 @@ beforeAll(async () => {
   await loadInitialConfig();
   await reloadConfig({
     BITWARDEN_ACCESS_TOKEN: "supersecret",
-    POSTGRES_USER: "windautomat",
-    POSTGRES_DATABASE: "windautomat",
-    POSTGRES_PASSWORD: "windautomat"
+    POSTGRES_USER: Bun.env.WINDAUTOMAT_TEST_POSTGRES_USER,
+    POSTGRES_DATABASE: Bun.env.WINDAUTOMAT_TEST_POSTGRES_DATABASE,
+    POSTGRES_PASSWORD: Bun.env.WINDAUTOMAT_TEST_POSTGRES_PASSWORD
   });
 });
