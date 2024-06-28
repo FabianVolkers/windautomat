@@ -6,7 +6,16 @@ let proc: Subprocess<SpawnOptions.Writable, SpawnOptions.Readable, SpawnOptions.
 
 beforeAll(async () => {
   logger.info("Starting test environment");
-  proc = Bun.spawn(["bun", "run", "src/index.ts"]);
+  proc = Bun.spawn(["bun", "run", "src/index.ts"], {
+    env: {
+      POSTGRES_HOST: "127.0.0.1",
+      POSTGRES_DATABASE: "windautomat-test",
+      POSTGRES_USER: "windautomat",
+      POSTGRES_PASSWORD: "windautomat",
+      POSTGRES_REJECT_UNAUTHORIZED: "false",
+      POSTGRES_DISABLE_SSL: "true"
+    }
+  });
 
   const decoder = new TextDecoder();
 
