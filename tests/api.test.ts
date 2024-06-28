@@ -56,27 +56,6 @@ describe.each(resources)("%s has required test modules", async (resource) => {
       expect(dtoSchema).not.toBeUndefined();
     });
   });
-  //   test.each(["get", "create", "update", "delete"])("%s output.json exists", (verb) => {
-  //     const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
-  //     const methodName = `${verb}${resourceTitleCase}`;
-  //     expect(async () => {
-  //       await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.output.json`);
-  //     }).not.toThrow();
-  //   });
-
-  //   test.each(["get", "create", "update", "delete"])("%s input.json exists", (verb) => {
-  //     const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
-  //     const methodName = `${verb}${resourceTitleCase}`;
-  //     expect(async () => {
-  //       await import(`../src/modules/${resource}s/__tests__/data/${resource}s.${verb}.input.json`);
-  //     }).not.toThrow();
-  //   });
-  // const getMethodName = `get${resourceTitleCase}s`
-  // test(`${getMethodName} test files exist`, () => {
-  //     expect(async () => {
-  //         await import(`../src/modules/${resource}s/__tests__/data/${resource}s.get.output.json`)
-  //     }).not.toThrow()
-  // })
 });
 
 describe.each(resources)("%s CRUD", async (resource) => {
