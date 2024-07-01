@@ -23,9 +23,10 @@ VALUES
     'debian-12',
     '12.6.0',
     'debian'
-  )
+  );
+
 INSERT INTO
-  windautomat.hypvervisors
+  windautomat.hypervisors
 VALUES
   (
     '49834f47-fc60-4f92-b290-a920fecb43e1',
@@ -39,11 +40,11 @@ VALUES
 
 INSERT INTO
   windautomat.machines (
-    'id',
-    'type',
-    'operating_system_id',
-    'fqdn',
-    'ssh_private_key__bitwarden_secret_id'
+    id,
+    type,
+    operating_system_id,
+    fqdn,
+    ssh_private_key__bitwarden_secret_id
   )
 VALUES
   (
@@ -55,7 +56,9 @@ VALUES
   );
 
 INSERT INTO
-  windautomat.virtual_machine_details (
+  windautomat.virtual_machine_details
+VALUES
+  (
     600,
     '49834f47-fc60-4f92-b290-a920fecb43e1',
     '359d887e-40a7-43c0-8ef2-5db9438645b8'
