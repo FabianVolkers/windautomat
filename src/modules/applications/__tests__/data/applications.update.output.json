@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "result": {
+    "id": "88a4bc01-9cb6-4001-a07c-b842657e6f81",
+    "name": "tactical-rmm",
+    "version_available": "v0.19.0",
+    "config_table": "config_tactical_rmm",
+    "includes_os_upgrade": false,
+    "module_name": "tacticalRmm"
+  }
+}
