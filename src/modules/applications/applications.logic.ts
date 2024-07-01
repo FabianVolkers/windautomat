@@ -3,11 +3,12 @@ import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type {
   Application,
   ApplicationCreateDTO,
+  ApplicationGetMultiDTO,
   ApplicationID,
   ApplicationUpdateDTO
 } from "./applications.schema";
 
-export async function getApplications(params?: Partial<Application>, services = { sql }) {
+export async function getApplications(params?: ApplicationGetMultiDTO, services = { sql }) {
   const { sql } = services;
 
   const queryParams = sqlQueryParams(params);
