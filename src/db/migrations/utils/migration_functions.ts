@@ -1,3 +1,5 @@
+import { config } from "../../../config";
+import type { ValidConfig } from "../../../config/config.schema";
 import { sql } from "../../sql";
 
 export async function migration_functions() {
@@ -13,7 +15,11 @@ export async function migration_functions() {
     $BODY$;
   `;
 
-  await sql` ALTER FUNCTION windautomat.columnexists (text, text) OWNER TO windautomat; `;
+  await sql`
+    ALTER FUNCTION windautomat.columnexists (text, text) OWNER TO ${sql(
+      (config as ValidConfig).POSTGRES_USER
+    )};
+  `;
 
   await sql`
     CREATE
@@ -39,7 +45,11 @@ export async function migration_functions() {
     $BODY$;
   `;
 
-  await sql` ALTER PROCEDURE windautomat.renamecolumnifexists (text, text, text) OWNER TO windautomat; `;
+  await sql`
+    ALTER PROCEDURE windautomat.renamecolumnifexists (text, text, text) OWNER TO ${sql(
+      (config as ValidConfig).POSTGRES_USER
+    )};
+  `;
 
   await sql`
     CREATE
@@ -55,5 +65,9 @@ export async function migration_functions() {
     $BODY$;
   `;
 
-  await sql` ALTER PROCEDURE windautomat.renameconstraintifexists (text, text, text) OWNER TO windautomat; `;
+  await sql`
+    ALTER PROCEDURE windautomat.renameconstraintifexists (text, text, text) OWNER TO ${sql(
+      (config as ValidConfig).POSTGRES_USER
+    )};
+  `;
 }
