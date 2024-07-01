@@ -20,9 +20,9 @@ export const applicationUpdateDTOSchema = applicationSchema.partial().required({
 
 export type ApplicationUpdateDTO = z.infer<typeof applicationUpdateDTOSchema>;
 
-export const applicationIdSchema = applicationSchema.pick({ id: true });
+const applicationIdSchema = applicationSchema.pick({ id: true });
 
-export type ApplicationID = z.infer<typeof applicationIdSchema>;
+type ApplicationID = z.infer<typeof applicationIdSchema>;
 
 export const applicationGetOneDTOSchema = applicationIdSchema;
 
@@ -31,3 +31,7 @@ export type ApplicationGetOneDTO = z.infer<typeof applicationGetOneDTOSchema>;
 export const applicationGetMultiDTOSchema = applicationSchema.partial();
 
 export type ApplicationGetMultiDTO = z.infer<typeof applicationGetMultiDTOSchema>;
+
+export const applicationDeleteDTOSchema = applicationIdSchema;
+
+export type ApplicationDeleteDTO = z.infer<typeof applicationDeleteDTOSchema>;
