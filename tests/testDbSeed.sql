@@ -9,7 +9,7 @@ VALUES
   (
     '88a4bc01-9cb6-4001-a07c-b842657e6f81',
     'tactical-rmm',
-    '0.18.2',
+    'v0.18.2',
     'config_tactical_rmm',
     FALSE,
     'tacticalRmm'
