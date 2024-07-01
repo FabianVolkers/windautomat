@@ -1,5 +1,5 @@
 import { $ } from "bun";
-import { beforeAll } from "bun:test";
+import { afterAll, beforeAll } from "bun:test";
 import { config } from "../src/config";
 import type { ValidConfig } from "../src/config/config.schema";
 
@@ -17,4 +17,12 @@ beforeAll(async () => {
   await migrate("up");
 
   await $`psql ${(config as ValidConfig).POSTGRES_DATABASE} < ./tests/testDbSeed.sql`;
+});
+
+afterAll(async () => {
+  const { sql } = await import("../src/db/sql");
+
+  await sql.end();
+
+  await $`dropdb -f ${(config as ValidConfig).POSTGRES_DATABASE}`;
 });
