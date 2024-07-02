@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "method": "createHypervisor",
+  "params": {
+    "fqdn": "192.0.2.10",
+    "node_name": "pve",
+    "pve_backup_storage": "pbs-01",
+    "pve_storage_pool": "hddpool",
+    "pve_token_id": "test@pve!test"
+  },
+  "id": 17
+}
