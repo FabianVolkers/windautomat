@@ -96,17 +96,40 @@ export async function getMachines(params?: MachineGetManyDTO, services = { sql }
 export async function updateMachine(params: MachineUpdateDTO, services = { sql }) {
   const { sql } = services;
 
-  const machineDTO = params;
+  const machineTableParams = { ...params };
+  delete machineTableParams.vm_id;
+  delete machineTableParams.hypervisor_id;
 
-  const [machine] = await sql<Machine[]>`
-    UPDATE windautomat.machines
-    SET
-      ${sql(machineDTO)}
-    WHERE
-      id = ${machineDTO.id}
-    RETURNING
-      *;
-  `;
+  const vmDetailsTableParams = {
+    id: params.vm_id,
+    hypervisor_id: params.hypervisor_id
+  };
+
+  for (const [key, value] of Object.entries(vmDetailsTableParams)) {
+    if (value === undefined) delete vmDetailsTableParams[key as "id" | "hypervisor_id"];
+  }
+
+  await sql.begin(async (sql) => {
+    await sql`
+      UPDATE windautomat.machines
+      SET
+        ${sql(machineTableParams)}
+      WHERE
+        id = ${machineTableParams.id};
+    `;
+
+    if (Object.entries(vmDetailsTableParams).length > 0) {
+      await sql`
+        UPDATE windautomat.virtual_machine_details
+        SET
+          ${sql(vmDetailsTableParams)}
+        WHERE
+          machine_id = ${machineTableParams.id};
+      `;
+    }
+  });
+
+  const machine = await getMachine({ id: params.id });
 
   return machine;
 }
