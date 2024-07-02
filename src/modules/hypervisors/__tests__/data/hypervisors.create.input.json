@@ -6,7 +6,8 @@
     "node_name": "pve",
     "pve_backup_storage": "pbs-01",
     "pve_storage_pool": "hddpool",
-    "pve_token_id": "test@pve!test"
+    "pve_token_id": "test@pve!test",
+    "pve_secret__bitwarden_secret_id": "97f83a3b-efa2-4795-81e1-8ded060a2d40"
   },
   "id": 17
 }

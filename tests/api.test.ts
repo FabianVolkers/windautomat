@@ -74,14 +74,18 @@ describe.each(resources)("%s CRUD", async (resource) => {
       .params;
     const methodOutput = (await import(`${resourceModule}/__tests__/data/${resource}s.${verb}.output.json`))
       .result;
-    const resourceSchema = (await import(`${resourceModule}/${resource}s.schema`))[`${resource}Schema`];
+    const schema = await import(`${resourceModule}/${resource}s.schema`);
+    const resourceSchema = schema[`${resource}Schema`];
+    const resourceSchemaDB = schema[`${resource}SchemaDB`];
 
     let res = await client.request(methodName, methodInput);
 
     expect(res).not.toBeUndefined();
     const resObj = Array.isArray(res) ? res[0] : res;
     if (verb !== "delete") {
-      expect(resourceSchema.parse(resObj)).toEqual(resObj);
+      let schemaToParse = resourceSchemaDB && verb !== "getOne" ? resourceSchemaDB : resourceSchema;
+
+      expect(schemaToParse.parse(resObj)).toEqual(resObj);
     }
 
     if (verb === "create") {
