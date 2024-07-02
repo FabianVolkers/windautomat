@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "method": "deleteApplication",
+  "params": {
+    "id": "88a4bc01-9cb6-4001-a07c-b842657e6f81"
+  },
+  "id": 17
+}
