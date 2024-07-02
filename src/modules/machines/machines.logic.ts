@@ -1,7 +1,14 @@
 import { sql } from "../../db/sql";
 import { resolveSecrets } from "../../bitwarden";
 import { sqlAnd, sqlQueryParams } from "../../helpers/db";
-import type { Machine, MachineCreateDTO, MachineGetOneDTO, MachineUpdateDTO } from "./machines.schema";
+import type {
+  Machine,
+  MachineCreateDTO,
+  MachineDeleteDTO,
+  MachineGetManyDTO,
+  MachineGetOneDTO,
+  MachineUpdateDTO
+} from "./machines.schema";
 
 export async function getMachineForDeployment(deploymentId: string, services = { sql }) {
   const { sql } = services;
@@ -48,7 +55,7 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
   return machine;
 }
 
-export async function getMachines(params?: Partial<Machine>, services = { sql }) {
+export async function getMachines(params?: MachineGetManyDTO, services = { sql }) {
   const { sql } = services;
 
   let realParams: any = params;
@@ -104,7 +111,7 @@ export async function updateMachine(params: MachineUpdateDTO, services = { sql }
   return machine;
 }
 
-export async function deleteMachine(params: MachineUpdateDTO, services = { sql }) {
+export async function deleteMachine(params: MachineDeleteDTO, services = { sql }) {
   const { sql } = services;
 
   await sql`

@@ -3,6 +3,7 @@ import type {
   Machine,
   MachineCreateDTO,
   MachineDeleteDTO,
+  MachineGetManyDTO,
   MachineGetOneDTO,
   MachineUpdateDTO
 } from "./machines.schema";
@@ -15,7 +16,7 @@ export async function getMachine(params: MachineGetOneDTO, serverParams: IServer
   return machine;
 }
 
-export async function getMachines(params: Partial<Machine>, serverParams: IServerParams) {
+export async function getMachines(params: MachineGetManyDTO, serverParams: IServerParams) {
   const { getMachines } = serverParams.modules;
 
   const machines = await getMachines(params);
