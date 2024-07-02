@@ -39,7 +39,7 @@ export async function createOperatingSystem(params: OperatingSystemCreateDTO, se
   return operatingSystem;
 }
 
-export async function udpateOperatingSystem(params: OperatingSystemUpdateDTO, services = { sql }) {
+export async function updateOperatingSystem(params: OperatingSystemUpdateDTO, services = { sql }) {
   const { sql } = services;
 
   const [operatingSystem] = await sql<OperatingSystem[]>`
