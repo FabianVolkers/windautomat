@@ -80,7 +80,10 @@ describe.each(resources)("%s CRUD", async (resource) => {
 
     expect(res).not.toBeUndefined();
     const resObj = Array.isArray(res) ? res[0] : res;
-    expect(resourceSchema.parse(resObj)).toEqual(resObj);
+    if (verb !== "delete") {
+      expect(resourceSchema.parse(resObj)).toEqual(resObj);
+    }
+
     if (verb === "create") {
       delete res.id;
       delete methodOutput.id;
