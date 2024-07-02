@@ -64,4 +64,6 @@ export async function deleteApplication(params: ApplicationDeleteDTO, services =
     WHERE
       id = ${params.id};
   `;
+
+  return;
 }
