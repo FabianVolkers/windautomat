@@ -34,11 +34,16 @@ export const DeploymentsWindow = (props: any) => {
           {/* {Object.entries(deploymentsByHypervisor).forEach((k,v) => (
           <TreeViewExpandable sectionName={k} sectionItems={v}/>
         ))} */}
-          <TreeViewExpandable
-            sectionName="Baremetal"
-            // sectionItems={[{ id: "124", name: "test-compiter", machine_fqdn: "hostname" }]}
-            sectionItems={deploymentsByHypervisor.baremetal}
-          />
+          {deploymentsByHypervisor.baremetal ? (
+            <TreeViewExpandable
+              sectionName="Baremetal"
+              // sectionItems={[{ id: "124", name: "test-compiter", machine_fqdn: "hostname" }]}
+              sectionItems={deploymentsByHypervisor.baremetal}
+            />
+          ) : (
+            ""
+          )}
+
           <li>
             <details open>
               <summary>Oerenburg</summary>
