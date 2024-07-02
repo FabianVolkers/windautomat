@@ -1,3 +1,4 @@
+import { getSecret } from "../../bitwarden";
 import { logger } from "../../logger";
 import type { Hypervisor } from "../../modules/hypervisors/hypervisors.schema";
 
@@ -8,10 +9,11 @@ export async function performApiCall(
   requestBody?: any
 ) {
   logger.debug(`${method} ${endpoint}`);
+  const pve_secret = await getSecret(pve.pve_secret__bitwarden_secret_id);
   const response = await fetch(`https://${pve.fqdn}:8006/api2/json/nodes/${pve.node_name}${endpoint}`, {
     method: method,
     headers: {
-      Authorization: `PVEAPIToken=${pve.pve_token_id}=${pve.pve_secret}`
+      Authorization: `PVEAPIToken=${pve.pve_token_id}=${pve_secret}`
     },
     body: requestBody,
     tls: { rejectUnauthorized: false }
