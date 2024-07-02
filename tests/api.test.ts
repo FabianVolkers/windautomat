@@ -87,31 +87,4 @@ describe.each(resources)("%s CRUD", async (resource) => {
     }
     expect(res).toEqual(methodOutput);
   });
-
-  //   const getMethodName = `get${resourceTitleCase}s`;
-  //   const getMethodOutput = await import(
-  //     `../src/modules/${resource}s/__tests__/data/${resource}s.get.output.json`
-  //   );
-  //   const resourceSchema = (await import(`../src/modules/${resource}s/${resource}s.schema`))[
-  //     `${resource}Schema`
-  //   ];
-  //   test(getMethodName, async () => {
-  //     const res = await client.request(getMethodName, {});
-  //     expect(res.length > 0);
-  //     expect(resourceSchema.parse(res[0])).toEqual(res[0]);
-  //   });
-
-  //   test.skip("getMachines", async () => {
-  //     const res = await client.request("getMachines", {});
-
-  //     expect(res.length > 0);
-  //     expect(machineSchema.parse(res[0])).toEqual(res[0]);
-  //   });
-
-  //   test.skip("createMachine", async () => {
-  //     const machineDTO = (await import("../src/modules/machines/__tests__/data/machines.create.input.json"))
-  //       .params;
-
-  //     const res = await client.request("createMachine", machineDTO);
-  //   });
 });
