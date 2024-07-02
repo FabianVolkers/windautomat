@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { schemaExtensions } from "../zodSchemaExtensions";
 
-const hypervisorSchema = z.object({
+export const hypervisorSchema = z.object({
   id: z.string().uuid(),
   fqdn: schemaExtensions.fqdn,
   node_name: z.string().max(128),
