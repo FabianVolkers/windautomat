@@ -23,6 +23,12 @@ VALUES
     'debian-12',
     'v12.6.0',
     'debian'
+  ),
+  (
+    'b5e123ed-86bb-4802-9cc5-3b8c38d52ea5',
+    'debian-77',
+    'v77.6.0',
+    'debian'
   );
 
 INSERT INTO
