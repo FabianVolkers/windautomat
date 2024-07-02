@@ -5,6 +5,7 @@ import { operatingSystemMethods } from "./operatingSystems";
 import { machineMethods } from "./machines";
 import { deploymentMethods } from "./deployments";
 import { taskMethods } from "./tasks/tasks.methods";
+import { hypervisorMethods } from "./hypervisors";
 
 export const enabledRPCMethods: any = {
   ...applicationMethods,
@@ -13,5 +14,6 @@ export const enabledRPCMethods: any = {
   ...operatingSystemMethods,
   ...machineMethods,
   ...deploymentMethods,
-  ...taskMethods
+  ...taskMethods,
+  ...hypervisorMethods
 };
