@@ -1,5 +1,19 @@
 import type { IServerParams } from "../../rpc";
-import type { Machine, MachineCreateDTO, MachineID, MachineUpdateDTO } from "./machines.schema";
+import type {
+  Machine,
+  MachineCreateDTO,
+  MachineDeleteDTO,
+  MachineGetOneDTO,
+  MachineUpdateDTO
+} from "./machines.schema";
+
+export async function getMachine(params: MachineGetOneDTO, serverParams: IServerParams) {
+  const { getMachine } = serverParams.modules;
+
+  const machine = await getMachine(params);
+
+  return machine;
+}
 
 export async function getMachines(params: Partial<Machine>, serverParams: IServerParams) {
   const { getMachines } = serverParams.modules;
@@ -25,7 +39,7 @@ export async function createMachine(params: MachineCreateDTO, serverParams: ISer
   return machine;
 }
 
-export async function deleteMachine(params: MachineID, serverParams: IServerParams) {
+export async function deleteMachine(params: MachineDeleteDTO, serverParams: IServerParams) {
   const { deleteMachine } = serverParams.modules;
 
   await deleteMachine(params);
