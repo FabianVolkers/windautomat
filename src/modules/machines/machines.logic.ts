@@ -40,7 +40,7 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       virtual_machine_details.hypervisor_id
     FROM
       windautomat.machines
-      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
+      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.id
     WHERE
       machines.id = ${params.id};
   `;
@@ -92,7 +92,7 @@ export async function deleteMachine(params: MachineUpdateDTO, services = { sql }
   await sql`
     DELETE FROM windautomat.machines
     WHERE
-      machine_id = ${params.id}
+      id = ${params.id}
   `;
 }
 
