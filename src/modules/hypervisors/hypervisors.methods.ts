@@ -9,7 +9,7 @@ import type { IServerParams } from "../../rpc";
 
 export async function getHypervisor(params: HypervisorGetOneDTO, serverParams: IServerParams) {
   const { getHypervisors } = serverParams.modules;
-  const [hypervisor] = getHypervisors(params);
+  const [hypervisor] = await getHypervisors(params);
 
   return hypervisor;
 }
