@@ -10,10 +10,10 @@ import { hypervisorMethods } from "./hypervisors";
 export const enabledRPCMethods: any = {
   ...applicationMethods,
   ...configMethods,
-  ...encryptionMethods,
-  ...operatingSystemMethods,
-  ...machineMethods,
   ...deploymentMethods,
-  ...taskMethods,
-  ...hypervisorMethods
+  ...encryptionMethods,
+  ...hypervisorMethods,
+  ...machineMethods,
+  ...operatingSystemMethods,
+  ...taskMethods
 };
