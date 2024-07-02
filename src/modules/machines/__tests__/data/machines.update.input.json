@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "method": "updateMachine",
+  "params": {
+    "id": "359d887e-40a7-43c0-8ef2-5db9438645b8",
+    "fqdn": "10.25.77.11"
+  },
+  "id": 17
+}
