@@ -17,7 +17,7 @@ export async function getOperatingSystems(params?: OperatingSystemGetMultiDTO, s
     SELECT
       *
     FROM
-      operating_systems ${queryParams.length > 0
+      windautomat.operating_systems ${queryParams.length > 0
       ? sql`
           WHERE
             ${sqlAnd(queryParams)}
