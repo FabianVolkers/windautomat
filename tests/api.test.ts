@@ -63,7 +63,8 @@ describe.each(resources)("%s CRUD", async (resource) => {
 
   test.each(methodVerbs)(`%s${resourceTitleCase}`, async (verb) => {
     let methodName;
-    if (verb in ["getOne", "getMulti"]) {
+    if (["getOne", "getMulti"].includes(verb)) {
+      console.log(verb);
       methodName = `get${resourceTitleCase}${verb == "getMulti" ? "s" : ""}`;
     } else {
       methodName = `${verb}${resourceTitleCase}`;
