@@ -25,10 +25,10 @@ export async function getMachineForDeployment(deploymentId: string, services = {
   return machine;
 }
 
-export async function getMachine(params: MachineGetOneDTO, services = { sql, resolveSecrets }) {
-  const { sql, resolveSecrets } = services;
+export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
+  const { sql } = services;
 
-  const [m] = await sql<Machine[]>`
+  const [machine] = await sql<Machine[]>`
     SELECT
       machines.id,
       machines.type,
@@ -44,8 +44,6 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql, res
     WHERE
       machines.id = ${params.id};
   `;
-
-  const machine = (await resolveSecrets(m)) as Machine;
 
   return machine;
 }
