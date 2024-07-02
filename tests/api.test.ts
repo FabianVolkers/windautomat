@@ -64,7 +64,6 @@ describe.each(resources)("%s CRUD", async (resource) => {
   test.each(methodVerbs)(`%s${resourceTitleCase}`, async (verb) => {
     let methodName;
     if (["getOne", "getMulti"].includes(verb)) {
-      console.log(verb);
       methodName = `get${resourceTitleCase}${verb == "getMulti" ? "s" : ""}`;
     } else {
       methodName = `${verb}${resourceTitleCase}`;
@@ -80,7 +79,8 @@ describe.each(resources)("%s CRUD", async (resource) => {
     let res = await client.request(methodName, methodInput);
 
     expect(res).not.toBeUndefined();
-    expect(resourceSchema.parse(res)).toEqual(res);
+    const resObj = Array.isArray(res) ? res[0] : res;
+    expect(resourceSchema.parse(resObj)).toEqual(resObj);
     delete res.id;
     delete methodOutput.id;
     expect(res).toEqual(methodOutput);
