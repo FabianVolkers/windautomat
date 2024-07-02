@@ -26,19 +26,17 @@ export async function getApplication(params: ApplicationGetOneDTO, serverParams:
 export async function createApplication(params: ApplicationCreateDTO, serverParams: IServerParams) {
   const { createApplication } = serverParams.modules;
 
-  const application = await createApplication(params);
-
-  return application;
+  return await createApplication(params);
 }
 
 export async function deleteApplication(params: ApplicationDeleteDTO, serverParams: IServerParams) {
   const { deleteApplication } = serverParams.modules;
 
-  await deleteApplication(params);
+  return await deleteApplication(params);
 }
 
 export async function updateApplication(params: ApplicationUpdateDTO, serverParams: IServerParams) {
   const { updateApplication } = serverParams.modules;
 
-  await updateApplication(params);
+  return await updateApplication(params);
 }
