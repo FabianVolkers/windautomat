@@ -41,7 +41,8 @@
     "matrix:login": "bun run src/integrations/matrix/auth.ts",
     "compile": "bun build --compile --sourcemap --target=bun-darwin-arm64 src/index.ts --outfile windautomat-darwin-arm64",
     "bundle": "bun build --sourcemap --target bun src/index.ts --outdir dist",
-    "deploy": "bun run scripts/deploy.ts"
+    "deploy": "bun run scripts/deploy.ts",
+    "test:api": "bash ./scripts/test_api.sh"
   },
   "type": "module"
 }
