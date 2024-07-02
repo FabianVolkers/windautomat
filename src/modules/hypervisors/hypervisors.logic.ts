@@ -6,11 +6,15 @@ import type {
   HypervisorCreateDTO,
   HypervisorDB,
   HypervisorDeleteDTO,
-  HypervisorGetDTO,
+  HypervisorGetManyDTO,
+  HypervisorGetOneDTO,
   HypervisorUpdateDTO
 } from "./hypervisors.schema";
 
-export async function getHypervisor(params: HypervisorGetDTO, services = { getHypervisors, resolveSecrets }) {
+export async function getHypervisor(
+  params: HypervisorGetOneDTO,
+  services = { getHypervisors, resolveSecrets }
+) {
   const { getHypervisors, resolveSecrets } = services;
 
   const [hv] = await getHypervisors(params);
@@ -19,7 +23,7 @@ export async function getHypervisor(params: HypervisorGetDTO, services = { getHy
   return hypervisor;
 }
 
-export async function getHypervisors(params?: Partial<Hypervisor>, services = { sql }) {
+export async function getHypervisors(params?: HypervisorGetManyDTO, services = { sql }) {
   const { sql } = services;
 
   const queryParams = sqlQueryParams(params);
