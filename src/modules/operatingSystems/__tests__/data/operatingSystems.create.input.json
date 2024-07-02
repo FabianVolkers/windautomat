@@ -1,0 +1,10 @@
+{
+  "jsonrpc": "2.0",
+  "method": "createOperatingSystem",
+  "params": {
+    "name": "arch",
+    "version_available": "v2024.06.01",
+    "module_name": "arch"
+  },
+  "id": 17
+}
