@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "result": {
+    "id": "198be6e8-8dd3-4b15-b755-8f7aff1cef3e",
+    "type": "baremetal",
+    "operating_system_id": "d6053b87-ca8d-4604-8b17-712bc4c88fac",
+    "fqdn": "bare.metal.test.com",
+    "ssh_private_key__bitwarden_secret_id": "423e273d-91b2-4181-bea5-e9a7eb55eefa",
+    "operating_system_update_available": false
+  }
+}
