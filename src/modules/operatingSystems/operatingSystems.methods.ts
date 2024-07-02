@@ -33,11 +33,11 @@ export async function createOperatingSystem(params: OperatingSystemCreateDTO, se
 export async function deleteOperatingSystem(params: OperatingSystemID, serverParams: IServerParams) {
   const { deleteOperatingSystem } = serverParams.modules;
 
-  await deleteOperatingSystem(params);
+  return await deleteOperatingSystem(params);
 }
 
 export async function updateOperatingSystem(params: OperatingSystemUpdateDTO, serverParams: IServerParams) {
   const { updateOperatingSystem } = serverParams.modules;
 
-  await updateOperatingSystem(params);
+  return await updateOperatingSystem(params);
 }
