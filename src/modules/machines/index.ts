@@ -1,8 +1,8 @@
-import { getMachines } from "./machines.methods";
+import * as rpcMethods from "./machines.methods";
 import * as logic from "./machines.logic";
 
 export const machineMethods = {
-  getMachines
+  ...rpcMethods
 };
 
 export const machineModule = {
