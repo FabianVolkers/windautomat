@@ -42,6 +42,15 @@ VALUES
     'c9eccbaf-7575-45f2-8eb1-b1a000a319bf',
     'PBS-oer',
     'hddpool'
+  ),
+  (
+    'f4f222c0-ca11-4a33-bea8-a1cb995a00f8',
+    '192.0.2.17',
+    'pve-test',
+    'testeroni@pve!testing',
+    'c9eccbaf-7575-45f2-8eb1-b1a000a319bf',
+    'PBS-test',
+    'testpool'
   );
 
 INSERT INTO
