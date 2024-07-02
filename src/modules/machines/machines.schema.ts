@@ -7,8 +7,6 @@ export const machineSchema = z.object({
   operating_system_id: z.string().uuid(),
   fqdn: schemaExtensions.fqdn,
   ssh_private_key__bitwarden_secret_id: z.string().uuid(),
-  ssh_private_key_password__bitwarden_secret_id: z.string().uuid(),
-  sudo_password__bitwarden_secret_id: z.string().uuid(),
   vm_id: z.number().int().positive().optional(),
   hypervisor_id: z.string().uuid().optional(),
   operating_system_update_available: z.boolean().default(false)
