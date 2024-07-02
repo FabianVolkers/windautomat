@@ -91,6 +91,7 @@ export async function resolveSecrets(dbo: { [index: string]: string }) {
     const secret = await getSecret(value);
     if (secret) {
       dbo[key.replace(DB_SECRET_IDENTIFIER, "")] = secret;
+      delete dbo[key];
     } else {
       logger.error(`Unable to find secret ${key} ${value}`);
     }
