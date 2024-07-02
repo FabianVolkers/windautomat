@@ -28,9 +28,9 @@ export const applicationGetOneDTOSchema = applicationIdSchema;
 
 export type ApplicationGetOneDTO = z.infer<typeof applicationGetOneDTOSchema>;
 
-export const applicationGetMultiDTOSchema = applicationSchema.partial();
+export const applicationGetManyDTOSchema = applicationSchema.partial();
 
-export type ApplicationGetMultiDTO = z.infer<typeof applicationGetMultiDTOSchema>;
+export type ApplicationGetManyDTO = z.infer<typeof applicationGetManyDTOSchema>;
 
 export const applicationDeleteDTOSchema = applicationIdSchema;
 

@@ -2,12 +2,12 @@ import type { IServerParams } from "../../rpc";
 import type {
   OperatingSystemCreateDTO,
   OperatingSystemDeleteDTO,
-  OperatingSystemGetMultiDTO,
+  OperatingSystemGetManyDTO,
   OperatingSystemGetOneDTO,
   OperatingSystemUpdateDTO
 } from "./operatingSystems.schema";
 
-export async function getOperatingSystems(params: OperatingSystemGetMultiDTO, serverParams: IServerParams) {
+export async function getOperatingSystems(params: OperatingSystemGetManyDTO, serverParams: IServerParams) {
   const { getOperatingSystems } = serverParams.modules;
 
   const operatingSystems = await getOperatingSystems(params);

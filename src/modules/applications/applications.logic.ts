@@ -4,11 +4,11 @@ import type {
   Application,
   ApplicationCreateDTO,
   ApplicationDeleteDTO,
-  ApplicationGetMultiDTO,
+  ApplicationGetManyDTO,
   ApplicationUpdateDTO
 } from "./applications.schema";
 
-export async function getApplications(params?: ApplicationGetMultiDTO, services = { sql }) {
+export async function getApplications(params?: ApplicationGetManyDTO, services = { sql }) {
   const { sql } = services;
 
   const queryParams = sqlQueryParams(params);

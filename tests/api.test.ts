@@ -32,7 +32,7 @@ const resources = [
   ["task"],
   ["operatingSystem"]
 ];
-const methodVerbs = ["getOne", "getMulti", "create", "update", "delete"];
+const methodVerbs = ["getOne", "getMany", "create", "update", "delete"];
 
 describe.each(resources)("%s has required test modules", async (resource) => {
   const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
@@ -63,8 +63,8 @@ describe.each(resources)("%s CRUD", async (resource) => {
 
   test.each(methodVerbs)(`%s${resourceTitleCase}`, async (verb) => {
     let methodName;
-    if (["getOne", "getMulti"].includes(verb)) {
-      methodName = `get${resourceTitleCase}${verb == "getMulti" ? "s" : ""}`;
+    if (["getOne", "getMany"].includes(verb)) {
+      methodName = `get${resourceTitleCase}${verb == "getMany" ? "s" : ""}`;
     } else {
       methodName = `${verb}${resourceTitleCase}`;
     }

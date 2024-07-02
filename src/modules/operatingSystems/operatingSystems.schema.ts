@@ -23,8 +23,8 @@ const operatingSystemIdSchema = operatingSystemSchema.pick({ id: true });
 export const operatingSystemGetOneDTOSchema = operatingSystemIdSchema;
 export type OperatingSystemGetOneDTO = z.infer<typeof operatingSystemGetOneDTOSchema>;
 
-export const operatingSystemGetMultiDTOSchema = operatingSystemSchema.partial();
-export type OperatingSystemGetMultiDTO = z.infer<typeof operatingSystemGetMultiDTOSchema>;
+export const operatingSystemGetManyDTOSchema = operatingSystemSchema.partial();
+export type OperatingSystemGetManyDTO = z.infer<typeof operatingSystemGetManyDTOSchema>;
 
 export const operatingSystemDeleteDTOSchema = operatingSystemIdSchema;
 export type OperatingSystemDeleteDTO = z.infer<typeof operatingSystemDeleteDTOSchema>;

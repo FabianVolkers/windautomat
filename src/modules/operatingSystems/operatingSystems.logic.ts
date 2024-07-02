@@ -4,11 +4,11 @@ import type {
   OperatingSystem,
   OperatingSystemCreateDTO,
   OperatingSystemDeleteDTO,
-  OperatingSystemGetMultiDTO,
+  OperatingSystemGetManyDTO,
   OperatingSystemUpdateDTO
 } from "./operatingSystems.schema";
 
-export async function getOperatingSystems(params?: OperatingSystemGetMultiDTO, services = { sql }) {
+export async function getOperatingSystems(params?: OperatingSystemGetManyDTO, services = { sql }) {
   const { sql } = services;
 
   const queryParams = sqlQueryParams(params);

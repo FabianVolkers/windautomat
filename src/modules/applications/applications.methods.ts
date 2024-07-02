@@ -2,12 +2,12 @@ import type { IServerParams } from "../../rpc";
 import type {
   ApplicationCreateDTO,
   ApplicationDeleteDTO,
-  ApplicationGetMultiDTO,
+  ApplicationGetManyDTO,
   ApplicationGetOneDTO,
   ApplicationUpdateDTO
 } from "./applications.schema";
 
-export async function getApplications(params: ApplicationGetMultiDTO, serverParams: IServerParams) {
+export async function getApplications(params: ApplicationGetManyDTO, serverParams: IServerParams) {
   const { getApplications } = serverParams.modules;
 
   const applications = await getApplications(params);
