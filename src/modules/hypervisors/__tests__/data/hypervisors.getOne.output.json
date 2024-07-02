@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "result": {
+    "id": "49834f47-fc60-4f92-b290-a920fecb43e1",
+    "fqdn": "10.25.0.24",
+    "node_name": "pve-a",
+    "pve_backup_storage": "PBS-oer",
+    "pve_storage_pool": "hddpool",
+    "pve_token_id": "windautomat_test@pve!windautomat_test",
+    "pve_secret": "9ee1dd76-d27f-4d31-8c15-e15d52830ed3"
+  }
+}

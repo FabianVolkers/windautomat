@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "method": "getHypervisor",
+  "params": {
+    "id": "49834f47-fc60-4f92-b290-a920fecb43e1"
+  },
+  "id": 17
+}
