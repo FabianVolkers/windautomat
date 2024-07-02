@@ -1,12 +1,13 @@
 import type { IServerParams } from "../../rpc";
 import type {
-  OperatingSystem,
   OperatingSystemCreateDTO,
-  OperatingSystemID,
+  OperatingSystemDeleteDTO,
+  OperatingSystemGetMultiDTO,
+  OperatingSystemGetOneDTO,
   OperatingSystemUpdateDTO
 } from "./operatingSystems.schema";
 
-export async function getOperatingSystems(params: Partial<OperatingSystem>, serverParams: IServerParams) {
+export async function getOperatingSystems(params: OperatingSystemGetMultiDTO, serverParams: IServerParams) {
   const { getOperatingSystems } = serverParams.modules;
 
   const operatingSystems = await getOperatingSystems(params);
@@ -14,7 +15,7 @@ export async function getOperatingSystems(params: Partial<OperatingSystem>, serv
   return operatingSystems;
 }
 
-export async function getOperatingSystem(params: OperatingSystemID, serverParams: IServerParams) {
+export async function getOperatingSystem(params: OperatingSystemGetOneDTO, serverParams: IServerParams) {
   const { getOperatingSystems } = serverParams.modules;
 
   const [operatingSystem] = await getOperatingSystems(params);
@@ -30,7 +31,7 @@ export async function createOperatingSystem(params: OperatingSystemCreateDTO, se
   return application;
 }
 
-export async function deleteOperatingSystem(params: OperatingSystemID, serverParams: IServerParams) {
+export async function deleteOperatingSystem(params: OperatingSystemDeleteDTO, serverParams: IServerParams) {
   const { deleteOperatingSystem } = serverParams.modules;
 
   return await deleteOperatingSystem(params);

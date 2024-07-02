@@ -3,11 +3,12 @@ import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type {
   OperatingSystem,
   OperatingSystemCreateDTO,
-  OperatingSystemID,
+  OperatingSystemDeleteDTO,
+  OperatingSystemGetMultiDTO,
   OperatingSystemUpdateDTO
 } from "./operatingSystems.schema";
 
-export async function getOperatingSystems(params?: Partial<OperatingSystem>, services = { sql }) {
+export async function getOperatingSystems(params?: OperatingSystemGetMultiDTO, services = { sql }) {
   const { sql } = services;
 
   const queryParams = sqlQueryParams(params);
@@ -55,7 +56,7 @@ export async function updateOperatingSystem(params: OperatingSystemUpdateDTO, se
   return operatingSystem;
 }
 
-export async function deleteOperatingSystem(params: OperatingSystemID, services = { sql }) {
+export async function deleteOperatingSystem(params: OperatingSystemDeleteDTO, services = { sql }) {
   const { sql } = services;
 
   await sql`
