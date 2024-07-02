@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "method": "deleteMachine",
+  "params": {
+    "id": "c91c058b-6dd5-4a79-bf68-95a84b337a2d"
+  },
+  "id": 17
+}
