@@ -8,6 +8,6 @@
     "pve_backup_storage": "PBS-oer",
     "pve_storage_pool": "hddpool",
     "pve_token_id": "windautomat_test@pve!windautomat_test",
-    "pve_secret": "9ee1dd76-d27f-4d31-8c15-e15d52830ed3"
+    "pve_secret__bitwarden_secret_id": "c9eccbaf-7575-45f2-8eb1-b1a000a319bf"
   }
 }
