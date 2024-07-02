@@ -40,7 +40,7 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       virtual_machine_details.hypervisor_id
     FROM
       windautomat.machines
-      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.id
+      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
     WHERE
       machines.id = ${params.id};
   `;
@@ -51,13 +51,31 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
 export async function getMachines(params?: Partial<Machine>, services = { sql }) {
   const { sql } = services;
 
-  const queryParams = sqlQueryParams(params);
+  let realParams: any = params;
+  if (params?.id) {
+    realParams = {
+      ...params,
+      "machines.id": params.id
+    };
+    delete realParams.id;
+  }
+
+  const queryParams = sqlQueryParams(realParams);
 
   const machines = await sql<Machine[]>`
     SELECT
-      *
+      machines.id,
+      machines.type,
+      machines.operating_system_id,
+      machines.fqdn,
+      machines.ssh_private_key__bitwarden_secret_id,
+      machines.operating_system_update_available,
+      virtual_machine_details.id AS vm_id,
+      virtual_machine_details.hypervisor_id
     FROM
-      windautomat.machines ${queryParams.length > 0
+      windautomat.machines
+      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id ${queryParams.length >
+    0
       ? sql`
           WHERE
             ${sqlAnd(queryParams)}
