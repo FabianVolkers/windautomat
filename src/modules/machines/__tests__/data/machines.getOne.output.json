@@ -1,0 +1,14 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "result": {
+    "id": "359d887e-40a7-43c0-8ef2-5db9438645b8",
+    "type": "virtual",
+    "operating_system_id": "d6053b87-ca8d-4604-8b17-712bc4c88fac",
+    "fqdn": "10.25.77.10",
+    "ssh_private_key": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACCSUBbFDyhF0t1RrehDzvm2JjbELjgTqZbSvSAwUHMlVwAAAKAaW81zGlvN\ncwAAAAtzc2gtZWQyNTUxOQAAACCSUBbFDyhF0t1RrehDzvm2JjbELjgTqZbSvSAwUHMlVw\nAAAEAyKdQhetGolMcDVVG0ih3PvQYCWnLecEh0btASJYSLs5JQFsUPKEXS3VGt6EPO+bYm\nNsQuOBOpltK9IDBQcyVXAAAAGndpbmRhdXRvbWF0QHdpbmRyZXNlcnZlLmRlAQID\n-----END OPENSSH PRIVATE KEY-----\n",
+    "operating_system_update_available": false,
+    "hypervisor_id": "49834f47-fc60-4f92-b290-a920fecb43e1",
+    "vm_id": 600
+  }
+}
