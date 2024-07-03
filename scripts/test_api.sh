@@ -4,7 +4,10 @@ set -o allexport
 source $ENV_FILE
 set +o allexport
 
-bash ./scripts/setup_test_db.sh
+if [ -n "$POSTGRES_SYSTEM_USER" ];
+then
+    bash ./scripts/setup_test_db.sh
+fi
 
 bun --env-file=./$ENV_FILE db:migrate > /dev/null
 
