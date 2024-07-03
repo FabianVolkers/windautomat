@@ -76,6 +76,8 @@ export async function createDeployment(params: DeploymentCreateDTO, services = {
     RETURNING
       *;
   `;
+
+  return deployment;
 }
 
 export async function deleteDeployment(params: DeploymentID, services = { sql }) {
