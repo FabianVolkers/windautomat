@@ -1,6 +1,6 @@
 import { test, beforeAll, expect, describe } from "bun:test";
 import { JSONRPCClient } from "json-rpc-2.0";
-import { machineSchema } from "../src/modules/machines/machines.schema";
+import { type ZodFirstPartySchemaTypes, type ZodObject } from "zod";
 
 let client: JSONRPCClient;
 
@@ -66,20 +66,24 @@ describe.each(resources)("%s CRUD", async (resource) => {
   const resourceTitleCase = resource.charAt(0).toUpperCase() + resource.slice(1);
 
   describe.each(methodVerbs)(`%s${resourceTitleCase}`, async (verb) => {
+    const verbTitleCase = verb.charAt(0).toUpperCase() + verb.slice(1);
+
     let methodName;
     if (["getOne", "getMany"].includes(verb)) {
       methodName = `get${resourceTitleCase}${verb == "getMany" ? "s" : ""}`;
     } else {
       methodName = `${verb}${resourceTitleCase}`;
     }
+
+    const resourceModule = `../src/modules/${resource}s`;
+    const schema = await import(`${resourceModule}/${resource}s.schema`);
+    const resourceSchema = schema[`${resource}Schema`];
+
     test.skipIf(skips.includes(methodName))("Correct request works", async () => {
-      const resourceModule = `../src/modules/${resource}s`;
       const methodInput = (await import(`${resourceModule}/__tests__/data/${resource}s.${verb}.input.json`))
         .params;
       const methodOutput = (await import(`${resourceModule}/__tests__/data/${resource}s.${verb}.output.json`))
         .result;
-      const schema = await import(`${resourceModule}/${resource}s.schema`);
-      const resourceSchema = schema[`${resource}Schema`];
 
       let res = await client.request(methodName, methodInput);
 
@@ -94,6 +98,36 @@ describe.each(resources)("%s CRUD", async (resource) => {
         delete methodOutput.id;
       }
       expect(res).toEqual(methodOutput);
+    });
+
+    // TODO: implement fuzzing test
+    // look at dto and generate extreme type variants as well as incorrect types to send
+    test.skip("Incorrect DTO rejects", async () => {
+      const dtoSchema: ZodObject<any> = (await import(`../src/modules/${resource}s/${resource}s.schema`))[
+        `${resource}${verbTitleCase}DTOSchema`
+      ];
+
+      const invalidDTO = {};
+
+      for (const [key, schema] of Object.entries(dtoSchema.shape)) {
+        let typeDef;
+        if (schema.unwrap) {
+          const innerSchema = schema.unwrap();
+          if (innerSchema._def.innerType) {
+            typeDef = innerSchema._def.innerType._def;
+          } else {
+            typeDef = (schema.unwrap() as ZodFirstPartySchemaTypes)._def;
+          }
+        } else if (schema._def.innerType) {
+          typeDef = schema._def.innerType._def;
+        } else {
+          typeDef = (schema as ZodFirstPartySchemaTypes)._def;
+        }
+
+        console.log(typeDef);
+
+        console.log(key, typeDef.typeName);
+      }
     });
   });
 });
