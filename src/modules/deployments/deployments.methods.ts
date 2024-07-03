@@ -12,7 +12,7 @@ import { configMethods } from "../configs";
 
 export async function getDeployment(params: DeploymentGetOneDTO, serverParams: IServerParams) {
   const { getDeployments } = serverParams.modules;
-  const [deployment] = getDeployments(params);
+  const [deployment] = await getDeployments(params);
 
   return deployment;
 }
