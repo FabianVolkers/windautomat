@@ -1,3 +1,5 @@
+set -euxo pipefail
+
 ENV_FILE=.env.test
 
 set -o allexport
