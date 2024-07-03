@@ -95,25 +95,25 @@ function generateMethodMarkdown(
 ) {
   return `### ${methodName}
 
-  #### DTO Schema
-  
-  \`\`\`json
-  ${paramSchema}
-  \`\`\`
-  
-  #### Example
-  
-  \`\`\`json
-  ${example}
-  \`\`\`
-  
-  #### Results
-  
-  \`\`\`json
-  ${result}
-  \`\`\`
-  
-  `;
+#### DTO Schema
+
+\`\`\`json
+${paramSchema}
+\`\`\`
+
+#### Example
+
+\`\`\`json
+${example}
+\`\`\`
+
+#### Results
+
+\`\`\`json
+${result}
+\`\`\`
+
+`;
 }
 
 const baseMarkdown = `# JSON-RPC Methods
@@ -158,7 +158,7 @@ async function generate() {
 
   const markdown = `${baseMarkdown}${tableOfContents}${modulesMarkdown}`;
 
-  await Bun.write("./docs/methods.md", markdown);
+  await Bun.write("./docs/usage/methods.md", markdown);
 
   await $`bun run prettier ./docs/methods.md --tab-width 4 --write`;
 }
