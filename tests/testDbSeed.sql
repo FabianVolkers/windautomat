@@ -105,4 +105,12 @@ VALUES
     FALSE,
     '359d887e-40a7-43c0-8ef2-5db9438645b8',
     TRUE
+  ),
+  (
+    'f4d98b10-df8e-4ea3-8ec5-f1347f6ecf26',
+    '88a4bc01-9cb6-4001-a07c-b842657e6f81',
+    'v0.18.0',
+    FALSE,
+    '359d887e-40a7-43c0-8ef2-5db9438645b8',
+    TRUE
   )
