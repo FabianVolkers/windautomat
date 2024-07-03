@@ -1,7 +1,8 @@
 INSERT INTO
   windautomat.config_tables
 VALUES
-  ('config_tactical_rmm');
+  ('config_tactical_rmm'),
+  ('config_univention');
 
 INSERT INTO
   windautomat.applications
@@ -13,6 +14,14 @@ VALUES
     'config_tactical_rmm',
     FALSE,
     'tacticalRmm'
+  ),
+  (
+    '3a6e63d0-eb11-4963-9eb5-5e3045698b31',
+    'univention-corporate-server',
+    'v5.0-8',
+    'config_univention',
+    TRUE,
+    'univention'
   );
 
 INSERT INTO
@@ -68,6 +77,13 @@ VALUES
     'd6053b87-ca8d-4604-8b17-712bc4c88fac',
     '10.25.77.10',
     'f0ea26f1-e5d5-42ee-9c20-b1a000b56015'
+  ),
+  (
+    'c91c058b-6dd5-4a79-bf68-95a84b337a2d',
+    'virtual',
+    'd6053b87-ca8d-4604-8b17-712bc4c88fac',
+    '192.0.2.20',
+    '856a004d-25aa-4dae-99e4-156f068c6aa8'
   );
 
 INSERT INTO
@@ -79,6 +95,14 @@ VALUES
     '359d887e-40a7-43c0-8ef2-5db9438645b8'
   );
 
--- INSERT INTO windautomat.deployments ('id', '') VALUES (
---     '4e3eb917-00d0-4bac-b410-066e4de9d8de',
--- )
+INSERT INTO
+  windautomat.deployments
+VALUES
+  (
+    '4e3eb917-00d0-4bac-b410-066e4de9d8de',
+    '88a4bc01-9cb6-4001-a07c-b842657e6f81',
+    'v0.18.0',
+    FALSE,
+    '359d887e-40a7-43c0-8ef2-5db9438645b8',
+    TRUE
+  )
