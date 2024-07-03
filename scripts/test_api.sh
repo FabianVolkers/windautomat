@@ -1,4 +1,4 @@
-set -euxo pipefail
+set -exo pipefail
 
 ENV_FILE=.env.test
 
