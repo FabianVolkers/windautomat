@@ -8,7 +8,7 @@ bash ./scripts/setup_test_db.sh
 
 bun --env-file=./$ENV_FILE db:migrate > /dev/null
 
-psql $POSTGRES_DATABASE < ./tests/testDbSeed.sql
+psql -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER $POSTGRES_DATABASE < ./tests/testDbSeed.sql
 
 bun --env-file=./$ENV_FILE run src/index.ts > /dev/null  &
 
@@ -24,4 +24,4 @@ bun --env-file=./$ENV_FILE test tests/api.test.ts $@
 
 kill -9 $BUN_SERVE_PID
 
-dropdb -f $POSTGRES_DATABASE
+dropdb -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER -f $POSTGRES_DATABASE
