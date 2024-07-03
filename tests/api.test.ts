@@ -27,9 +27,9 @@ const resources = [
   ["machine"],
   ["application"],
   ["deployment"],
-  ["config"],
+  //   ["config"],
   ["hypervisor"],
-  ["task"],
+  //   ["task"],
   ["operatingSystem"]
 ];
 const methodVerbs = ["getOne", "getMany", "create", "update", "delete"];
