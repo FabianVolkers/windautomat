@@ -6,7 +6,7 @@ import { jsxHandler } from "./handlers/jsx.handler";
 import { metricsHandler } from "./handlers/metrics.handler";
 import { optionsRequestHandler } from "./handlers/options.handler";
 import { redirect } from "./handlers/redirect.handler";
-import { statusHandler } from "./handlers/status.handler";
+import { statusLockedHandler, statusUnlockedHandler } from "./handlers/status.handler";
 import { websocketUpgradeHandler } from "./handlers/websocketUpgrade.handler";
 
 type RouterEntry = ["GET" | "POST" | "OPTIONS", RegExp, Handler];
@@ -27,7 +27,7 @@ export async function registerRoutes() {
   if (config.BITWARDEN_ACCESS_TOKEN) {
     const { jsonRPCHandler } = await import("./handlers/jsonrpc.handler");
     routes = [
-      ["GET", /\/status/, statusHandler],
+      ["GET", /\/status/, statusUnlockedHandler],
       ["POST", /\/json-rpc/, jsonRPCHandler],
       ["GET", /^\/pty-socket$/, websocketUpgradeHandler],
       ["GET", /^\/(?:home|update-password)$/, jsxHandler],
@@ -38,7 +38,7 @@ export async function registerRoutes() {
     const { unlockHandler } = await import("./handlers/unlock.handler");
     const isEncrypted = await Bun.file(config.ENCRYTPED_MASTER_KEY_FILE).exists();
     routes = [
-      ["GET", /\/status/, statusHandler],
+      ["GET", /\/status/, statusLockedHandler],
       ["POST", /\/json-rpc$/, unlockHandler],
       ["GET", /^\/unlock$/, isEncrypted ? jsxHandler : redirect("/lock", 302)],
       ["GET", /^\/(?:lock)$/, jsxHandler],
