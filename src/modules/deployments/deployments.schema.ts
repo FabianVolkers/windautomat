@@ -20,6 +20,13 @@ export const deploymentUpdateDTOSchema = deploymentSchema.partial().required({ i
 
 export type DeploymentUpdateDTO = z.infer<typeof deploymentUpdateDTOSchema>;
 
-export const deploymentIdSchema = deploymentSchema.pick({ id: true });
+const deploymentIdSchema = deploymentSchema.pick({ id: true });
 
-export type DeploymentID = z.infer<typeof deploymentIdSchema>;
+export const deploymentGetOneDTOSchema = deploymentIdSchema;
+export type DeploymentGetOneDTO = z.infer<typeof deploymentGetOneDTOSchema>;
+
+export const deploymentDeleteDTOSchema = deploymentIdSchema;
+export type DeploymentDeleteDTO = z.infer<typeof deploymentDeleteDTOSchema>;
+
+export const deploymentGetManyDTOSchema = deploymentSchema.partial();
+export type DeploymentGetManyDTO = z.infer<typeof deploymentGetManyDTOSchema>;
