@@ -21,6 +21,7 @@ export async function serverEntrypoint() {
     i++;
     if (config.BITWARDEN_ACCESS_TOKEN) {
       // start server with all methods
+      config.UNLOCKED = true;
       await startFullServer(intervalID, unlockServer);
     } else {
       if (i === 0) logger.info("Waiting for unlock");

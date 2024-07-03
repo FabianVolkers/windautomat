@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "method": "updateOperatingSystem",
+  "params": {
+    "id": "d6053b87-ca8d-4604-8b17-712bc4c88fac",
+    "version_available": "v12.7.0"
+  },
+  "id": 17
+}

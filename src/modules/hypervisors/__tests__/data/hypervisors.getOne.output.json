@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "result": {
+    "id": "49834f47-fc60-4f92-b290-a920fecb43e1",
+    "fqdn": "10.25.0.24",
+    "node_name": "pve-a",
+    "pve_backup_storage": "PBS-oer",
+    "pve_storage_pool": "hddpool",
+    "pve_token_id": "windautomat_test@pve!windautomat_test",
+    "pve_secret__bitwarden_secret_id": "c9eccbaf-7575-45f2-8eb1-b1a000a319bf"
+  }
+}

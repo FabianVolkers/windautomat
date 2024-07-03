@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "method": "getDeployment",
+  "params": {
+    "id": "4e3eb917-00d0-4bac-b410-066e4de9d8de"
+  },
+  "id": 17
+}

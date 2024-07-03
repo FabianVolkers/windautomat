@@ -9,10 +9,5 @@ beforeAll(async () => {
     MOD_DISABLE_BITWARDEN: "YES"
   });
   await loadInitialConfig();
-  await reloadConfig({
-    BITWARDEN_ACCESS_TOKEN: "supersecret",
-    POSTGRES_USER: "windautomat",
-    POSTGRES_DATABASE: "windautomat",
-    POSTGRES_PASSWORD: "windautomat"
-  });
+  await reloadConfig();
 });

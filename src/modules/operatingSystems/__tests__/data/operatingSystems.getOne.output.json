@@ -1,0 +1,10 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "result": {
+    "id": "d6053b87-ca8d-4604-8b17-712bc4c88fac",
+    "name": "debian-12",
+    "version_available": "v12.6.0",
+    "module_name": "debian"
+  }
+}

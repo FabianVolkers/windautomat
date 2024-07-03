@@ -17,6 +17,17 @@ function parseMethodName(methodName: string) {
   return [];
 }
 
+function correctModuleOperation(module: string, operation: string) {
+  if (module.endsWith("s")) {
+    operation = "getMany";
+    module = module.slice(0, module.length - 1);
+  } else if (operation === "get") {
+    operation = "getOne";
+  }
+
+  return [module, operation];
+}
+
 async function formatJson(jsonObject: any) {
   const formattedJson = await prettier.format(JSON.stringify(jsonObject), {
     config: "./.prettierrc.json",
@@ -27,6 +38,7 @@ async function formatJson(jsonObject: any) {
 
 async function generateParamJsonSchema(operation: string, module: string) {
   let schema;
+
   const schemaName = `${module}${operation.charAt(0).toUpperCase() + operation.slice(1)}DTOSchema`;
 
   const schemaModule = `${module}s.schema`;
@@ -83,25 +95,25 @@ function generateMethodMarkdown(
 ) {
   return `### ${methodName}
 
-  #### DTO Schema
-  
-  \`\`\`json
-  ${paramSchema}
-  \`\`\`
-  
-  #### Example
-  
-  \`\`\`json
-  ${example}
-  \`\`\`
-  
-  #### Results
-  
-  \`\`\`json
-  ${result}
-  \`\`\`
-  
-  `;
+#### DTO Schema
+
+\`\`\`json
+${paramSchema}
+\`\`\`
+
+#### Example
+
+\`\`\`json
+${example}
+\`\`\`
+
+#### Results
+
+\`\`\`json
+${result}
+\`\`\`
+
+`;
 }
 
 const baseMarkdown = `# JSON-RPC Methods
@@ -125,8 +137,9 @@ async function generate() {
   let n = 0;
 
   for (const methodName in enabledRPCMethods) {
-    const [operation, module] = parseMethodName(methodName);
+    let [operation, module] = parseMethodName(methodName);
     if (operation && module) {
+      [module, operation] = correctModuleOperation(module, operation);
       const paramSchema = await generateParamJsonSchema(operation, module);
       const example = await generateExample(operation, module);
       const result = await generateResult(operation, module);
@@ -145,7 +158,7 @@ async function generate() {
 
   const markdown = `${baseMarkdown}${tableOfContents}${modulesMarkdown}`;
 
-  await Bun.write("./docs/methods.md", markdown);
+  await Bun.write("./docs/usage/methods.md", markdown);
 
   await $`bun run prettier ./docs/methods.md --tab-width 4 --write`;
 }

@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "method": "getMachine",
+  "params": {
+    "id": "359d887e-40a7-43c0-8ef2-5db9438645b8"
+  },
+  "id": 17
+}

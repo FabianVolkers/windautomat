@@ -3,11 +3,12 @@ import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type {
   OperatingSystem,
   OperatingSystemCreateDTO,
-  OperatingSystemID,
+  OperatingSystemDeleteDTO,
+  OperatingSystemGetManyDTO,
   OperatingSystemUpdateDTO
 } from "./operatingSystems.schema";
 
-export async function getOperatingSystems(params?: Partial<OperatingSystem>, services = { sql }) {
+export async function getOperatingSystems(params?: OperatingSystemGetManyDTO, services = { sql }) {
   const { sql } = services;
 
   const queryParams = sqlQueryParams(params);
@@ -16,7 +17,7 @@ export async function getOperatingSystems(params?: Partial<OperatingSystem>, ser
     SELECT
       *
     FROM
-      operating_systems ${queryParams.length > 0
+      windautomat.operating_systems ${queryParams.length > 0
       ? sql`
           WHERE
             ${sqlAnd(queryParams)}
@@ -39,7 +40,7 @@ export async function createOperatingSystem(params: OperatingSystemCreateDTO, se
   return operatingSystem;
 }
 
-export async function udpateOperatingSystem(params: OperatingSystemUpdateDTO, services = { sql }) {
+export async function updateOperatingSystem(params: OperatingSystemUpdateDTO, services = { sql }) {
   const { sql } = services;
 
   const [operatingSystem] = await sql<OperatingSystem[]>`
@@ -55,7 +56,7 @@ export async function udpateOperatingSystem(params: OperatingSystemUpdateDTO, se
   return operatingSystem;
 }
 
-export async function deleteOperatingSystem(params: OperatingSystemID, services = { sql }) {
+export async function deleteOperatingSystem(params: OperatingSystemDeleteDTO, services = { sql }) {
   const { sql } = services;
 
   await sql`

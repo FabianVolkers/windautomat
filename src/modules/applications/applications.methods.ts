@@ -1,12 +1,13 @@
 import type { IServerParams } from "../../rpc";
 import type {
-  Application,
   ApplicationCreateDTO,
-  ApplicationID,
+  ApplicationDeleteDTO,
+  ApplicationGetManyDTO,
+  ApplicationGetOneDTO,
   ApplicationUpdateDTO
 } from "./applications.schema";
 
-export async function getApplications(params: Partial<Application>, serverParams: IServerParams) {
+export async function getApplications(params: ApplicationGetManyDTO, serverParams: IServerParams) {
   const { getApplications } = serverParams.modules;
 
   const applications = await getApplications(params);
@@ -14,10 +15,10 @@ export async function getApplications(params: Partial<Application>, serverParams
   return applications;
 }
 
-export async function getApplication(params: ApplicationID, serverParams: IServerParams) {
+export async function getApplication(params: ApplicationGetOneDTO, serverParams: IServerParams) {
   const { getApplications } = serverParams.modules;
 
-  const application = await getApplications(params);
+  const [application] = await getApplications(params);
 
   return application;
 }
@@ -25,19 +26,17 @@ export async function getApplication(params: ApplicationID, serverParams: IServe
 export async function createApplication(params: ApplicationCreateDTO, serverParams: IServerParams) {
   const { createApplication } = serverParams.modules;
 
-  const application = await createApplication(params);
-
-  return application;
+  return await createApplication(params);
 }
 
-export async function deleteApplication(params: ApplicationID, serverParams: IServerParams) {
+export async function deleteApplication(params: ApplicationDeleteDTO, serverParams: IServerParams) {
   const { deleteApplication } = serverParams.modules;
 
-  await deleteApplication(params);
+  return await deleteApplication(params);
 }
 
 export async function updateApplication(params: ApplicationUpdateDTO, serverParams: IServerParams) {
   const { updateApplication } = serverParams.modules;
 
-  await updateApplication(params);
+  return await updateApplication(params);
 }

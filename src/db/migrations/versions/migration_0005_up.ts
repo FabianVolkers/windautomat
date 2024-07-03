@@ -39,4 +39,11 @@ export async function migration_0005_up() {
     )
     EXECUTE FUNCTION notify_trigger ('id', 'status', 'machine_id', 'options');
   `;
+
+  await sql`
+    INSERT INTO
+      windautomat.migrations
+    VALUES
+      (5);
+  `;
 }

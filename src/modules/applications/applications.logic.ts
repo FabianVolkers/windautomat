@@ -3,11 +3,12 @@ import { sqlAnd, sqlQueryParams } from "../../helpers/db";
 import type {
   Application,
   ApplicationCreateDTO,
-  ApplicationID,
+  ApplicationDeleteDTO,
+  ApplicationGetManyDTO,
   ApplicationUpdateDTO
 } from "./applications.schema";
 
-export async function getApplications(params?: Partial<Application>, services = { sql }) {
+export async function getApplications(params?: ApplicationGetManyDTO, services = { sql }) {
   const { sql } = services;
 
   const queryParams = sqlQueryParams(params);
@@ -55,7 +56,7 @@ export async function updateApplication(params: ApplicationUpdateDTO, services =
   return application;
 }
 
-export async function deleteApplication(params: ApplicationID, services = { sql }) {
+export async function deleteApplication(params: ApplicationDeleteDTO, services = { sql }) {
   const { sql } = services;
 
   await sql`
@@ -63,4 +64,6 @@ export async function deleteApplication(params: ApplicationID, services = { sql 
     WHERE
       id = ${params.id};
   `;
+
+  return;
 }

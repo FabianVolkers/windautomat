@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "method": "getOperatingSystems",
+  "params": {
+    "id": "d6053b87-ca8d-4604-8b17-712bc4c88fac"
+  },
+  "id": 17
+}
