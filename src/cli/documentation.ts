@@ -27,6 +27,13 @@ async function formatJson(jsonObject: any) {
 
 async function generateParamJsonSchema(operation: string, module: string) {
   let schema;
+  if (module.endsWith("s")) {
+    operation = "getMany";
+    module = module.slice(0, module.length - 1);
+  } else if (operation === "get") {
+    operation = "getOne";
+  }
+
   const schemaName = `${module}${operation.charAt(0).toUpperCase() + operation.slice(1)}DTOSchema`;
 
   const schemaModule = `${module}s.schema`;
