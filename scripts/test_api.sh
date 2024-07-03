@@ -4,9 +4,11 @@ set -o allexport
 source $ENV_FILE
 set +o allexport
 
-if [ -n "$POSTGRES_SYSTEM_USER" ];
+if [ -n "$SYSTEM_POSTGRES_USER" ];
 then
     bash ./scripts/setup_test_db.sh
+else
+    echo "Var SYSTEM_POSTGRES_USER is unset, skipping db setup" 
 fi
 
 bun --env-file=./$ENV_FILE db:migrate > /dev/null
