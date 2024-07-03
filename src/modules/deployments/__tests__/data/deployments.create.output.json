@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 17,
+  "result": {
+    "id": "198be6e8-8dd3-4b15-b755-8f7aff1cef3e",
+    "application_id": "88a4bc01-9cb6-4001-a07c-b842657e6f81",
+    "version_installed": "v0.18.1",
+    "auto_update": false,
+    "machine_id": "359d887e-40a7-43c0-8ef2-5db9438645b8",
+    "application_update_available": false
+  }
+}

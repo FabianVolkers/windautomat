@@ -1,0 +1,11 @@
+{
+  "jsonrpc": "2.0",
+  "method": "createDeployment",
+  "params": {
+    "application_id": "88a4bc01-9cb6-4001-a07c-b842657e6f81",
+    "version_installed": "v0.18.1",
+    "auto_update": false,
+    "machine_id": "359d887e-40a7-43c0-8ef2-5db9438645b8"
+  },
+  "id": 17
+}
