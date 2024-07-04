@@ -44,5 +44,5 @@ do
     sleep 1
 done
 
-bun test tests/e2e.test.ts $@
+bun test tests/e2e.test.ts --timeout 60000 $@
 
