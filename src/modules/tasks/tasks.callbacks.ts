@@ -35,13 +35,15 @@ async function checkForUpdateOnSuccess(
   if (params.applicationUpdateAvailable) {
     await updateDeployment({
       id: task.deployment_id,
-      application_update_available: true
+      application_update_available: true,
+      last_update_check: Date.now().toString()
     });
 
     if (params.operatingSystemUpdateAvailable) {
       await updateMachine({
         id: task.machine_id,
-        operating_system_update_available: true
+        operating_system_update_available: true,
+        last_update_check: Date.now().toString()
       });
     }
   }
@@ -53,14 +55,16 @@ async function performUpdateOnSuccess(taskId: string) {
   if (task.options.application_id) {
     await updateDeployment({
       id: task.deployment_id,
-      application_update_available: false
+      application_update_available: false,
+      last_update: Date.now().toString()
     });
   }
 
   if (task.options.operating_system_id) {
     await updateMachine({
       id: task.machine_id,
-      operating_system_update_available: false
+      operating_system_update_available: false,
+      last_update: Date.now().toString()
     });
   }
   globalOnSuccess(taskId);
