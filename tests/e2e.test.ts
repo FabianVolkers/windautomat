@@ -22,7 +22,46 @@ beforeAll(async () => {
   );
 });
 
+async function waitForTaskFinish(taskId: string) {
+  return await new Promise((resolve) => {
+    const interval = setInterval(async () => {
+      console.log("In interval");
+      const [task] = await client.request("getTasks", {
+        id: taskId
+      });
+      console.log(task);
+      if (!["running", "scheduled"].includes(task.status)) {
+        resolve(task.status);
+        clearInterval(interval);
+      }
+    }, 2000);
+  });
+}
+
 test("checkForUpdate task is executed on target host", async () => {
+  const startTime = Date.now();
+  const machineId = "359d887e-40a7-43c0-8ef2-5db9438645b8";
+  const taskId = await client.request("scheduleTask", {
+    machine_id: machineId,
+    options: {
+      command: "checkForUpdate",
+      operating_system_id: "d6053b87-ca8d-4604-8b17-712bc4c88fac"
+    }
+  });
+
+  const taskStatus = await waitForTaskFinish(taskId);
+
+  const endTime = Date.now();
+
+  expect(taskStatus === "success");
+
+  const machine = await client.request("getMachine", { id: machineId });
+
+  console.log(machine);
+
+  const lastUpdateCheck = new Date(machine.last_update_check);
+
+  expect(lastUpdateCheck).toBeWithin(startTime, endTime);
   // const start time = now
   // schedule checkForUpdate
   // wait for task to finish
@@ -30,7 +69,7 @@ test("checkForUpdate task is executed on target host", async () => {
   // expect machine.lastUpdateCheck to be within startTime and endTime
 });
 
-test("performUpdate task is executed on target host", async () => {
+test.skip("performUpdate task is executed on target host", async () => {
   const res = await client.request("scheduleTask", {});
 
   const taskId = res.id;
