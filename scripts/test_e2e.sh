@@ -7,6 +7,7 @@ function clean_up {
 }
 
 trap clean_up EXIT
+trap clean_up SIGINT
 
 ENV_FILE=.env.test
 
