@@ -9,6 +9,7 @@ import type {
   MachineGetOneDTO,
   MachineUpdateDTO
 } from "./machines.schema";
+import { logger } from "../../logger";
 
 export async function getMachineForDeployment(deploymentId: string, services = { sql }) {
   const { sql } = services;
@@ -99,6 +100,8 @@ export async function getMachines(params?: MachineGetManyDTO, services = { sql }
 
 export async function updateMachine(params: MachineUpdateDTO, services = { sql }) {
   const { sql } = services;
+
+  logger.debug(`Updating machine with params: ${JSON.stringify(params)}`);
 
   const machineTableParams = { ...params };
   delete machineTableParams.vm_id;
