@@ -12,7 +12,7 @@ on:
       - "main"
 
 env:
-  BITWARDEN_ACCESS_TOKEN: supersecret
+  BITWARDEN_ACCESS_TOKEN: ${{ secrets.TEST_BITWARDEN_ACCESS_TOKEN }}
   POSTGRES_PASSWORD: windautomat
   POSTGRES_USER: windautomat
   POSTGRES_DATABASE: windautomat
