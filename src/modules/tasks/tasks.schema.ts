@@ -17,7 +17,6 @@ export type TaskOptions = z.infer<typeof taskOptionsSchema>;
 
 const taskSchema = z.object({
   id: z.string().uuid(),
-  command: taskCommandSchema,
   needs_task: z.string().uuid(),
   machine_id: z.string().uuid(),
   deployment_id: z.string().uuid(),
