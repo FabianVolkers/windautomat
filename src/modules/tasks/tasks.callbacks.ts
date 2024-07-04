@@ -39,7 +39,7 @@ async function checkForUpdateOnSuccess(
       last_update_check: Date.now().toString()
     });
 
-    if (params.operatingSystemUpdateAvailable && task.machine_id) {
+    if (params.operatingSystemUpdateAvailable) {
       await updateMachine({
         id: task.machine_id,
         operating_system_update_available: true,
@@ -60,7 +60,7 @@ async function performUpdateOnSuccess(taskId: string) {
     });
   }
 
-  if (task.options.operating_system_id && task.machine_id) {
+  if (task.options.operating_system_id) {
     await updateMachine({
       id: task.machine_id,
       operating_system_update_available: false,
