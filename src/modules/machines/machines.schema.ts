@@ -9,7 +9,9 @@ export const machineSchema = z.object({
   vm_id: z.number().int().positive().optional(),
   hypervisor_id: z.string().uuid().optional(),
   operating_system_update_available: z.boolean().default(false),
-  ssh_private_key__bitwarden_secret_id: z.string().uuid()
+  ssh_private_key__bitwarden_secret_id: z.string().uuid(),
+  last_update_check: z.string().datetime().optional(),
+  last_update: z.string().datetime().optional()
 });
 
 export type Machine = z.infer<typeof machineSchema>;
