@@ -3,20 +3,13 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "src/modules/**.ts"
-      - "src/db/**.sql"
-      - ".github/workflows/tests.api.yml"
+      - ".github/workflows/tests.e2e.yml"
     tags:
       - "**"
       - "!v**"
   pull_request:
     branches:
       - "main"
-    paths:
-      - "**"
-      - "!src/modules/**.ts"
-      - "!src/db/**.sql"
-      - "!.github/workflows/tests.api.yml"
 
 env:
   BITWARDEN_ACCESS_TOKEN: supersecret
