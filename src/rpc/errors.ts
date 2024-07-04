@@ -15,6 +15,7 @@ export const exceptionMiddleware: JSONRPCServerMiddleware<UnlockServerParams | I
       const mainIssue = error.issues[0];
       return createJSONRPCErrorResponse(request.id || "", 400, mainIssue.message);
     }
+    logger.error(error);
     logger.info(error.code);
     if (error.code >= 400 && error.code < 500) {
       logger.info(error);
