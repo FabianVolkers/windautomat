@@ -32,14 +32,14 @@ async function checkForUpdateOnSuccess(
   params: { applicationUpdateAvailable?: boolean; operatingSystemUpdateAvailable?: boolean }
 ) {
   const task = await getTask({ id: taskId });
-  if (params.applicationUpdateAvailable) {
+  if (params.applicationUpdateAvailable && task.deployment_id) {
     await updateDeployment({
       id: task.deployment_id,
       application_update_available: true,
       last_update_check: Date.now().toString()
     });
 
-    if (params.operatingSystemUpdateAvailable) {
+    if (params.operatingSystemUpdateAvailable && task.machine_id) {
       await updateMachine({
         id: task.machine_id,
         operating_system_update_available: true,
@@ -52,7 +52,7 @@ async function checkForUpdateOnSuccess(
 
 async function performUpdateOnSuccess(taskId: string) {
   const task = await getTask({ id: taskId });
-  if (task.options.application_id) {
+  if (task.options.application_id && task.deployment_id) {
     await updateDeployment({
       id: task.deployment_id,
       application_update_available: false,
@@ -60,7 +60,7 @@ async function performUpdateOnSuccess(taskId: string) {
     });
   }
 
-  if (task.options.operating_system_id) {
+  if (task.options.operating_system_id && task.machine_id) {
     await updateMachine({
       id: task.machine_id,
       operating_system_update_available: false,
