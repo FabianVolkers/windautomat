@@ -25,11 +25,9 @@ beforeAll(async () => {
 async function waitForTaskFinish(taskId: string) {
   return await new Promise((resolve) => {
     const interval = setInterval(async () => {
-      console.log("In interval");
       const [task] = await client.request("getTasks", {
         id: taskId
       });
-      console.log(task);
       if (!["running", "scheduled"].includes(task.status)) {
         resolve(task.status);
         clearInterval(interval);
@@ -59,7 +57,7 @@ test("checkForUpdate task is executed on target host", async () => {
 
   console.log(machine);
 
-  const lastUpdateCheck = new Date(machine.last_update_check);
+  const lastUpdateCheck = Date.parse(machine.last_update_check);
 
   expect(lastUpdateCheck).toBeWithin(startTime, endTime);
   // const start time = now
