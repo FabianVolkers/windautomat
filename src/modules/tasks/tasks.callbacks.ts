@@ -32,20 +32,20 @@ async function checkForUpdateOnSuccess(
   params: { applicationUpdateAvailable?: boolean; operatingSystemUpdateAvailable?: boolean }
 ) {
   const task = await getTask({ id: taskId });
-  if (params.applicationUpdateAvailable && task.deployment_id) {
+  if (Object.hasOwn(params, "applicationUpdateAvailable") && task.deployment_id) {
     await updateDeployment({
       id: task.deployment_id,
-      application_update_available: true,
-      last_update_check: Date.now().toString()
+      application_update_available: params.applicationUpdateAvailable,
+      last_update_check: new Date().toISOString()
     });
+  }
 
-    if (params.operatingSystemUpdateAvailable) {
-      await updateMachine({
-        id: task.machine_id,
-        operating_system_update_available: true,
-        last_update_check: Date.now().toString()
-      });
-    }
+  if (Object.hasOwn(params, "operatingSystemUpdateAvailable")) {
+    await updateMachine({
+      id: task.machine_id,
+      operating_system_update_available: params.operatingSystemUpdateAvailable,
+      last_update_check: new Date().toISOString()
+    });
   }
   globalOnSuccess(taskId);
 }
