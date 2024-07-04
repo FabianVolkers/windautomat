@@ -7,7 +7,7 @@ import { cryptr } from "../cryptr";
 import type { Sql } from "postgres";
 
 // import { makeId } from "./utils";
-// import { exceptionMiddleware } from "./errors";
+import { exceptionMiddleware } from "./errors";
 // import { writeJsonRPCRequestTimer } from "./metrics";
 
 export interface UnlockServerParams {
@@ -36,7 +36,7 @@ export const server = new JSONRPCServer<UnlockServerParams | IServerParams>({
   }
 });
 
-// server.applyMiddleware(exceptionMiddleware)
+server.applyMiddleware(exceptionMiddleware);
 // if(initialConfig.BITWARDEN_ACCESS_TOKEN) {
 //   registerMethods(server);
 // } else {
