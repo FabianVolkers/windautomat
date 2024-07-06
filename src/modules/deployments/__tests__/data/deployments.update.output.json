@@ -7,6 +7,8 @@
     "version_installed": "v0.19.1",
     "auto_update": false,
     "machine_id": "359d887e-40a7-43c0-8ef2-5db9438645b8",
-    "application_update_available": true
+    "application_update_available": true,
+    "last_update_check": null,
+    "last_update": null
   }
 }
