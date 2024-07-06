@@ -20,7 +20,7 @@ env:
   POSTGRES_HOST: 127.0.0.1
   POSTGRES_PORT: 5432
   MOD_DISABLE_MATRIX: YES
-  LOG_LEVEL: debug
+  LOG_LEVEL: info
   BASE_REF: ${{ github.base_ref || 'main' }}
   HEAD_REF: ${{ github.head_ref || github.ref_name }}
 
