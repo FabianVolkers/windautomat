@@ -9,6 +9,8 @@
     "ssh_private_key__bitwarden_secret_id": "f0ea26f1-e5d5-42ee-9c20-b1a000b56015",
     "operating_system_update_available": false,
     "hypervisor_id": "49834f47-fc60-4f92-b290-a920fecb43e1",
-    "vm_id": 600
+    "vm_id": 600,
+    "last_update_check": null,
+    "last_update": null
   }
 }
