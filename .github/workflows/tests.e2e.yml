@@ -27,7 +27,7 @@ env:
 jobs:
   bun-test:
     name: Run E2E Tests
-    runs-on: self-hosted
+    runs-on: [self-hosted, tests]
     services:
       postgres:
         image: postgres
