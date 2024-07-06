@@ -8,8 +8,8 @@ export const deploymentSchema = z.object({
   auto_update: z.boolean().default(false),
   machine_id: z.string().uuid(),
   application_update_available: z.boolean().default(false),
-  last_update_check: z.string().datetime().optional(),
-  last_update: z.string().datetime().optional()
+  last_update_check: z.string().datetime().optional().nullable(),
+  last_update: z.string().datetime().optional().nullable()
 });
 
 export type Deployment = z.infer<typeof deploymentSchema>;
