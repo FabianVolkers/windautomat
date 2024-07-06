@@ -33,6 +33,11 @@ export async function createPrivateKeyFile(machine: Machine) {
   logger.debug(`Getting private key for machine ${machine.id}`);
   let privateKey = (await getSecret(machine.ssh_private_key__bitwarden_secret_id)) as string;
 
+  if (!privateKey) {
+    logger.error(`Unable to get private key for machine ${machine.id}`);
+    return;
+  }
+
   if (!privateKey.endsWith("\n")) privateKey = privateKey + "\n";
 
   const filename = privateKeyFileName(machine.id);
