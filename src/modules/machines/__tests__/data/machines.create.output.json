@@ -7,6 +7,8 @@
     "operating_system_id": "d6053b87-ca8d-4604-8b17-712bc4c88fac",
     "fqdn": "bare.metal.test.com",
     "ssh_private_key__bitwarden_secret_id": "423e273d-91b2-4181-bea5-e9a7eb55eefa",
-    "operating_system_update_available": false
+    "operating_system_update_available": false,
+    "last_update_check": null,
+    "last_update": null
   }
 }

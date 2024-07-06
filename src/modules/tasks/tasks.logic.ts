@@ -46,12 +46,12 @@ export async function getTasks(params?: Partial<Task>, services = { sql }) {
 }
 
 export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) {
-  const { command, deployment_id, machine_id, options, needs_task } = params;
+  const { deployment_id, machine_id, options, needs_task } = params;
   const { sql } = services;
 
   logger.debug(`Scheduling task with params ${JSON.stringify(params)}`);
 
-  if ((!deployment_id && !machine_id) || !command) {
+  if ((!deployment_id && !machine_id) || !options.command) {
     logger.error("Unable to schedule task without deployment_id or and command");
     return;
   }
@@ -62,7 +62,6 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
     [task] = await sql<TaskId[]>`
       INSERT INTO
         windautomat.tasks (
-          command,
           machine_id,
           options,
           deployment_id${needs_task
@@ -74,7 +73,6 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
         )
       VALUES
         (
-          ${command},
           (
             SELECT
               machine_id
@@ -100,7 +98,6 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
     [task] = await sql<TaskId[]>`
       INSERT INTO
         windautomat.tasks (
-          command,
           machine_id,
           options${needs_task
         ? sql`
@@ -111,7 +108,6 @@ export async function scheduleTask(params: TaskScheduleDTO, services = { sql }) 
         )
       VALUES
         (
-          ${command},
           ${machine_id},
           ${options as any} ${needs_task
         ? sql`

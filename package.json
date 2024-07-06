@@ -42,7 +42,8 @@
     "compile": "bun build --compile --sourcemap --target=bun-darwin-arm64 src/index.ts --outfile windautomat-darwin-arm64",
     "bundle": "bun build --sourcemap --target bun src/index.ts --outdir dist",
     "deploy": "bun run scripts/deploy.ts",
-    "test:api": "bash ./scripts/test_api.sh"
+    "test:api": "bash ./scripts/test_api.sh",
+    "test:e2e": "bash ./scripts/test_e2e.sh"
   },
   "type": "module"
 }

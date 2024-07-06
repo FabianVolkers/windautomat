@@ -16,7 +16,7 @@ import { getTask, updateTask } from "../../tasks/tasks.logic";
 // const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
 
 export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams"] = async (task: Task) => {
-  const machine = await getMachine(task.machine_id);
+  const machine = await getMachine({ id: task.machine_id });
 
   logger.debug(`Loaded Debian module params ${machine}`);
   return { machine };

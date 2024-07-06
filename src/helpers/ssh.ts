@@ -30,8 +30,13 @@ export async function createPrivateKeyFile(machine: Machine) {
   }
   const { getSecret } = await import("../bitwarden");
 
-  logger.debug(`Getting private key for machine ${machine.id} from bitwarden`);
+  logger.debug(`Getting private key for machine ${machine.id}`);
   let privateKey = (await getSecret(machine.ssh_private_key__bitwarden_secret_id)) as string;
+
+  if (!privateKey) {
+    logger.error(`Unable to get private key for machine ${machine.id}`);
+    return;
+  }
 
   if (!privateKey.endsWith("\n")) privateKey = privateKey + "\n";
 
@@ -139,7 +144,7 @@ export async function sendSshCommand(
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
-    logger.info(`No private key found for machine ${machine.id}`);
+    logger.info(`No local private key found for machine ${machine.id}`);
     await createPrivateKeyFile(machine);
   }
 

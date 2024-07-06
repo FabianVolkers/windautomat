@@ -42,7 +42,7 @@ export async function createTmuxSession(params: { machineId: string }, services 
       *;
   `;
 
-  const machine = await getMachine(machineId);
+  const machine = await getMachine({ id: machineId });
 
   // ensure logs dir exists
 
@@ -100,7 +100,7 @@ export async function updateTmuxSession(params: TmuxSessionUpdateDTO, services =
   `;
 
   if (Object.hasOwn(tmuxSessionDTO, "active") && !tmuxSessionDTO.active) {
-    const machine = await getMachine(tmuxSession.machine_id);
+    const machine = await getMachine({ id: tmuxSession.machine_id });
 
     await sendSshCommand(machine, `tmux kill-session -t ${tmuxSession.id}`);
 
@@ -129,7 +129,7 @@ export async function checkIfTmuxSessionExists(
     return false;
   }
 
-  const machine = await getMachine(tmuxSession.machine_id);
+  const machine = await getMachine({ id: tmuxSession.machine_id });
 
   if (!machine) {
     logger.error(`Invalid machineId ${tmuxSession.machine_id}`);
@@ -156,7 +156,7 @@ export async function checkIfTmuxSessionExists(
 export async function getTmuxSessionLog(params: { tmuxSessionId: string }, services = { sendSshCommand }) {
   const { sendSshCommand } = services;
   const tmuxSession = await getTmuxSession(params);
-  const machine = await getMachine(tmuxSession.machine_id);
+  const machine = await getMachine({ id: tmuxSession.machine_id });
 
   if (!machine) {
     logger.error("Machine not specified");
@@ -165,7 +165,7 @@ export async function getTmuxSessionLog(params: { tmuxSessionId: string }, servi
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
-    logger.info(`No private key found for machine ${machine.id}`);
+    logger.info(`No local private key found for machine ${machine.id}`);
     await createPrivateKeyFile(machine);
   }
 

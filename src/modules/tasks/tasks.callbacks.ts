@@ -32,35 +32,39 @@ async function checkForUpdateOnSuccess(
   params: { applicationUpdateAvailable?: boolean; operatingSystemUpdateAvailable?: boolean }
 ) {
   const task = await getTask({ id: taskId });
-  if (params.applicationUpdateAvailable) {
+  if (Object.hasOwn(params, "applicationUpdateAvailable") && task.deployment_id) {
     await updateDeployment({
       id: task.deployment_id,
-      application_update_available: true
+      application_update_available: params.applicationUpdateAvailable,
+      last_update_check: new Date().toISOString()
     });
+  }
 
-    if (params.operatingSystemUpdateAvailable) {
-      await updateMachine({
-        id: task.machine_id,
-        operating_system_update_available: true
-      });
-    }
+  if (Object.hasOwn(params, "operatingSystemUpdateAvailable")) {
+    await updateMachine({
+      id: task.machine_id,
+      operating_system_update_available: params.operatingSystemUpdateAvailable,
+      last_update_check: new Date().toISOString()
+    });
   }
   globalOnSuccess(taskId);
 }
 
 async function performUpdateOnSuccess(taskId: string) {
   const task = await getTask({ id: taskId });
-  if (task.options.application_id) {
+  if (task.options.application_id && task.deployment_id) {
     await updateDeployment({
       id: task.deployment_id,
-      application_update_available: false
+      application_update_available: false,
+      last_update: Date.now().toString()
     });
   }
 
   if (task.options.operating_system_id) {
     await updateMachine({
       id: task.machine_id,
-      operating_system_update_available: false
+      operating_system_update_available: false,
+      last_update: Date.now().toString()
     });
   }
   globalOnSuccess(taskId);

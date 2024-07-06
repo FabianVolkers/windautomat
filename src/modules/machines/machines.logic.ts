@@ -9,6 +9,7 @@ import type {
   MachineGetOneDTO,
   MachineUpdateDTO
 } from "./machines.schema";
+import { logger } from "../../logger";
 
 export async function getMachineForDeployment(deploymentId: string, services = { sql }) {
   const { sql } = services;
@@ -43,6 +44,8 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       machines.fqdn,
       machines.ssh_private_key__bitwarden_secret_id,
       machines.operating_system_update_available,
+      machines.last_update_check,
+      machines.last_update,
       virtual_machine_details.id AS vm_id,
       virtual_machine_details.hypervisor_id
     FROM
@@ -77,6 +80,8 @@ export async function getMachines(params?: MachineGetManyDTO, services = { sql }
       machines.fqdn,
       machines.ssh_private_key__bitwarden_secret_id,
       machines.operating_system_update_available,
+      machines.last_update_check,
+      machines.last_update,
       virtual_machine_details.id AS vm_id,
       virtual_machine_details.hypervisor_id
     FROM
@@ -95,6 +100,8 @@ export async function getMachines(params?: MachineGetManyDTO, services = { sql }
 
 export async function updateMachine(params: MachineUpdateDTO, services = { sql }) {
   const { sql } = services;
+
+  logger.debug(`Updating machine with params: ${JSON.stringify(params)}`);
 
   const machineTableParams = { ...params };
   delete machineTableParams.vm_id;

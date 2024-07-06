@@ -1,5 +1,14 @@
 set -exo pipefail
 
+function clean_up {
+    kill -9 $BUN_SERVE_PID
+
+    dropdb -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER -f $POSTGRES_DATABASE
+}
+
+trap clean_up EXIT
+trap clean_up SIGINT
+
 ENV_FILE=.env.test
 
 if [ -f $ENV_FILE ]; then
@@ -36,7 +45,3 @@ do
 done
 
 bun test tests/api.test.ts $@
-
-kill -9 $BUN_SERVE_PID
-
-dropdb -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER -f $POSTGRES_DATABASE

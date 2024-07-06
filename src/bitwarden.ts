@@ -63,6 +63,7 @@ export async function login() {
 // export const createSecret =
 
 export const getSecret = async (secretId: string) => {
+  let secretValue;
   if (isFeatureEnabled(featureName)) {
     logger.debug(`Getting secret ${secretId} from bitwarden`);
     const response = await client.secrets().get(secretId);
@@ -72,10 +73,17 @@ export const getSecret = async (secretId: string) => {
       return;
     }
 
-    return response.data?.value;
+    secretValue = response.data?.value;
+  } else {
+    logger.debug(`Getting secret ${secretId} from env`);
+    secretValue = Bun.env[secretId];
   }
-  logger.debug(`Getting secret ${secretId} from env`);
-  return Bun.env[secretId];
+
+  if (!secretValue) {
+    logger.error(`No value found for secretId ${secretId}`);
+  }
+
+  return secretValue;
 };
 
 // export const listSecrets = async (organisationId: string) => {
