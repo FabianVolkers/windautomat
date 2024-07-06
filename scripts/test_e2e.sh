@@ -17,12 +17,6 @@ if [ -f $ENV_FILE ]; then
     set +o allexport
 fi
 
-
-if [ $LOG_LEVEL != "debug" ];
-then
-    STDOUT="> /dev/null"
-fi
-
 if [ -n "$SYSTEM_POSTGRES_USER" ];
 then
     bash ./scripts/setup_test_db.sh
@@ -30,11 +24,21 @@ else
     echo "Var SYSTEM_POSTGRES_USER is unset, skipping db setup" 
 fi
 
-bun db:migrate $STDOUT
+if [ $LOG_LEVEL != "debug" ];
+then
+    bun db:migrate > /dev/null
+else 
+    bun db:migrate
+fi
 
 psql -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER $POSTGRES_DATABASE < ./tests/testDbSeed.sql
 
-bun run src/index.ts $STDOUT  &
+if [ $LOG_LEVEL != "debug" ];
+then
+    bun run src/index.ts > /dev/null  &
+else 
+    bun run src/index.ts &
+fi
 
 BUN_SERVE_PID=$!
 
