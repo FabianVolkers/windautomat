@@ -139,7 +139,7 @@ export async function sendSshCommand(
   const privateKeyFile = Bun.file(`${privateKeyFileName(machine.id)}`);
 
   if (!(await privateKeyFile.exists())) {
-    logger.info(`No private key found for machine ${machine.id}`);
+    logger.info(`No local private key found for machine ${machine.id}`);
     await createPrivateKeyFile(machine);
   }
 
