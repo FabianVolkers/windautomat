@@ -56,3 +56,4 @@ jobs:
       - env:
           PGPASSWORD: ${{env.POSTGRES_PASSWORD}}
         run: bun test:e2e
+        timeout-minutes: 5
