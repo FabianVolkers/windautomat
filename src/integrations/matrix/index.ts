@@ -16,23 +16,25 @@ import type { ValidConfig } from "../../config/config.schema";
 
 // await matrixLogin()
 
-const homeserverUrl = (config as ValidConfig).MATRIX_HOMESERVER_URL || "http:localhost";
-const accessToken = (config as ValidConfig).MATRIX_ACCESS_TOKEN || "1234";
+export let client: MatrixClient;
 
-const storage = new SimpleFsStorageProvider("bot.json");
-const crypto = new RustSdkCryptoStorageProvider("crypto_sled", 0);
-
-export const client = new MatrixClient(homeserverUrl, accessToken, storage);
-
-// const joinedRooms = await client.getJoinedRooms();
-// await client.crypto.prepare(joinedRooms); // init crypto because we're doing things before the client is started
-
-client.on("room.failed_decryption", async (roomId: string, event: any, e: Error) => {
-  logger.error(e, `Failed to decrypt ${roomId} ${event["event_id"]}`);
-});
-
-export function setupMatrixIntegration() {
+export async function setupMatrixIntegration() {
   if (isFeatureEnabled("matrix")) {
+    const { config } = await import("../../config");
+    const homeserverUrl = (config as ValidConfig).MATRIX_HOMESERVER_URL || "http:localhost";
+    const accessToken = (config as ValidConfig).MATRIX_ACCESS_TOKEN || "1234";
+
+    const storage = new SimpleFsStorageProvider("bot.json");
+    const crypto = new RustSdkCryptoStorageProvider("crypto_sled", 0);
+
+    client = new MatrixClient(homeserverUrl, accessToken, storage);
+
+    // const joinedRooms = await client.getJoinedRooms();
+    // await client.crypto.prepare(joinedRooms); // init crypto because we're doing things before the client is started
+
+    client.on("room.failed_decryption", async (roomId: string, event: any, e: Error) => {
+      logger.error(e, `Failed to decrypt ${roomId} ${event["event_id"]}`);
+    });
     AutojoinRoomsMixin.setupOnClient(client);
     client.start().then(() => logger.info("Matrix Client started!"));
     client
