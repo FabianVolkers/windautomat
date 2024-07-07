@@ -31,7 +31,7 @@ export async function startFullServer(intervalId: Timer, unlockServer: Server) {
 
   await registerCronJobs();
 
-  setupMatrixIntegration();
+  await setupMatrixIntegration();
 
   logger.info(`Starting full server on port ${config.PORT}...`);
   await startHttpServer(config.PORT);
