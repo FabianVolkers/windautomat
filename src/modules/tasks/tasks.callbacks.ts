@@ -8,23 +8,28 @@ import { getTask, updateTask } from "./tasks.logic";
 import type { TaskCommand } from "./tasks.schema";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
+import { sendMessage } from "../../integrations/matrix/message";
+import { cronJobs } from "../../cron/jobs";
+import { cronjobs } from "../../cron";
 
 async function globalOnSuccess(taskId: string) {
   logger.info(`Successfully completed task ${taskId}.`);
   await updateTask({ id: taskId, status: "success" });
+  await sendMessage("taskCompleted", { id: taskId });
 }
 
 async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
   logger.error(`Task ${taskId} failed.`);
   logger.error(errorObj, errorMsg);
-  const task = await getTask({ id: taskId });
+  let task = await getTask({ id: taskId });
 
   if (task && task.options.tmux_session_id) {
     const logTail =
       await $`tail ${(config as ValidConfig).TMUX_SESSIONS_LOG_DIR}/${task.options.tmux_session_id}`.text();
     logger.warn(logTail);
   }
-  await updateTask({ id: taskId, status: "failed" });
+  task = await updateTask({ id: taskId, status: "failed" });
+  await sendMessage("taskFailed", { task, errorMsg });
 }
 
 async function checkForUpdateOnSuccess(
@@ -38,6 +43,8 @@ async function checkForUpdateOnSuccess(
       application_update_available: params.applicationUpdateAvailable,
       last_update_check: new Date().toISOString()
     });
+    const [nextUpdateJob] = cronjobs.performApplicationUpdate.nextDates(1);
+    await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
   }
 
   if (Object.hasOwn(params, "operatingSystemUpdateAvailable")) {
