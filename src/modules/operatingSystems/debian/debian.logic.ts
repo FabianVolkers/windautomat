@@ -67,7 +67,12 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
     }
   }).then(async (session) => {
     const task = await getTask({ id: taskId });
-    task.options.tmux_session_id = session?.id;
+    if (session) {
+      task.options.tmux_session_id = session?.id;
+    } else {
+      callbacks.onError(taskId, "No tmux session available");
+      return;
+    }
 
     const taskDTO = { id: task.id, options: task.options };
 
