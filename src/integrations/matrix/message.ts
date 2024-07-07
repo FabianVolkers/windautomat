@@ -2,8 +2,12 @@ import { client } from ".";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
 import { logger } from "../../logger";
+import { getDeployments } from "../../modules/deployments/deployments.logic";
+import { getMachine } from "../../modules/machines/machines.logic";
+import type { Task } from "../../modules/tasks/tasks.schema";
+import { DateTime } from "luxon";
 
-type MessageTemplates = "updateAvailable" | "updateSuccess";
+type MessageTemplates = "updateScheduled" | "updateFailed" | "updateSuccess" | "taskCompleted" | "taskFailed";
 
 interface MessageParams {
   instance: string;
@@ -12,17 +16,62 @@ interface MessageParams {
   updateTime?: string;
 }
 
+interface UpdateScheduledMessageParams {
+  task: Task;
+  scheduleTime: DateTime;
+}
+
 const messageTemplates = {
-  updateAvailable: (params: MessageParams) => {
+  updateScheduled: async (params: UpdateScheduledMessageParams) => {
+    const { task, scheduleTime } = params;
+
+    const updateTarget = task.deployment_id ? "application" : "operatingSystem";
+
+    let autoUpdate = false,
+      machine,
+      deployment;
+
+    if (updateTarget === "application") {
+      [deployment] = await getDeployments({ id: task.deployment_id });
+      autoUpdate = deployment.auto_update;
+    } else {
+      machine = await getMachine({ id: task.machine_id });
+      autoUpdate = true;
+      // autoUpdate = machine.
+    }
+
     return `
         <h1>Update Notification</h1>
-        <p>Update avaible for ${params.instance}</p>
-        <p>${params.autoUpdate ? "Update scheduled for tonight" : "Auto update disabled, schedule manually"}</p>
-        <p>Details: ${params.updateUrl}</p>
+        <p>Update available for ${task.deployment_id ? `Deployment: ${task.deployment_id}` : `Machine: ${task.machine_id}`}</p>
+        <p>${autoUpdate ? `Update scheduled for ${scheduleTime.toLocaleString()}` : "Auto update disabled, schedule manually"}</p>
+        <p>TaskId: ${task.id}</p>
         `;
   },
-  updateSuccess: (params: MessageParams) => {
+  updateFailed: async () => {
+    return "failed";
+  },
+  updateSuccess: async (params: MessageParams) => {
     return `<h1>Update Success</h1>`;
+  },
+  taskCompleted: async (params: Task) => {
+    return `<h1>Task ${params.id} completed</h1>`;
+  },
+  taskFailed: async (params: any) => {
+    const { task, errorMsg } = params;
+    return `<h1>Task failed</h1>
+    <p>${errorMsg}</p>
+    <p>
+    <b>Task:</b> ${task.id}<br>
+    <b>Command:</b> ${task.options.command}<br>
+    <b>Machine:</b> ${task.machine_id}
+    ${
+      task.deployment_id
+        ? `
+    <br><b>Deployment:</b> ${task.deployment_id}`
+        : ""
+    }
+    </p>
+    `;
   }
 };
 
@@ -37,5 +86,13 @@ export async function sendMessage(kind: MessageTemplates, params: MessageParams)
 
   if (!roomId) throw new Error("Missing matrix room ID");
 
-  await client.sendHtmlText(roomId, template(params));
+  await client.sendHtmlText(roomId, await template(params));
 }
+
+/* messages
+
+update scheduled for tonight
+
+error performing update
+
+*/
