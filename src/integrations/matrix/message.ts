@@ -2,8 +2,12 @@ import { client } from ".";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
 import { logger } from "../../logger";
+import { getApplications } from "../../modules/applications/applications.logic";
+import { getApplication } from "../../modules/applications/applications.methods";
 import { getDeployments } from "../../modules/deployments/deployments.logic";
 import { getMachine } from "../../modules/machines/machines.logic";
+import { getOperatingSystems } from "../../modules/operatingSystems/operatingSystems.logic";
+import { getOperatingSystem } from "../../modules/operatingSystems/operatingSystems.methods";
 import type { Task } from "../../modules/tasks/tasks.schema";
 import { DateTime } from "luxon";
 
@@ -30,6 +34,13 @@ type UpdateFailedMessageParams = AbstractMessageParams & {};
 
 type MessageTemplate<MessageParams> = {
   (params: MessageParams): Promise<string>;
+};
+
+const sharedMessage = async (task: Task) => {
+  const machine = await getMachine({ id: task.machine_id });
+  return `<b>Task:</b> ${task.id}<br>
+  <b>Command:</b> ${task.options.command}<br>
+  <b>Machine:</b> ${machine.fqdn}<br>`;
 };
 
 const updateScheduled: MessageTemplate<UpdateScheduledMessageParams> = async (
@@ -80,16 +91,26 @@ const taskCompleted: MessageTemplate<TaskCompletedMessageParams> = async (
 
 const taskFailed: MessageTemplate<TaskFailedMessageParams> = async (params: TaskFailedMessageParams) => {
   const { task, errorMsg } = params;
+  const [os] = task.options.operating_system_id
+    ? await getOperatingSystems({ id: task.options.operating_system_id })
+    : undefined;
+  const [application] = task.options.application_id
+    ? await getApplications({ id: task.options.application_id })
+    : undefined;
   return `<h1>Task failed</h1>
   <p>${errorMsg}</p>
   <p>
-  <b>Task:</b> ${task.id}<br>
-  <b>Command:</b> ${task.options.command}<br>
-  <b>Machine:</b> ${task.machine_id}
+  ${await sharedMessage(task)}
   ${
-    task.deployment_id
+    application
       ? `
-  <br><b>Deployment:</b> ${task.deployment_id}`
+  <br><b>Application:</b> ${application.name}`
+      : ""
+  }
+  ${
+    os
+      ? `
+  <br><b>Operating System:</b> ${os.name}`
       : ""
   }
   </p>
