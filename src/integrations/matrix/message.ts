@@ -9,17 +9,24 @@ import { DateTime } from "luxon";
 
 type MessageTemplates = "updateScheduled" | "updateFailed" | "updateSuccess" | "taskCompleted" | "taskFailed";
 
-interface MessageParams {
-  instance: string;
-  updateUrl: string;
-  autoUpdate?: boolean;
-  updateTime?: string;
-}
-
-interface UpdateScheduledMessageParams {
+type AbstractMessageParams = {
   task: Task;
+  [index: string]: any;
+};
+
+type TaskFailedMessageParams = AbstractMessageParams & {
+  errorMsg?: string;
+};
+
+type UpdateScheduledMessageParams = AbstractMessageParams & {
   scheduleTime: DateTime;
-}
+};
+
+type TaskCompletedMessageParams = AbstractMessageParams & {};
+
+type UpdateSuccessMessageParams = AbstractMessageParams & {};
+
+type UpdateFailedMessageParams = AbstractMessageParams & {};
 
 const messageTemplates = {
   updateScheduled: async (params: UpdateScheduledMessageParams) => {
@@ -47,16 +54,16 @@ const messageTemplates = {
         <p>TaskId: ${task.id}</p>
         `;
   },
-  updateFailed: async () => {
+  updateFailed: async (params: UpdateFailedMessageParams) => {
     return "failed";
   },
-  updateSuccess: async (params: MessageParams) => {
+  updateSuccess: async (params: UpdateSuccessMessageParams) => {
     return `<h1>Update Success</h1>`;
   },
-  taskCompleted: async (params: Task) => {
-    return `<h1>Task ${params.id} completed</h1>`;
+  taskCompleted: async (params: TaskCompletedMessageParams) => {
+    return `<h1>Task completed</h1>`;
   },
-  taskFailed: async (params: any) => {
+  taskFailed: async (params: TaskFailedMessageParams) => {
     const { task, errorMsg } = params;
     return `<h1>Task failed</h1>
     <p>${errorMsg}</p>
@@ -75,7 +82,14 @@ const messageTemplates = {
   }
 };
 
-export async function sendMessage(kind: MessageTemplates, params: MessageParams) {
+export async function sendMessage(
+  kind: MessageTemplates,
+  params: TaskFailedMessageParams &
+    UpdateScheduledMessageParams &
+    TaskCompletedMessageParams &
+    UpdateSuccessMessageParams &
+    UpdateFailedMessageParams
+) {
   if (messageTemplates[kind] === undefined) {
     throw new Error(`Message kind ${kind} does not exists`);
   }
