@@ -14,8 +14,8 @@ import { cronjobs } from "../../cron";
 
 async function globalOnSuccess(taskId: string) {
   logger.info(`Successfully completed task ${taskId}.`);
-  await updateTask({ id: taskId, status: "success" });
-  await sendMessage("taskCompleted", { id: taskId });
+  const task = await updateTask({ id: taskId, status: "success" });
+  await sendMessage("taskCompleted", { task });
 }
 
 async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
@@ -53,6 +53,8 @@ async function checkForUpdateOnSuccess(
       operating_system_update_available: params.operatingSystemUpdateAvailable,
       last_update_check: new Date().toISOString()
     });
+    const [nextUpdateJob] = cronjobs.performOsUpdateJob.nextDates(1);
+    await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
   }
   globalOnSuccess(taskId);
 }
