@@ -28,73 +28,92 @@ type UpdateSuccessMessageParams = AbstractMessageParams & {};
 
 type UpdateFailedMessageParams = AbstractMessageParams & {};
 
-const messageTemplates = {
-  updateScheduled: async (params: UpdateScheduledMessageParams) => {
-    const { task, scheduleTime } = params;
-
-    const updateTarget = task.deployment_id ? "application" : "operatingSystem";
-
-    let autoUpdate = false,
-      machine,
-      deployment;
-
-    if (updateTarget === "application") {
-      [deployment] = await getDeployments({ id: task.deployment_id });
-      autoUpdate = deployment.auto_update;
-    } else {
-      machine = await getMachine({ id: task.machine_id });
-      autoUpdate = true;
-      // autoUpdate = machine.
-    }
-
-    return `
-        <h1>Update Notification</h1>
-        <p>Update available for ${task.deployment_id ? `Deployment: ${task.deployment_id}` : `Machine: ${task.machine_id}`}</p>
-        <p>${autoUpdate ? `Update scheduled for ${scheduleTime.toLocaleString()}` : "Auto update disabled, schedule manually"}</p>
-        <p>TaskId: ${task.id}</p>
-        `;
-  },
-  updateFailed: async (params: UpdateFailedMessageParams) => {
-    return "failed";
-  },
-  updateSuccess: async (params: UpdateSuccessMessageParams) => {
-    return `<h1>Update Success</h1>`;
-  },
-  taskCompleted: async (params: TaskCompletedMessageParams) => {
-    return `<h1>Task completed</h1>`;
-  },
-  taskFailed: async (params: TaskFailedMessageParams) => {
-    const { task, errorMsg } = params;
-    return `<h1>Task failed</h1>
-    <p>${errorMsg}</p>
-    <p>
-    <b>Task:</b> ${task.id}<br>
-    <b>Command:</b> ${task.options.command}<br>
-    <b>Machine:</b> ${task.machine_id}
-    ${
-      task.deployment_id
-        ? `
-    <br><b>Deployment:</b> ${task.deployment_id}`
-        : ""
-    }
-    </p>
-    `;
-  }
+type MessageTemplate<MessageParams> = {
+  (params: MessageParams): Promise<string>;
 };
 
-export async function sendMessage(
+const updateScheduled: MessageTemplate<UpdateScheduledMessageParams> = async (
+  params: UpdateScheduledMessageParams
+) => {
+  const { task, scheduleTime } = params;
+
+  const updateTarget = task.deployment_id ? "application" : "operatingSystem";
+
+  let autoUpdate = false,
+    machine,
+    deployment;
+
+  if (updateTarget === "application") {
+    [deployment] = await getDeployments({ id: task.deployment_id });
+    autoUpdate = deployment.auto_update;
+  } else {
+    machine = await getMachine({ id: task.machine_id });
+    autoUpdate = true;
+    // autoUpdate = machine.
+  }
+
+  return `
+      <h1>Update Notification</h1>
+      <p>Update available for ${task.deployment_id ? `Deployment: ${task.deployment_id}` : `Machine: ${task.machine_id}`}</p>
+      <p>${autoUpdate ? `Update scheduled for ${scheduleTime.toLocaleString()}` : "Auto update disabled, schedule manually"}</p>
+      <p>TaskId: ${task.id}</p>
+      `;
+};
+
+const updateFailed: MessageTemplate<UpdateFailedMessageParams> = async (
+  params: UpdateFailedMessageParams
+) => {
+  return "failed";
+};
+
+const updateSuccess: MessageTemplate<UpdateSuccessMessageParams> = async (
+  params: UpdateSuccessMessageParams
+) => {
+  return `<h1>Update Success</h1>`;
+};
+
+const taskCompleted: MessageTemplate<TaskCompletedMessageParams> = async (
+  params: TaskCompletedMessageParams
+) => {
+  return `<h1>Task completed</h1>`;
+};
+
+const taskFailed: MessageTemplate<TaskFailedMessageParams> = async (params: TaskFailedMessageParams) => {
+  const { task, errorMsg } = params;
+  return `<h1>Task failed</h1>
+  <p>${errorMsg}</p>
+  <p>
+  <b>Task:</b> ${task.id}<br>
+  <b>Command:</b> ${task.options.command}<br>
+  <b>Machine:</b> ${task.machine_id}
+  ${
+    task.deployment_id
+      ? `
+  <br><b>Deployment:</b> ${task.deployment_id}`
+      : ""
+  }
+  </p>
+  `;
+};
+
+const messageTemplates = {
+  updateScheduled,
+  updateFailed,
+  updateSuccess,
+  taskCompleted,
+  taskFailed
+};
+
+export async function sendMessage<ParamType extends AbstractMessageParams>(
   kind: MessageTemplates,
-  params: TaskFailedMessageParams &
-    UpdateScheduledMessageParams &
-    TaskCompletedMessageParams &
-    UpdateSuccessMessageParams &
-    UpdateFailedMessageParams
+  params: ParamType
 ) {
   if (messageTemplates[kind] === undefined) {
     throw new Error(`Message kind ${kind} does not exists`);
   }
 
-  const template = messageTemplates[kind];
+  /* @ts-ignore */
+  const template: MessageTemplate<ParamType> = messageTemplates[kind];
 
   const roomId = (config as ValidConfig).MATRIX_ROOM_ID;
 
