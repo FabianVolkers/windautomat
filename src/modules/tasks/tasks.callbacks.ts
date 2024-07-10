@@ -43,8 +43,11 @@ async function checkForUpdateOnSuccess(
       application_update_available: params.applicationUpdateAvailable,
       last_update_check: new Date().toISOString()
     });
-    const [nextUpdateJob] = cronjobs.performApplicationUpdate.nextDates(1);
-    await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+
+    if (params.applicationUpdateAvailable) {
+      const [nextUpdateJob] = cronjobs.performApplicationUpdate.nextDates(1);
+      await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+    }
   }
 
   if (Object.hasOwn(params, "operatingSystemUpdateAvailable")) {
@@ -53,8 +56,11 @@ async function checkForUpdateOnSuccess(
       operating_system_update_available: params.operatingSystemUpdateAvailable,
       last_update_check: new Date().toISOString()
     });
-    const [nextUpdateJob] = cronjobs.performOsUpdateJob.nextDates(1);
-    await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+
+    if (params.operatingSystemUpdateAvailable) {
+      const [nextUpdateJob] = cronjobs.performOsUpdateJob.nextDates(1);
+      await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+    }
   }
   globalOnSuccess(taskId);
 }
