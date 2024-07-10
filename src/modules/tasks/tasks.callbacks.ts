@@ -12,10 +12,12 @@ import { sendMessage } from "../../integrations/matrix/message";
 import { cronJobs } from "../../cron/jobs";
 import { cronjobs } from "../../cron";
 
-async function globalOnSuccess(taskId: string) {
+async function globalOnSuccess(taskId: string, sendMessageToMatrix = true) {
   logger.info(`Successfully completed task ${taskId}.`);
   const task = await updateTask({ id: taskId, status: "success" });
-  await sendMessage("taskCompleted", { task });
+  if (sendMessageToMatrix) {
+    await sendMessage("taskCompleted", { task });
+  }
 }
 
 async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
@@ -36,6 +38,7 @@ async function checkForUpdateOnSuccess(
   taskId: string,
   params: { applicationUpdateAvailable?: boolean; operatingSystemUpdateAvailable?: boolean }
 ) {
+  let sentMessage = false;
   const task = await getTask({ id: taskId });
   if (Object.hasOwn(params, "applicationUpdateAvailable") && task.deployment_id) {
     await updateDeployment({
@@ -47,6 +50,7 @@ async function checkForUpdateOnSuccess(
     if (params.applicationUpdateAvailable) {
       const [nextUpdateJob] = cronjobs.performApplicationUpdate.nextDates(1);
       await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+      sentMessage = true;
     }
   }
 
@@ -60,9 +64,10 @@ async function checkForUpdateOnSuccess(
     if (params.operatingSystemUpdateAvailable) {
       const [nextUpdateJob] = cronjobs.performOsUpdateJob.nextDates(1);
       await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+      sentMessage;
     }
   }
-  globalOnSuccess(taskId);
+  globalOnSuccess(taskId, !sentMessage);
 }
 
 async function performUpdateOnSuccess(taskId: string) {
