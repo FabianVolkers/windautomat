@@ -63,8 +63,7 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
         machines.operating_system_id,
         'performUpdate',
         'operating_system_id'
-      ) last_update ON TRUE;
-
+      ) last_update ON TRUE
     WHERE
       machines.id = ${params.id};
   `;
