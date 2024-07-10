@@ -31,7 +31,7 @@
     "typescript": "^5.0.0"
   },
   "trustedDependencies": [
-    "matrix-bot-sdk"
+    "@matrix-org/matrix-sdk-crypto-nodejs"
   ],
   "scripts": {
     "start:dev": "bun run --watch src/index.ts | pino-pretty",
