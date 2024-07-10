@@ -1,6 +1,8 @@
 import { client } from ".";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
+import { isFeatureEnabled } from "../../helpers/featureFlags";
+import { logger } from "../../logger";
 import { getApplications } from "../../modules/applications/applications.logic";
 import { getDeployments } from "../../modules/deployments/deployments.logic";
 import { getMachine } from "../../modules/machines/machines.logic";
@@ -130,18 +132,22 @@ export async function sendMessage<ParamType extends AbstractMessageParams>(
   kind: MessageTemplates,
   params: ParamType
 ) {
-  if (messageTemplates[kind] === undefined) {
-    throw new Error(`Message kind ${kind} does not exists`);
+  if (isFeatureEnabled("matrix")) {
+    if (messageTemplates[kind] === undefined) {
+      throw new Error(`Message kind ${kind} does not exists`);
+    }
+
+    /* @ts-ignore */
+    const template: MessageTemplate<ParamType> = messageTemplates[kind];
+
+    const roomId = (config as ValidConfig).MATRIX_ROOM_ID;
+
+    if (!roomId) throw new Error("Missing matrix room ID");
+
+    await client.sendHtmlText(roomId, await template(params));
+  } else {
+    logger.info("Not sending matrix message because of disabled feature flag");
   }
-
-  /* @ts-ignore */
-  const template: MessageTemplate<ParamType> = messageTemplates[kind];
-
-  const roomId = (config as ValidConfig).MATRIX_ROOM_ID;
-
-  if (!roomId) throw new Error("Missing matrix room ID");
-
-  await client.sendHtmlText(roomId, await template(params));
 }
 
 /* messages
