@@ -30,6 +30,9 @@
   "peerDependencies": {
     "typescript": "^5.0.0"
   },
+  "trustedDependencies": [
+    "@matrix-org/matrix-sdk-crypto-nodejs"
+  ],
   "scripts": {
     "start:dev": "bun run --watch src/index.ts | pino-pretty",
     "format": "bun run prettier . --write",

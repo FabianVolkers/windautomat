@@ -10,7 +10,6 @@ import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 import * as pveBackup from "../../../integrations/proxmox/backup";
 import { getTaskStatus } from "../../../integrations/proxmox/helpers";
-import { getTmuxSessionLog } from "../../tmuxSessions/tmuxSessions.logic";
 import { getTask, updateTask } from "../../tasks/tasks.logic";
 
 // const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
@@ -21,6 +20,10 @@ export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams
   logger.debug(`Loaded Debian module params ${machine}`);
   return { machine };
 };
+
+// export const preFlightChecks: ServiceModule<DebianParams, DebianServices>["preFlightChecks"] = async () => {
+//   return true
+// }
 
 export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
   taskId: string,
@@ -67,7 +70,12 @@ export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkF
     }
   }).then(async (session) => {
     const task = await getTask({ id: taskId });
-    task.options.tmux_session_id = session?.id;
+    if (session) {
+      task.options.tmux_session_id = session?.id;
+    } else {
+      callbacks.onError(taskId, "No tmux session available");
+      return;
+    }
 
     const taskDTO = { id: task.id, options: task.options };
 

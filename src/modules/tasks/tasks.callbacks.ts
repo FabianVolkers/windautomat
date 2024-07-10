@@ -2,35 +2,41 @@ import { $ } from "bun";
 import { logger } from "../../logger";
 import { updateDeployment } from "../deployments/deployments.logic";
 import { updateMachine } from "../machines/machines.logic";
-import { getTmuxSessionLog } from "../tmuxSessions/tmuxSessions.logic";
 import type { TaskCallbacks } from "../types";
 import { getTask, updateTask } from "./tasks.logic";
 import type { TaskCommand } from "./tasks.schema";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
+import { sendMessage } from "../../integrations/matrix/message";
+import { cronjobs } from "../../cron";
 
-async function globalOnSuccess(taskId: string) {
+async function globalOnSuccess(taskId: string, sendMessageToMatrix = true) {
   logger.info(`Successfully completed task ${taskId}.`);
-  await updateTask({ id: taskId, status: "success" });
+  const task = await updateTask({ id: taskId, status: "success" });
+  if (sendMessageToMatrix) {
+    await sendMessage("taskCompleted", { task });
+  }
 }
 
 async function globalOnError(taskId: string, errorMsg: string, errorObj?: any) {
   logger.error(`Task ${taskId} failed.`);
   logger.error(errorObj, errorMsg);
-  const task = await getTask({ id: taskId });
+  let task = await getTask({ id: taskId });
 
   if (task && task.options.tmux_session_id) {
     const logTail =
       await $`tail ${(config as ValidConfig).TMUX_SESSIONS_LOG_DIR}/${task.options.tmux_session_id}`.text();
     logger.warn(logTail);
   }
-  await updateTask({ id: taskId, status: "failed" });
+  task = await updateTask({ id: taskId, status: "failed" });
+  await sendMessage("taskFailed", { task, errorMsg });
 }
 
 async function checkForUpdateOnSuccess(
   taskId: string,
   params: { applicationUpdateAvailable?: boolean; operatingSystemUpdateAvailable?: boolean }
 ) {
+  let sentMessage = false;
   const task = await getTask({ id: taskId });
   if (Object.hasOwn(params, "applicationUpdateAvailable") && task.deployment_id) {
     await updateDeployment({
@@ -38,6 +44,12 @@ async function checkForUpdateOnSuccess(
       application_update_available: params.applicationUpdateAvailable,
       last_update_check: new Date().toISOString()
     });
+
+    if (params.applicationUpdateAvailable) {
+      const [nextUpdateJob] = cronjobs.performApplicationUpdate.nextDates(1);
+      await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+      sentMessage = true;
+    }
   }
 
   if (Object.hasOwn(params, "operatingSystemUpdateAvailable")) {
@@ -46,8 +58,14 @@ async function checkForUpdateOnSuccess(
       operating_system_update_available: params.operatingSystemUpdateAvailable,
       last_update_check: new Date().toISOString()
     });
+
+    if (params.operatingSystemUpdateAvailable) {
+      const [nextUpdateJob] = cronjobs.performOsUpdateJob.nextDates(1);
+      await sendMessage("updateScheduled", { task, scheduleTime: nextUpdateJob });
+      sentMessage;
+    }
   }
-  globalOnSuccess(taskId);
+  globalOnSuccess(taskId, !sentMessage);
 }
 
 async function performUpdateOnSuccess(taskId: string) {
@@ -67,7 +85,8 @@ async function performUpdateOnSuccess(taskId: string) {
       last_update: Date.now().toString()
     });
   }
-  globalOnSuccess(taskId);
+  await sendMessage("updateSuccess", { task });
+  globalOnSuccess(taskId, false);
 }
 
 export const taskCallbacks: { [index in TaskCommand]: TaskCallbacks } = {
