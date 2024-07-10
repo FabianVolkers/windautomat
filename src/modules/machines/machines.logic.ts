@@ -55,13 +55,16 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       LEFT JOIN LATERAL get_latest_task_timestamp (
         machines.id,
         machines.operating_system_id,
-        'checkForUpdate'
+        'checkForUpdate',
+        'operating_system_id'
       ) last_update_check ON TRUE
       LEFT JOIN LATERAL get_latest_task_timestamp (
         machines.id,
         machines.operating_system_id,
-        'performUpdate'
-      ) last_update ON TRUE
+        'performUpdate',
+        'operating_system_id'
+      ) last_update ON TRUE;
+
     WHERE
       machines.id = ${params.id};
   `;
