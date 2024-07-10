@@ -87,7 +87,8 @@ async function performUpdateOnSuccess(taskId: string) {
       last_update: Date.now().toString()
     });
   }
-  globalOnSuccess(taskId);
+  await sendMessage("updateSuccess", { task });
+  globalOnSuccess(taskId, false);
 }
 
 export const taskCallbacks: { [index in TaskCommand]: TaskCallbacks } = {
