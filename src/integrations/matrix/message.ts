@@ -51,21 +51,25 @@ const updateScheduled: MessageTemplate<UpdateScheduledMessageParams> = async (
   const updateTarget = task.deployment_id ? "application" : "operatingSystem";
 
   let autoUpdate = false,
-    machine,
-    deployment;
+    deployment,
+    application,
+    os;
+
+  const machine = await getMachine({ id: task.machine_id });
 
   if (updateTarget === "application") {
     [deployment] = await getDeployments({ id: task.deployment_id });
+    [application] = await getApplications({ id: deployment.application_id });
     autoUpdate = deployment.auto_update;
   } else {
-    machine = await getMachine({ id: task.machine_id });
+    [os] = await getOperatingSystems({ id: machine.operating_system_id });
     autoUpdate = true;
     // autoUpdate = machine.
   }
 
   return `
       <h1>Update Notification</h1>
-      <p>Update available for ${task.deployment_id ? `Deployment: ${task.deployment_id}` : `Machine: ${task.machine_id}`}</p>
+      <p>Update available for ${task.deployment_id ? `Application: ${application?.name} @ ${machine.fqdn}` : `Operating System: ${os?.name} @ ${machine.fqdn}`}</p>
       <p>${autoUpdate ? `Update scheduled for ${scheduleTime.toLocaleString(DateTime.DATETIME_SHORT)}` : "Auto update disabled, schedule manually"}</p>
       <p>TaskId: ${task.id}</p>
       `;
