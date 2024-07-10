@@ -47,8 +47,8 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       machines.last_update,
       virtual_machine_details.id AS vm_id,
       virtual_machine_details.hypervisor_id,
-      last_update_check2,
-      last_update2
+      last_update_check,
+      last_update
     FROM
       windautomat.machines
       LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
@@ -57,7 +57,7 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
           options.command,
           options.operating_system_id,
           options.tmux_session_id,
-          finished_at AS last_update_check2
+          finished_at AS last_update_check
         FROM
           WINDAUTOMAT.TASKS,
           jsonb_to_record(tasks.options) AS options (
@@ -80,7 +80,7 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
           options.command,
           options.operating_system_id,
           options.tmux_session_id,
-          finished_at AS last_update2
+          finished_at AS last_update
         FROM
           WINDAUTOMAT.TASKS,
           jsonb_to_record(tasks.options) AS options (
