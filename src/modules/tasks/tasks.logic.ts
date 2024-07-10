@@ -1,6 +1,6 @@
 import { sql } from "../../db/sql";
 import { logger } from "../../logger";
-import type { AbstractParams, AbstractServices, ServiceModule, TaskCallbacks } from "../types";
+import type { AbstractParams, AbstractServices, ServiceModule } from "../types";
 import { enabledApplications } from "../applications";
 import { getApplications } from "../applications/applications.logic";
 import { enabledOperatingSystems } from "../operatingSystems";
@@ -10,7 +10,6 @@ import {
   type TaskId,
   type TaskOptions,
   type TaskScheduleDTO,
-  type TaskStatus,
   type TaskUpdateDTO
 } from "./tasks.schema";
 

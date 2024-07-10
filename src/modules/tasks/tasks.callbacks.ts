@@ -2,14 +2,12 @@ import { $ } from "bun";
 import { logger } from "../../logger";
 import { updateDeployment } from "../deployments/deployments.logic";
 import { updateMachine } from "../machines/machines.logic";
-import { getTmuxSessionLog } from "../tmuxSessions/tmuxSessions.logic";
 import type { TaskCallbacks } from "../types";
 import { getTask, updateTask } from "./tasks.logic";
 import type { TaskCommand } from "./tasks.schema";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
 import { sendMessage } from "../../integrations/matrix/message";
-import { cronJobs } from "../../cron/jobs";
 import { cronjobs } from "../../cron";
 
 async function globalOnSuccess(taskId: string, sendMessageToMatrix = true) {

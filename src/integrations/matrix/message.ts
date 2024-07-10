@@ -1,13 +1,10 @@
 import { client } from ".";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
-import { logger } from "../../logger";
 import { getApplications } from "../../modules/applications/applications.logic";
-import { getApplication } from "../../modules/applications/applications.methods";
 import { getDeployments } from "../../modules/deployments/deployments.logic";
 import { getMachine } from "../../modules/machines/machines.logic";
 import { getOperatingSystems } from "../../modules/operatingSystems/operatingSystems.logic";
-import { getOperatingSystem } from "../../modules/operatingSystems/operatingSystems.methods";
 import type { Task } from "../../modules/tasks/tasks.schema";
 import { DateTime } from "luxon";
 

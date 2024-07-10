@@ -10,7 +10,6 @@ import type { DebianParams } from "./debian.params";
 import { debianServices, type DebianServices } from "./debian.services";
 import * as pveBackup from "../../../integrations/proxmox/backup";
 import { getTaskStatus } from "../../../integrations/proxmox/helpers";
-import { getTmuxSessionLog } from "../../tmuxSessions/tmuxSessions.logic";
 import { getTask, updateTask } from "../../tasks/tasks.logic";
 
 // const tmuxSession = "62638922-5d2f-42af-989b-d21c86fe93f3";
