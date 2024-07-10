@@ -16,11 +16,18 @@ export const machineSchema = z.object({
 
 export type Machine = z.infer<typeof machineSchema>;
 
-export const machineUpdateDTOSchema = machineSchema.partial().required({ id: true });
+export const machineUpdateDTOSchema = machineSchema
+  .omit({ last_update: true, last_update_check: true })
+  .partial()
+  .required({ id: true });
 
 export type MachineUpdateDTO = z.infer<typeof machineUpdateDTOSchema>;
 
-export const machineCreateDTOSchema = machineSchema.omit({ id: true });
+export const machineCreateDTOSchema = machineSchema.omit({
+  id: true,
+  last_update: true,
+  last_update_check: true
+});
 
 export type MachineCreateDTO = z.infer<typeof machineCreateDTOSchema>;
 
