@@ -66,7 +66,7 @@ const updateScheduled: MessageTemplate<UpdateScheduledMessageParams> = async (
   return `
       <h1>Update Notification</h1>
       <p>Update available for ${task.deployment_id ? `Deployment: ${task.deployment_id}` : `Machine: ${task.machine_id}`}</p>
-      <p>${autoUpdate ? `Update scheduled for ${scheduleTime.toLocaleString()}` : "Auto update disabled, schedule manually"}</p>
+      <p>${autoUpdate ? `Update scheduled for ${scheduleTime.toLocaleString(DateTime.DATETIME_SHORT)}` : "Auto update disabled, schedule manually"}</p>
       <p>TaskId: ${task.id}</p>
       `;
 };
@@ -93,10 +93,10 @@ const taskFailed: MessageTemplate<TaskFailedMessageParams> = async (params: Task
   const { task, errorMsg } = params;
   const [os] = task.options.operating_system_id
     ? await getOperatingSystems({ id: task.options.operating_system_id })
-    : undefined;
+    : [undefined];
   const [application] = task.options.application_id
     ? await getApplications({ id: task.options.application_id })
-    : undefined;
+    : [undefined];
   return `<h1>Task failed</h1>
   <p>${errorMsg}</p>
   <p>
