@@ -44,13 +44,61 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       machines.fqdn,
       machines.ssh_private_key__bitwarden_secret_id,
       machines.operating_system_update_available,
-      machines.last_update_check,
       machines.last_update,
       virtual_machine_details.id AS vm_id,
-      virtual_machine_details.hypervisor_id
+      virtual_machine_details.hypervisor_id,
+      last_update_check2,
+      last_update2
     FROM
       windautomat.machines
       LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
+      LEFT JOIN LATERAL (
+        SELECT
+          options.command,
+          options.operating_system_id,
+          options.tmux_session_id,
+          finished_at AS last_update_check2
+        FROM
+          WINDAUTOMAT.TASKS,
+          jsonb_to_record(tasks.options) AS options (
+            command varchar,
+            operating_system_id UUID,
+            tmux_session_id varchar
+          )
+        WHERE
+          MACHINE_ID = machines.id
+          AND STATUS = 'success'
+          AND options.command = 'checkForUpdate'
+          AND options.operating_system_id = machines.operating_system_id
+        ORDER BY
+          finished_at DESC
+        LIMIT
+          1
+      ) ON TRUE
+      LEFT JOIN LATERAL (
+        SELECT
+          options.command,
+          options.operating_system_id,
+          options.tmux_session_id,
+          finished_at AS last_update2
+        FROM
+          WINDAUTOMAT.TASKS,
+          jsonb_to_record(tasks.options) AS options (
+            command varchar,
+            operating_system_id UUID,
+            tmux_session_id varchar
+          )
+        WHERE
+          MACHINE_ID = machines.id
+          AND STATUS = 'success'
+          AND options.command = 'performUpdate'
+          AND options.operating_system_id = machines.operating_system_id
+        ORDER BY
+          finished_at DESC
+        LIMIT
+          1
+      ) ON TRUE;
+
     WHERE
       machines.id = ${params.id};
   `;
