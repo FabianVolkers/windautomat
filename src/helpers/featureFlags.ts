@@ -3,7 +3,7 @@ import { logger } from "../logger";
 const defaultFeatureMap = {
   BITWARDEN: true,
   MATRIX: true,
-  EXPERIMENTAL: false
+  FRONTEND: false
 };
 
 const featureFlagPrefix = "MOD_";
