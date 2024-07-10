@@ -1,7 +1,9 @@
 import { lockPage } from "../../frontend/pages/lock";
 import { unlockPage } from "../../frontend/pages/unlock";
 import { updatePasswordPage } from "../../frontend/pages/updatePassword";
+import { isFeatureEnabled } from "../../helpers/featureFlags";
 import type { RenderedNode } from "../../jsx/types";
+import { logger } from "../../logger";
 
 const pages: { [index: string]: RenderedNode } = {
   "/lock": lockPage,
@@ -26,7 +28,10 @@ export const jsxHandler = async (req: Request, pathname?: string) => {
 };
 
 export async function registerJsxPages() {
-  const { homePage } = await import("../../frontend/pages/home");
+  // if(isFeatureEnabled("frontend")){
+  //   const { homePage } = await import("../../frontend/pages/home");
 
-  pages["/home"] = homePage;
+  //   pages["/home"] = homePage;
+  // }
+  logger.info("Not registering jsx pages");
 }
