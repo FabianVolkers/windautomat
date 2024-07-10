@@ -52,53 +52,16 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
     FROM
       windautomat.machines
       LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
-      LEFT JOIN LATERAL (
-        SELECT
-          options.command,
-          options.operating_system_id,
-          options.tmux_session_id,
-          finished_at AS last_update_check
-        FROM
-          WINDAUTOMAT.TASKS,
-          jsonb_to_record(tasks.options) AS options (
-            command varchar,
-            operating_system_id UUID,
-            tmux_session_id varchar
-          )
-        WHERE
-          MACHINE_ID = machines.id
-          AND STATUS = 'success'
-          AND options.command = 'checkForUpdate'
-          AND options.operating_system_id = machines.operating_system_id
-        ORDER BY
-          finished_at DESC
-        LIMIT
-          1
-      ) ON TRUE
-      LEFT JOIN LATERAL (
-        SELECT
-          options.command,
-          options.operating_system_id,
-          options.tmux_session_id,
-          finished_at AS last_update
-        FROM
-          WINDAUTOMAT.TASKS,
-          jsonb_to_record(tasks.options) AS options (
-            command varchar,
-            operating_system_id UUID,
-            tmux_session_id varchar
-          )
-        WHERE
-          MACHINE_ID = machines.id
-          AND STATUS = 'success'
-          AND options.command = 'performUpdate'
-          AND options.operating_system_id = machines.operating_system_id
-        ORDER BY
-          finished_at DESC
-        LIMIT
-          1
-      ) ON TRUE;
-
+      LEFT JOIN LATERAL get_latest_task_timestamp (
+        machines.id,
+        machines.operating_system_id,
+        'checkForUpdate'
+      ) last_update_check ON TRUE
+      LEFT JOIN LATERAL get_latest_task_timestamp (
+        machines.id,
+        machines.operating_system_id,
+        'performUpdate'
+      ) last_update ON TRUE
     WHERE
       machines.id = ${params.id};
   `;
