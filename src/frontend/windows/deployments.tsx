@@ -4,27 +4,29 @@ import { Window } from "../components/window";
 
 const deploymentsByHypervisor: { [index: string]: any } = {};
 
-async function useEffect() {
-  const deployments = await getDeploymentsForTreeView();
+// async function useEffect() {
 
-  deployments.forEach((deployment) => {
-    if (deployment.hypervisor_fqdn) {
-      if (deploymentsByHypervisor[deployment.hypervisor_fqdn]) {
-        deploymentsByHypervisor[deployment.hypervisor_fqdn].push(deployment);
-      } else {
-        deploymentsByHypervisor[deployment.hypervisor_fqdn] = [deployment];
-      }
+// }
+
+// await useEffect();
+
+const deployments = await getDeploymentsForTreeView();
+
+deployments.forEach((deployment) => {
+  if (deployment.hypervisor_fqdn) {
+    if (deploymentsByHypervisor[deployment.hypervisor_fqdn]) {
+      deploymentsByHypervisor[deployment.hypervisor_fqdn].push(deployment);
     } else {
-      if (deploymentsByHypervisor["baremetal"]) {
-        deploymentsByHypervisor["baremetal"].push(deployment);
-      } else {
-        deploymentsByHypervisor["baremetal"] = [deployment];
-      }
+      deploymentsByHypervisor[deployment.hypervisor_fqdn] = [deployment];
     }
-  });
-}
-
-await useEffect();
+  } else {
+    if (deploymentsByHypervisor["baremetal"]) {
+      deploymentsByHypervisor["baremetal"].push(deployment);
+    } else {
+      deploymentsByHypervisor["baremetal"] = [deployment];
+    }
+  }
+});
 
 export const DeploymentsWindow = (props: any) => {
   return (
