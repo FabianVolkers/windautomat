@@ -22,6 +22,10 @@ export const loadParams: ServiceModule<DebianParams, DebianServices>["loadParams
   return { machine };
 };
 
+// export const preFlightChecks: ServiceModule<DebianParams, DebianServices>["preFlightChecks"] = async () => {
+//   return true
+// }
+
 export const checkForUpdate: ServiceModule<DebianParams, DebianServices>["checkForUpdate"] = async (
   taskId: string,
   params: DebianParams,

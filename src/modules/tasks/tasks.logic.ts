@@ -257,6 +257,8 @@ export async function startTask(
     return;
   }
 
+  // run preflight checks
+
   logger.debug(`Starting task ${task.id}`);
   await updateTask({ id: task.id, status: "running" }, { sql });
 
