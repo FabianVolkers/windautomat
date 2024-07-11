@@ -15,7 +15,7 @@ export async function migration_0009_up() {
     finished_at
     FROM
     WINDAUTOMAT.TASKS,
-    jsonb_to_record(tasks.options) AS options(command varchar, operating_system_id uuid, deployment_id uuid, tmux_session_id varchar)
+    jsonb_to_record(tasks.options) AS options(command varchar, operating_system_id uuid, application_id uuid, tmux_session_id varchar)
     WHERE
     MACHINE_ID = $1
     AND options.%I = $2
