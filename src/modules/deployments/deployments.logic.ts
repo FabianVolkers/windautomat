@@ -17,7 +17,19 @@ export async function getDeployments(params?: DeploymentGetManyDTO, services = {
     SELECT
       *
     FROM
-      windautomat.deployments ${queryParams.length > 0
+      windautomat.deployments
+      LEFT OUTER JOIN get_latest_task_timestamp (
+        deployments.id,
+        deployments.application_id,
+        'checkForUpdate',
+        'application_id'
+      ) last_update_check ON TRUE
+      LEFT OUTER JOIN get_latest_task_timestamp (
+        deployments.id,
+        deployments.application_id,
+        'performUpdate',
+        'application_id'
+      ) last_update ON TRUE ${queryParams.length > 0
       ? sql`
           WHERE
             ${sqlAnd(queryParams)}
