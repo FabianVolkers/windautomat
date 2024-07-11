@@ -14,10 +14,10 @@ import type { JSONRPCServer } from "json-rpc-2.0";
 export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   clearInterval(intervalId);
 
-  if (unlockServer) {
-    logger.info("Stopping unlock server");
-    unlockServer.stop(true);
-  }
+  // if (unlockServer) {
+  //   logger.info("Stopping unlock server");
+  //   unlockServer.stop(true);
+  // }
 
   await reloadConfig();
 
@@ -34,7 +34,7 @@ export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   // await setupMatrixIntegration();
 
   logger.info(`Starting full server on port ${config.PORT}...`);
-  await startHttpServer(config.PORT);
+  await startHttpServer(config.PORT, unlockServer);
 }
 
 export async function startUnlockServer() {
