@@ -44,7 +44,6 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       machines.fqdn,
       machines.ssh_private_key__bitwarden_secret_id,
       machines.operating_system_update_available,
-      machines.last_update,
       virtual_machine_details.id AS vm_id,
       virtual_machine_details.hypervisor_id,
       last_update_check,
