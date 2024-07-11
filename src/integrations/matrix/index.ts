@@ -11,23 +11,23 @@ import { isFeatureEnabled } from "../../helpers/featureFlags";
 import type { ValidConfig } from "../../config/config.schema";
 
 // workaround to get .node file for matrix crypto module
-try {
-  const napiDarwinArm64 = require("../../../node_modules/@matrix-org/matrix-sdk-crypto-nodejs/matrix-sdk-crypto.darwin-arm64.node");
-} catch (e) {
-  logger.debug(e);
-}
+// try {
+//   const napiDarwinArm64 = require("../../../node_modules/@matrix-org/matrix-sdk-crypto-nodejs/matrix-sdk-crypto.darwin-arm64.node");
+// } catch (e) {
+//   logger.debug(e);
+// }
 
-try {
-  const napiDarwinX64 = require("../../../node_modules/@matrix-org/matrix-sdk-crypto-nodejs/matrix-sdk-crypto.darwin-x64.node");
-} catch (e) {
-  logger.debug(e);
-}
+// try {
+//   const napiDarwinX64 = require("../../../node_modules/@matrix-org/matrix-sdk-crypto-nodejs/matrix-sdk-crypto.darwin-x64.node");
+// } catch (e) {
+//   logger.debug(e);
+// }
 
-try {
-  const napiLinuxX64 = require("../../../node_modules/@matrix-org/matrix-sdk-crypto-nodejs/matrix-sdk-crypto.linux-x64-gnu.node");
-} catch (e) {
-  logger.debug(e);
-}
+// try {
+//   const napiLinuxX64 = require("../../../node_modules/@matrix-org/matrix-sdk-crypto-nodejs/matrix-sdk-crypto.linux-x64-gnu.node");
+// } catch (e) {
+//   logger.debug(e);
+// }
 
 // import { matrixLogin } from './auth';
 
