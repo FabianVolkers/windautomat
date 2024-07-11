@@ -67,7 +67,7 @@ export async function updateDeployment(params: DeploymentUpdateDTO, services = {
 
   const deploymentDTO = params;
 
-  const [deployment] = await sql<Deployment[]>`
+  const [d] = await sql<DeploymentUpdateDTO[]>`
     UPDATE windautomat.deployments
     SET
       ${sql(deploymentDTO)}
@@ -77,18 +77,22 @@ export async function updateDeployment(params: DeploymentUpdateDTO, services = {
       *;
   `;
 
+  const [deployment] = await getDeployments({ id: d.id });
+
   return deployment;
 }
 
 export async function createDeployment(params: DeploymentCreateDTO, services = { sql }) {
   const { sql } = services;
 
-  const [deployment] = await sql<Deployment[]>`
+  const [d] = await sql<DeploymentUpdateDTO[]>`
     INSERT INTO
       windautomat.deployments ${sql(params)}
     RETURNING
       *;
   `;
+
+  const [deployment] = await getDeployments({ id: d.id });
 
   return deployment;
 }
