@@ -14,11 +14,18 @@ export const deploymentSchema = z.object({
 
 export type Deployment = z.infer<typeof deploymentSchema>;
 
-export const deploymentCreateDTOSchema = deploymentSchema.omit({ id: true });
+export const deploymentCreateDTOSchema = deploymentSchema.omit({
+  id: true,
+  last_update: true,
+  last_update_check: true
+});
 
 export type DeploymentCreateDTO = z.infer<typeof deploymentCreateDTOSchema>;
 
-export const deploymentUpdateDTOSchema = deploymentSchema.partial().required({ id: true });
+export const deploymentUpdateDTOSchema = deploymentSchema
+  .omit({ last_update: true, last_update_check: true })
+  .partial()
+  .required({ id: true });
 
 export type DeploymentUpdateDTO = z.infer<typeof deploymentUpdateDTOSchema>;
 

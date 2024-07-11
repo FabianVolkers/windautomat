@@ -41,8 +41,7 @@ async function checkForUpdateOnSuccess(
   if (Object.hasOwn(params, "applicationUpdateAvailable") && task.deployment_id) {
     await updateDeployment({
       id: task.deployment_id,
-      application_update_available: params.applicationUpdateAvailable,
-      last_update_check: new Date().toISOString()
+      application_update_available: params.applicationUpdateAvailable
     });
 
     if (params.applicationUpdateAvailable) {
@@ -55,8 +54,7 @@ async function checkForUpdateOnSuccess(
   if (Object.hasOwn(params, "operatingSystemUpdateAvailable")) {
     await updateMachine({
       id: task.machine_id,
-      operating_system_update_available: params.operatingSystemUpdateAvailable,
-      last_update_check: new Date().toISOString()
+      operating_system_update_available: params.operatingSystemUpdateAvailable
     });
 
     if (params.operatingSystemUpdateAvailable) {
@@ -73,16 +71,14 @@ async function performUpdateOnSuccess(taskId: string) {
   if (task.options.application_id && task.deployment_id) {
     await updateDeployment({
       id: task.deployment_id,
-      application_update_available: false,
-      last_update: Date.now().toString()
+      application_update_available: false
     });
   }
 
   if (task.options.operating_system_id) {
     await updateMachine({
       id: task.machine_id,
-      operating_system_update_available: false,
-      last_update: Date.now().toString()
+      operating_system_update_available: false
     });
   }
   await sendMessage("updateSuccess", { task });

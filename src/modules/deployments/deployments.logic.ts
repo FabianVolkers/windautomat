@@ -17,7 +17,19 @@ export async function getDeployments(params?: DeploymentGetManyDTO, services = {
     SELECT
       *
     FROM
-      windautomat.deployments ${queryParams.length > 0
+      windautomat.deployments
+      LEFT OUTER JOIN get_latest_task_timestamp (
+        deployments.id,
+        deployments.application_id,
+        'checkForUpdate',
+        'application_id'
+      ) last_update_check ON TRUE
+      LEFT OUTER JOIN get_latest_task_timestamp (
+        deployments.id,
+        deployments.application_id,
+        'performUpdate',
+        'application_id'
+      ) last_update ON TRUE ${queryParams.length > 0
       ? sql`
           WHERE
             ${sqlAnd(queryParams)}
@@ -55,7 +67,7 @@ export async function updateDeployment(params: DeploymentUpdateDTO, services = {
 
   const deploymentDTO = params;
 
-  const [deployment] = await sql<Deployment[]>`
+  const [d] = await sql<DeploymentUpdateDTO[]>`
     UPDATE windautomat.deployments
     SET
       ${sql(deploymentDTO)}
@@ -65,18 +77,22 @@ export async function updateDeployment(params: DeploymentUpdateDTO, services = {
       *;
   `;
 
+  const [deployment] = await getDeployments({ id: d.id });
+
   return deployment;
 }
 
 export async function createDeployment(params: DeploymentCreateDTO, services = { sql }) {
   const { sql } = services;
 
-  const [deployment] = await sql<Deployment[]>`
+  const [d] = await sql<DeploymentUpdateDTO[]>`
     INSERT INTO
       windautomat.deployments ${sql(params)}
     RETURNING
       *;
   `;
+
+  const [deployment] = await getDeployments({ id: d.id });
 
   return deployment;
 }

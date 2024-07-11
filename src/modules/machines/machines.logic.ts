@@ -44,13 +44,25 @@ export async function getMachine(params: MachineGetOneDTO, services = { sql }) {
       machines.fqdn,
       machines.ssh_private_key__bitwarden_secret_id,
       machines.operating_system_update_available,
-      machines.last_update_check,
-      machines.last_update,
       virtual_machine_details.id AS vm_id,
-      virtual_machine_details.hypervisor_id
+      virtual_machine_details.hypervisor_id,
+      last_update_check,
+      last_update
     FROM
       windautomat.machines
       LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
+      LEFT JOIN LATERAL get_latest_task_timestamp (
+        machines.id,
+        machines.operating_system_id,
+        'checkForUpdate',
+        'operating_system_id'
+      ) last_update_check ON TRUE
+      LEFT JOIN LATERAL get_latest_task_timestamp (
+        machines.id,
+        machines.operating_system_id,
+        'performUpdate',
+        'operating_system_id'
+      ) last_update ON TRUE
     WHERE
       machines.id = ${params.id};
   `;
@@ -80,14 +92,25 @@ export async function getMachines(params?: MachineGetManyDTO, services = { sql }
       machines.fqdn,
       machines.ssh_private_key__bitwarden_secret_id,
       machines.operating_system_update_available,
-      machines.last_update_check,
-      machines.last_update,
+      last_update_check,
+      last_update,
       virtual_machine_details.id AS vm_id,
       virtual_machine_details.hypervisor_id
     FROM
       windautomat.machines
-      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id ${queryParams.length >
-    0
+      LEFT OUTER JOIN windautomat.virtual_machine_details ON machines.ID = virtual_machine_details.machine_id
+      LEFT JOIN LATERAL get_latest_task_timestamp (
+        machines.id,
+        machines.operating_system_id,
+        'checkForUpdate',
+        'operating_system_id'
+      ) last_update_check ON TRUE
+      LEFT JOIN LATERAL get_latest_task_timestamp (
+        machines.id,
+        machines.operating_system_id,
+        'performUpdate',
+        'operating_system_id'
+      ) last_update ON TRUE ${queryParams.length > 0
       ? sql`
           WHERE
             ${sqlAnd(queryParams)}
@@ -154,12 +177,14 @@ export async function deleteMachine(params: MachineDeleteDTO, services = { sql }
 export async function createMachine(params: MachineCreateDTO, services = { sql }) {
   const { sql } = services;
 
-  const [machine] = await sql<Machine[]>`
+  const [m] = await sql<MachineUpdateDTO[]>`
     INSERT INTO
       windautomat.machines ${sql(params)}
     RETURNING
       *;
   `;
+
+  const machine = await getMachine({ id: m.id });
 
   return machine;
 }
