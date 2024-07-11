@@ -144,7 +144,13 @@ export async function sendMessage<ParamType extends AbstractMessageParams>(
 
     if (!roomId) throw new Error("Missing matrix room ID");
 
-    let { txnId } = await import("./txnId.json");
+    const txnIdPath = "./txnId.json";
+    const txnIdFile = Bun.file(txnIdPath);
+    if (!(await txnIdFile.exists())) {
+      await Bun.write(txnIdFile, JSON.stringify({ txnId: 0 }));
+    }
+
+    let { txnId } = await txnIdFile.json();
 
     // await client.sendHtmlText(roomId, await template(params));
     const res = await fetch(
@@ -164,7 +170,6 @@ export async function sendMessage<ParamType extends AbstractMessageParams>(
     if (res.status >= 400) {
       logger.error(res.statusText);
     } else {
-      const txnIdFile = Bun.file(`${__dirname}/txnId.json`);
       Bun.write(txnIdFile, JSON.stringify({ txnId }));
     }
   } else {
