@@ -144,7 +144,29 @@ export async function sendMessage<ParamType extends AbstractMessageParams>(
 
     if (!roomId) throw new Error("Missing matrix room ID");
 
-    await client.sendHtmlText(roomId, await template(params));
+    let { txnId } = await import("./txnId.json");
+
+    // await client.sendHtmlText(roomId, await template(params));
+    const res = await fetch(
+      `${(config as ValidConfig).MATRIX_HOMESERVER_URL}/_matrix/client/v3/rooms/${roomId}/send/m.room.message/${txnId++}`,
+      {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${(config as ValidConfig).MATRIX_ACCESS_TOKEN}` },
+        body: JSON.stringify({
+          format: "org.matrix.custom.html",
+          body: await template(params),
+          formatted_body: await template(params),
+          msgtype: "m.text"
+        })
+      }
+    );
+
+    if (res.status >= 400) {
+      logger.error(res.statusText);
+    } else {
+      const txnIdFile = Bun.file(`${__dirname}/txnId.json`);
+      Bun.write(txnIdFile, JSON.stringify({ txnId }));
+    }
   } else {
     logger.info("Not sending matrix message because of disabled feature flag");
   }
