@@ -20,7 +20,7 @@ jobs:
       - run: bun run deploy --user github-actions-runner --target ${{ env.TARGET_SERVER }} --version ${{ env.VERSION }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TARGET_SERVER: "10.25.10.62"
+          TARGET_SERVER: "10.25.77.11"
           VERSION: "latest"
           WINDAUTOMAT_LOG_LEVEL: "debug"
           WINDAUTOMAT_POSTGRES_HOST: "127.0.0.1"
