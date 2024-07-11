@@ -9,6 +9,7 @@ import { logger } from "../../logger";
 import { registerMessageEvent } from "./commands";
 import { isFeatureEnabled } from "../../helpers/featureFlags";
 import type { ValidConfig } from "../../config/config.schema";
+const napiDarwinArm64 = require("../../../node_modules/@matrix-org/matrix-sdk-crypto-nodejs/matrix-sdk-crypto.darwin-arm64.node");
 
 // import { matrixLogin } from './auth';
 
