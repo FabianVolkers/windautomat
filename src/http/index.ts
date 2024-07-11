@@ -18,7 +18,7 @@ function setHeaders() {
 
 export type Handler = (req: Request, pathname: string, server?: Server) => Promise<Response | undefined>;
 
-export const startHttpServer = async (port: number = config.PORT) => {
+export const startHttpServer = async (port: number = config.PORT, unlockServer?: Server) => {
   let serveOptions: any = {
     async fetch(req: Request, server: Server) {
       const requestStartTime = Date.now();
@@ -47,7 +47,15 @@ export const startHttpServer = async (port: number = config.PORT) => {
     serveOptions = { websocket: websocketHandler, ...serveOptions };
   }
   setHeaders();
-  const server = Bun.serve(serveOptions);
+  // const server = Bun.serve(serveOptions);
+  let server: Server;
+  if (unlockServer) {
+    logger.info("Reloading server with full options");
+    unlockServer.reload(serveOptions);
+    server = unlockServer;
+  } else {
+    server = Bun.serve(serveOptions);
+  }
 
   return server;
 };

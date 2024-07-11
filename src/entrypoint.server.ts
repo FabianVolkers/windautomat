@@ -18,7 +18,6 @@ export async function serverEntrypoint() {
   let i = 0;
 
   const intervalID = setInterval(async () => {
-    i++;
     if (config.BITWARDEN_ACCESS_TOKEN) {
       // start server with all methods
       config.UNLOCKED = true;
@@ -26,5 +25,6 @@ export async function serverEntrypoint() {
     } else {
       if (i === 0) logger.info("Waiting for unlock");
     }
+    i++;
   }, 1000);
 }
