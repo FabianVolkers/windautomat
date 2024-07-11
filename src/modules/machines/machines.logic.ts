@@ -177,12 +177,14 @@ export async function deleteMachine(params: MachineDeleteDTO, services = { sql }
 export async function createMachine(params: MachineCreateDTO, services = { sql }) {
   const { sql } = services;
 
-  const [machine] = await sql<Machine[]>`
+  const [m] = await sql<MachineUpdateDTO[]>`
     INSERT INTO
       windautomat.machines ${sql(params)}
     RETURNING
       *;
   `;
+
+  const machine = await getMachine({ id: m.id });
 
   return machine;
 }
