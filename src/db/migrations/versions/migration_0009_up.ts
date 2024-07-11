@@ -34,11 +34,11 @@ export async function migration_0009_up() {
     DROP COLUMN last_update_check,
     DROP COLUMN last_update;
   `;
-  // await sql`
-  //   ALTER TABLE windautomat.deployments
-  //   DROP COLUMN last_update_check,
-  //   DROP COLUMN last_update;
-  // `;
+  await sql`
+    ALTER TABLE windautomat.deployments
+    DROP COLUMN last_update_check,
+    DROP COLUMN last_update;
+  `;
 
   await sql`
     INSERT INTO
