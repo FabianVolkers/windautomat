@@ -507,3 +507,5 @@ docs/api/results/*
 
 session_logs
 sessions_log
+
+txnId.json
