@@ -1,7 +1,7 @@
 import {
   AutojoinRoomsMixin,
   MatrixClient,
-  RustSdkCryptoStorageProvider,
+  // RustSdkCryptoStorageProvider,
   SimpleFsStorageProvider
 } from "matrix-bot-sdk";
 
@@ -29,7 +29,7 @@ export async function setupMatrixIntegration() {
     }
 
     const storage = new SimpleFsStorageProvider("bot.json");
-    const crypto = new RustSdkCryptoStorageProvider("crypto_sled", 0);
+    // const crypto = new RustSdkCryptoStorageProvider("crypto_sled", 0);
 
     client = new MatrixClient(homeserverUrl, accessToken, storage);
 
