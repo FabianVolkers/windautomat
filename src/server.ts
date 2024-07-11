@@ -9,7 +9,7 @@ import { registerTaskListener } from "./modules/tasks";
 import { registerJsxPages } from "./http/handlers/jsx.handler";
 import { registerCronJobs } from "./cron";
 import type { JSONRPCServer } from "json-rpc-2.0";
-import { setupMatrixIntegration } from "./integrations/matrix";
+// import { setupMatrixIntegration } from "./integrations/matrix";
 
 export async function startFullServer(intervalId: Timer, unlockServer: Server) {
   clearInterval(intervalId);
@@ -31,7 +31,7 @@ export async function startFullServer(intervalId: Timer, unlockServer: Server) {
 
   await registerCronJobs();
 
-  await setupMatrixIntegration();
+  // await setupMatrixIntegration();
 
   logger.info(`Starting full server on port ${config.PORT}...`);
   await startHttpServer(config.PORT);

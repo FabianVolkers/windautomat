@@ -1,4 +1,4 @@
-import { client } from ".";
+// import { client } from ".";
 import { config } from "../../config";
 import type { ValidConfig } from "../../config/config.schema";
 import { isFeatureEnabled } from "../../helpers/featureFlags";
