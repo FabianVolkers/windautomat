@@ -12,7 +12,7 @@ jobs:
         with:
           access_token: ${{ secrets.BITWARDEN_ACCESS_TOKEN }}
           secrets: |
-            b615768d-8cc8-4885-ac99-b16a01596bba > POSTGRES_PASSWORD
+            29877a86-ee10-4762-9373-b1aa0161e345 > POSTGRES_PASSWORD
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y unzip
       - uses: oven-sh/setup-bun@v1
@@ -26,7 +26,7 @@ jobs:
           WINDAUTOMAT_POSTGRES_HOST: "127.0.0.1"
           WINDAUTOMAT_POSTGRES_DATABASE: "windautomat"
           WINDAUTOMAT_POSTGRES_USER: "windautomat"
-          WINDAUTOMAT_POSTGRES_PASSWORD__BITWARDEN_SECRET_ID: "b615768d-8cc8-4885-ac99-b16a01596bba"
+          WINDAUTOMAT_POSTGRES_PASSWORD__BITWARDEN_SECRET_ID: "29877a86-ee10-4762-9373-b1aa0161e345"
           WINDAUTOMAT_POSTGRES_REJECT_UNAUTHORIZED: "false"
           WINDAUTOMAT_MATRIX_HOMESERVER_URL: "https://matrix.windreserve.de"
           WINDAUTOMAT_MATRIX_ROOM_ID: "!iqdGYuRnELAGGXlpqH:matrix.windreserve.de"
