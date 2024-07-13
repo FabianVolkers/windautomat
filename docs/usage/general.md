@@ -1,8 +1,5 @@
 # General Usage
 
--   Creating machines and deployments
--   Taking over failed update processes
-
 ## Administration
 
 In order to use any of the WindAutomat features on servers and deployed applications, they first need to be entered into the database.
@@ -27,6 +24,12 @@ Besides the database entries. There is also some preparation required on the mac
 2. Generate new SSH key pair (`ssh-keygen -t ed25519 -C "windautomat@windreserve.de"`)
 3. ssh-copy-id public key to authorized keys or add generated public key to authorized_keys manually
 4. disable SSH password auth for user windautomat
+
+##### /etc/ssh/sshd
+
+```
+PasswordAuthentication no
+```
 
 5. Store private key in bitwarden (project = hostname/application name)
     1. create project
