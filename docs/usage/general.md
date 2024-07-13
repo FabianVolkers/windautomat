@@ -23,22 +23,28 @@ Virtual machines require a hypervisor the have been created prior to the machine
 
 Besides the database entries. There is also some preparation required on the machine itself. This too, shall be automated in the future but for now, these steps are necessary to allow the WindAutomat to access the machine.
 
-1. Create the user windautomat on the machine
-2. Generate new SSH key pair
-3. ssh-copy-id public key to authorized keys
+1. Create the user windautomat on the machine (`adduser windautomat`)
+2. Generate new SSH key pair (`ssh-keygen -t ed25519 -C "windautomat@windreserve.de"`)
+3. ssh-copy-id public key to authorized keys or add generated public key to authorized_keys manually
 4. disable SSH password auth for user windautomat
+
 5. Store private key in bitwarden (project = hostname/application name)
-6. Add machine to DB
+    1. create project
+    2. add private key secret
+    3. give access to windautomat machine account
+6. Add machine to DB (see above)
 7. Configure passwordless sudo for windautomat user (only for required commands)
 
     1. apt udpate
     2. apt upgrade
     3.  - others
 
-    ```
-    windautomat ALL=(ALL) NOPASSWD:/usr/bin/apt-get update, /usr/bin/apt-get upgrade -y, /usr/bin/apt-get --simulate upgrade
-    Defaults verifypw = any
-    ```
+##### visudo entry
+
+```txt
+windautomat ALL=(ALL) NOPASSWD:/usr/bin/apt-get update, /usr/bin/apt-get upgrade -y, /usr/bin/apt-get --simulate upgrade
+Defaults verifypw = any
+```
 
 ### Deployments
 
