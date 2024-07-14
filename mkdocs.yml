@@ -5,6 +5,7 @@ edit_uri: edit/main/docs/
 nav:
   - Home: "index.md"
   - Usage:
+      - Administration: "usage/administration.md"
       - General: "usage/general.md"
       - API Reference: "usage/methods.md"
       - CLI: "usage/cli.md"
