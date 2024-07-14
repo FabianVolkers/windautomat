@@ -1,4 +1,4 @@
-# Encrytpion at Rest
+# Encryption at Rest
 
 The WindAutomat uses encryption at rest to ensure no sensitive data can be leaked through unauthorized file system access. All sensitive data is stored in the Bitwarden Secret Manager, and the access token is encrypted at rest.
 
