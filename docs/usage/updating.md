@@ -8,11 +8,11 @@ For systems where the automation of updates is not desired whatsoever, the WindA
 
 ## Level 1: Semi Automated Updates
 
-In addition to level 0, the update process can be scripted but not triggered automatically. All the same methods are implemented but administrators have to manually kick off the update process. This is achieved bz setting the auto_update field on the deployment or machine.
+In addition to level 0, the update process can be scripted but not triggered automatically. All the same methods are implemented but administrators have to manually kick off the update process. This is achieved by setting the auto_update field on the deployment or machine. To kick off the update process manually simply use the API method [`scheduleTask`](/windautomat/usage/methods/#task) with the command `performUpdate` and the machine or deployment specific config.
 
 ## Level 2: Full Self Driving
 
-This level takes advantage of the full capabilities of the WindAutomat. Monitoring for available updates and automatically performing them at the configured CRON time.
+This level takes advantage of the full capabilities of the WindAutomat. Monitoring for available updates and automatically performing them at the configured CRON time, only requiring manual intervention when updates fail or get stuck.
 
 ## Failed updates
 
