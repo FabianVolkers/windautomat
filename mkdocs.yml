@@ -17,7 +17,7 @@ nav:
       - Tasks: "architecture/tasks.md"
       - Security: "architecture/security.md"
   - Development:
-      - Adding OS and Application modules: "development/os-and-application-modules.md"
+      - OS and Application modules: "development/os-and-application-modules.md"
       - CI/CD
 plugins:
   - search
