@@ -12,6 +12,7 @@ erDiagram
         version_available VARCHAR(80)
         config_table VARCHAR(32) "REFERENCES config_tables(name)"
         includes_os_upgrade BOOLEAN "DEFAULT false"
+        module_name VARCHAR(128)
     }
     CONFIG_TABLE {
         name VARCHAR(32)
@@ -20,6 +21,7 @@ erDiagram
         id UUID "DEFAULT gen_random_uuid ()"
         name VARCHAR(36) "NOT NULL"
         version_available VARCHAR(36)
+        module_name VARCHAR(128)
     }
     DEPLOYMENT {
         id UUID "DEFAULT gen_random_uuid ()"
@@ -30,20 +32,23 @@ erDiagram
         application_update_available BOOLEAN
     }
     CONFIG_OPNSENSE {
+        id UUID "DEFAULT gen_random_uuid ()"
         deployment_id UUID "REFERENCES deployments(id)"
         url VARCHAR(128)
         api_key__bitwarden_secret_id UUID
-        secret__bitwarden_secret_id UUID
+        api_secret__bitwarden_secret_id UUID
     }
     DEPLOYMENT ||--|O CONFIG_OPNSENSE: "has config"
     CONFIG_UNIVENTION {
+        id UUID "DEFAULT gen_random_uuid ()"
         deployment_id varchar(36)
         is_primary boolean
     }
     DEPLOYMENT ||--|O CONFIG_UNIVENTION: "has config"
 
     APPLICATION ||--|| CONFIG_TABLE: "Has config schema"
-    TASK }O--|| MACHINE: "Belongs to"
+    TASK }O--|| MACHINE: "Runs on"
+    TASK }O--O| DEPLOYMENT: "Belongs to"
     APPLICATION ||--O{ DEPLOYMENT: "is deployed in"
     OPERATING_SYSTEM ||--O{ MACHINE: "Has Base OS"
 
@@ -63,8 +68,6 @@ erDiagram
         operating_system_id UUID "REFERENCES operating_systems(id)"
         FQDN VARCHAR(128)
         ssh_private_key__bitwarden_secret_id UUID
-        ssh_private_key_password__bitwarden_secret_id UUID
-        sudo_password__bitwarden_secret_id UUID
         operating_system_update_available BOOLEAN
     }
 
@@ -91,7 +94,8 @@ erDiagram
         id UUID
         needs_task UUID "REFERENCES tasks(id)"
         machine_id UUID "REFERENCES machines(id)"
-        options JSONB "{deploymentId, command, target}"
+        deployment_id UUID "REFERENCES deployments(id)"
+        options JSONB "{application_id, operating_system_id, tmux_session_id}"
         status status "scheduled|running|success|failed"
         scheduled_at TIMESTAMP_WITH_TIME_ZONE "DEFAULT now()"
         finished_at TIMESTAMP_WITH_TIME_ZONE
@@ -102,6 +106,5 @@ erDiagram
 
     MIGRATION {
         id number
-        performed boolean
     }
 ```
