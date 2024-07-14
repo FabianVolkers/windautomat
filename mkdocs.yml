@@ -4,6 +4,7 @@ repo_url: https://github.com/WindReserve/windautomat
 edit_uri: edit/main/docs/
 nav:
   - Home: "index.md"
+  - Installation: "installation.md"
   - Usage:
       - Encryption: "usage/encryption.md"
       - Administration: "usage/administration.md"
@@ -12,8 +13,15 @@ nav:
       - CLI: "usage/cli.md"
   - Architecture:
       - Overview: "architecture/overview.md"
+      - Database: "architecture/database.md"
       - Tasks: "architecture/tasks.md"
       - Security: "architecture/security.md"
+  - Developing:
+      - Adding OS and Application modules
+      - CI/CD
+plugins:
+  - search
+  - mermaid2
 # theme:
 #   name: null
 #   custom_dir: "docs/theme/"
