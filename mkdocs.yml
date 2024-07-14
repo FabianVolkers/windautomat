@@ -6,7 +6,7 @@ nav:
   - Home: "index.md"
   - Usage:
       - Administration: "usage/administration.md"
-      - General: "usage/general.md"
+      - Updating: "usage/updating.md"
       - API Reference: "usage/methods.md"
       - CLI: "usage/cli.md"
   - Architecture:

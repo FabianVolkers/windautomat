@@ -1,4 +1,4 @@
-# General Usage
+# Updating
 
 ## Performing Updates
 
