@@ -509,3 +509,5 @@ session_logs
 sessions_log
 
 txnId.json
+
+venv
