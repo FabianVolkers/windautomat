@@ -24,6 +24,6 @@ jobs:
         with:
           python-version: 3.x
       - name: Install dependencies
-        run: pip install mkdocs
+        run: pip install mkdocs mkdocs-mermaid2-plugin
       - name: Publish docs
         run: mkdocs gh-deploy --force
