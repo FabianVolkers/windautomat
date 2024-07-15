@@ -4,33 +4,66 @@ The following security considerations have been taken into account during the de
 
 ## WindAutomat Software
 
--   encryption at rest for bw access token
--   all secrets stored in bitwarden secrets manager
-    -   ssh private keys only kept on disk while needed
-    -   different keys for each machine
+-   [x] encryption at rest for bw access token
+-   [x] all secrets stored in bitwarden secrets manager
+    -   [x] ssh private keys only kept on disk while needed
+    -   [x] different keys for each machine
 
 ## WindAutomat Deployment
 
--   basic auth for api access
--   firewall on windautomat host only allowing access from reverse proxy
--   deployment needs to be triggered by someone with repo access
--   database migrations need to be triggered by someone with encryption secret
+-   [x] basic auth for api access
+-   [x] firewall on windautomat host only allowing access from reverse proxy
+-   [x] deployment needs to be triggered by someone with repo access
+-   [x] database migrations need to be triggered by someone with encryption secret
+-   [x] Deployed inside on premise network
+-   [x] Only accessible via VPN from outside
 
 ## Target machines
 
--   passwordless sudo only for required commands
--   no ssh password login
+-   [x] passwordless sudo only for required commands
+-   [x] no ssh password login
 
 ## Development
 
--   only verified commits
--   only push access to company
--   PRs require reviews
+-   [x] only verified commits
+-   [x] only push access to company
+-   [x] PRs require reviews
+
+## Diagram
 
 ```text
 Insert threat model diagram
 ```
 
-```text
-Insert table describing steps against threats (like cybersec hand-in)
-```
+### Summary
+
+| Name            | Value |
+| --------------- | ----- |
+| Total Threats   | 20    |
+| Total Mitigated | 18    |
+| Not Migitated   | 2     |
+
+## List of threats
+
+| #   | Title                                       | Type                                                                             | Status             | Process/Data Flow/Store         | Description                                                                                                                                               | Mitigations                                                                                                                                                                                                                                                                                       |
+| --- | ------------------------------------------- | -------------------------------------------------------------------------------- | ------------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0   | Leaked Bitwarden Credentials                | Information Disclosure                                                           | Mitigated          | Bitwarden Secret Manager        | Leaked credentials would allow an attacker to retrieve secrets such as ssh private keys, api tokens, database password etc.                               | Encryption at rest of the bitwarden access token results in the decrypted secret only being stored in memory, making it much more difficult for an attacker to access the token.                                                                                                                  |
+| 0.1 | Leaked secrets, private keys, passwords     | Information Disclosure, tampering with data, elevation of privilege              | Mitigated          | Bitwarden Secret Manager        | Leaked secrets would allow an attacker to access servers, databases, apis, services.                                                                      | All secrets are stored encrypted and securely using the bitwarden secret manager.                                                                                                                                                                                                                 |
+| 0.2 | Leaked ssh keys                             | Information Disclosure, tampering with data, elevation of privilege              | Mitigated          | WindAutomat Server              | Leaked ssh keys would allow an attacker to access servers and retrieve or tamper with data.                                                               | Private Keys are only stored in ephemeral storage. In addition, they are actively removed when no longer needed. On top of this, each machine is accessed using a separate private key. In case of a leaked key only one machine is compromised.                                                  |
+| 0.3 | Unauthorized database migrations            | Tampering with data                                                              | Mitigated          | PostgreSQL                      | Unprotected access to database migrations could allow an attacker to change the database schema resulting in an incompatible database schema or data loss | Database migrations can only be applied by someone with console access and the encryption secret                                                                                                                                                                                                  |
+| 0.4 | Unauthorized API access                     | Information disclosure, tampering with data, elevation of privilige              | Mitigated\*        | JSON-RPC API                    | Unauthorized access could allow someone to brute force the basic auth credentials giving them access to the API                                           | The reverse proxy only proxies requests from inside the onpremise network, access from outside requires a wireguard VPN connection.                                                                                                                                                               |
+| 0.6 | Unauthorized shell access                   | Information Disclosure, tampering with data, elevation of privilege              | Mitigated          | Target machines                 | SSH password authentication could be brute forced by an attacker                                                                                          | Only ssh key authentication is enabled, with ssh keys using ed25519 algorithm, providing speed without compromising security.                                                                                                                                                                     |
+| 0.5 | Unauthorized sudo access on target machines | Information Disclosure, tampering with data, elevation of privilege              | Mitigated          | Target machines                 | Passwordless sudo access could allow an attacker to execute arbitrary commands as root after gaining access                                               | Passwordless sudo has only been enabled for the commands required to perform updates, limiting the extent of tampering as much as possible                                                                                                                                                        |
+| 1   | MITM API                                    | Tampering with data, Information disclosure                                      | Mitigated          | JSON-RPC API                    | Insecure HTTP requests would allow for (Hu)Man in the Middle attacks                                                                                      | Upgrade HTTP requests to HTTPS and only proxy traffic on port 443 HTTPS.                                                                                                                                                                                                                          |
+| 2   | XSS                                         | Tampering with data, Information disclosure                                      | lol                | Web Client                      | Executing user supplied data could lead to malicious javascript execution                                                                                 |
+| 3   | SQL Injection                               | Tampering with data, Information disclosure                                      | Mitigated          | PostgreSQL Database             | Unsafe queries could be made by malicious actors when user input is not processed properly                                                                | Only supply user input to the database using parameterized queries. This is handled by the postgres.js package we use in the backend.                                                                                                                                                             |
+| 4   | Supply chain deployed binary                | Tampering with data, information disclosure                                      | Mitigated          |
+| 5   | Privilege escalation / data leak grafana    | Information Disclosure, Elevation of privilege                                   | Mitigated          | Grafana                         | Unauthorized access to the prometheus instance or grafana dashboards could disclose data attackers can leverage in an attack                              | Prometheus ingress is protected with an api key, reading data and dashboards is only possible with password access to the grafana cloud instance                                                                                                                                                  |
+| 6   | Privilege escalation container escape       | Tampering with Data, Information Disclosure, Elevation of privilege              | Mitigated          | Backend                         | Not limiting a container's capabilities could allow malicious actors to escape the container when remote shell execution is possible                      | Container processes are run as nonRoot user to reduce attack surface. Security-focused base images are used for building the container images.                                                                                                                                                    |
+| 7   | Privilige escalation Backend Requests       | Elevation of privilege                                                           | Mitigated          | Backend                         | Unauthorized access to the backend                                                                                                                        | The reverse proxy rejects all requests without correct Basic Auth credentials. Firewall rules prevent any access to the windautomat port that do no originate from the reverse proxy.                                                                                                             |
+| 8   | Data leak CORS Misconfiguration             | Tampering with data, Information disclosure                                      | Mitigated          | Backend                         | CORS misconfiguration could allow unauthorized data access via malicious third party sites.                                                               | CORS Headers are set to only allow requests from our web client.                                                                                                                                                                                                                                  |
+| 9   | Logging/Monitoring failures                 | Denial of Service                                                                | Mitigated          | Backend                         | Unexpected spikes in errors or request rates and response times can be indicators for an attack                                                           | Monitor the backend according to SRE by googles four golden signals: Latency, Traffic, Errors, Saturation. The metrics are visualised using a [Grafana Dashboard](./hrefs-backend-dashboard.pdf). Alerting thresholds have been defined and are ready to be connected to alerting infrastructure. |
+| 10  | Leaked GitHub credentials                   | Tampering with data, Elevation of privilege                                      | Mitigated          | GitHub                          | Leaked credentials could allow an attacker to compromise the repository containing source code and deployment configuration                               | Two factor authentication using hardware keys mitigates against leaking credentials. Additionally, all commits require signing using private keys                                                                                                                                                 |
+| 11  | Vulnerable Dependcies                       | Tampering with data, Information disclosure                                      | Mitigated\*        | NPM Repo: Download Dependencies | Packages could contain vulnerabilities, allowing a wide range of attacks depending on the vulnerability in the package.                                   | Usage of common, well maintained, lightweight libraries to reduce attack surface. Additionally, we aim to keep the number of dependencies to a minimum.                                                                                                                                           |
+| 12  | DOS:                                        | Denial of Service                                                                | Open               | Backend                         | A malicious actor or a malfunctioning system could overwhelm the service with a extraordinarily high amount of traffic                                    | Very limited protection due to budget restraints. Rate limiting at the cluster ingress protects from unsophisticated DoS attacks.                                                                                                                                                                 |
+| 13  | human layer                                 | Spoofing, Tampering, Repudiation, Information disclosure, Elevation of privilege | Somewhat mitigated | GitHub                          | Contributors could be compromised by phishing or social engineering attacks                                                                               | All contributors to the project are experienced software engineers. Hardware keys are used for TFA to mitigate phishing attacks.                                                                                                                                                                  |
