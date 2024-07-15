@@ -2,33 +2,6 @@
 
 The following security considerations have been taken into account during the development of this software.
 
-## WindAutomat Software
-
--   [x] encryption at rest for bw access token
--   [x] all secrets stored in bitwarden secrets manager
-    -   [x] ssh private keys only kept on disk while needed
-    -   [x] different keys for each machine
-
-## WindAutomat Deployment
-
--   [x] basic auth for api access
--   [x] firewall on windautomat host only allowing access from reverse proxy
--   [x] deployment needs to be triggered by someone with repo access
--   [x] database migrations need to be triggered by someone with encryption secret
--   [x] Deployed inside on premise network
--   [x] Only accessible via VPN from outside
-
-## Target machines
-
--   [x] passwordless sudo only for required commands
--   [x] no ssh password login
-
-## Development
-
--   [x] only verified commits
--   [x] only push access to company
--   [x] PRs require reviews
-
 ## Diagram
 
 [![WindAutomat Threat Model Diagram](../img/windautomat-threat-model-diagram.jpg)](../img/windautomat-threat-model-diagram.jpg)
