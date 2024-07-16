@@ -100,11 +100,13 @@ Another feature I've come up with is automatic machine enrollment. This one is a
 
 ### Rotating secrets
 
+A security focused feature I would really like integrate is rotating secrets. Using the Bitwarden Secret Manager as the single source of truth for deployment secrets is the first step towards this. This feature would require another method in the ServiceModule interface, implementing the key rotation logic for each application individually.
+
 ### Single Sign On
 
--   Integrate with company domain LDAP
-    -   Log in to servers via web shell as logged in user
-    -   Role based access control
+A last feature I believe would be beneficial, is integrating the company's single sign on based on LDAP. This would allow role based access control, separating access to commands (e.g restoreBackup can only be executed by administrators, whereas updates could be initiated by regular IT staff.). It could also be used to separate access to individual machines and deployments. Splitting up responsibilities within the team.
+
+What would be very nice for auditability, would be using the login data to also authenticate in the ssh connection to the tmux sessions. Resulting in user accounts tied to real people instead of a `windautomat` service account.
 
 ## Learnings and Personal Impact
 
