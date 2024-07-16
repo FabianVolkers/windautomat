@@ -8,8 +8,6 @@
 
 # WindAutomat
 
-![server-room-housekeeper](./img/server-room-housekeeper-small.png)
+WindAutomat is a Site Reliability Engineering tool aimed at reducing toil within the IT department of WindReserve. It is built to perform server housekeeping tasks such as looking for and performing udpates.
 
-```text
-Insert general description
-```
+![server-room-housekeeper](./img/server-room-housekeeper-small.png)
