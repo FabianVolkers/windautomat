@@ -2,11 +2,11 @@
 
 ## Introduction
 
-In the following I will reflect on the system I have built in the scope of my capstone project at CODE University of Applied Sciences. I will discuss the architecture decisions I have made, a glimpse into the future of the project as well as challenges and learnings I have encountered along the way. Finally, a self assessment will show my personal estimation of how good the project turned out.
+In the following I will reflect on the system I have built in the scope of my capstone project at CODE University of Applied Sciences. The project was built for WindReserve, wind energy company. Specifically for the IT department to reduce toil in their day to day operations, whilst improving the security and reliability of the internal services they provide. I will discuss the architecture decisions I have made, give a glimpse into the future of the project as well as challenges and learnings I have encountered along the way. Finally, a self assessment will show my personal estimation of how well the project turned out.
 
 ## Architecture
 
-The main goal of this project is to reduce the maintenance overhead for Site Reliability Engineers at WindReserve. To align with this goal, many of the architecture decisions of the project were focused on keeping the amount of external dependencies to a minimum. All external systems integrated into the WindAutomat have already been in use at the company. A comprehensive overview of the architecture is available on the [architecture page](https://windreserve.github.io/windautomat/architecture/overview/) in the project's documentation
+The main goal of this project is to reduce the maintenance overhead for Site Reliability Engineers at WindReserve. To align with this goal, many of the architecture decisions of the project were focused on keeping the amount of external dependencies to a minimum. All external systems integrated into the WindAutomat have already been in use at the company. A comprehensive overview of the architecture is available on the [architecture page](https://windreserve.github.io/windautomat/architecture/overview/) in the project's documentation.
 
 ### Bun JS Backend
 
@@ -14,19 +14,19 @@ The main backend is written in Typescript using the Bun JS runtime. Besides its 
 
 #### JSON RPC
 
-The API used to interface with the WindAutomat uses the JSON RPC 2.0 Spec. This results in a less abstract interface compared to a typical REST API. While the API is currently mostly doing CRUD operations, which could be implemented as a REST API, there is more potential for the Web Frontend to call more specific methods, e.g. getting a tree view of all machines and deployments. With a typical REST API, this would have either been multiple API calls with a lot of frontend logic or a break from the REST standard requiring specific paths. What I prefer about RPC is that it's essentially a function call from the frontend allowing for greater flexibility without having to cram it into a REST structure.
+The API used to interface with the WindAutomat uses the JSON RPC 2.0 Spec. This results in a less abstract interface compared to a typical REST API. While the API is currently mostly doing CRUD operations, which could be implemented as a REST API, there is more potential for the web frontend to call more specific methods, e.g. getting a tree view of all machines and deployments. With a typical REST API, this would have either been multiple API calls with a lot of frontend logic or a break from the REST standard requiring specific paths. What I prefer about RPC is that it's essentially a function call from the frontend allowing for greater flexibility without having to cram it into a REST structure.
 
-On top of this, JSON RPC is protocal agnostic and allows the integration with other systems without requiring HTTP requests. The node module used for the JSON RPC implementation does also not require any external dependencies, which aligns nicely with the philosophy behind the project.
+On top of this, JSON RPC is protocol agnostic and allows the integration with other systems without requiring HTTP requests. The node module used for the JSON RPC implementation does also not require any external dependencies, which aligns nicely with the philosophy behind the project.
 
 ### PostgreSQL
 
-Initially I chose postgres because I was in need of a relational database to store data about operating systems, applications, machines, deployments and their configuration. Later on I was building out the task feature I decided to use postgres pub/sub as my message queue. This removed the need for an additional external dependency, as well as allowed nice integration with the rest of the data structure.
+Initially I chose postgres because I was in need of a relational database to store data about operating systems, applications, machines, deployments and their configuration. Later on as I was building out the task feature, I decided to use postgres pub/sub as my message queue. This removed the need for an additional external dependency, and allowed nice integration with the rest of the data structure.
 
 #### Database
 
-I realised I needed a database storing machine details very early on in the project. Existing CI tools such as Ansible rely on numerous configuration files specifying connection and deployment details for the machines it manages. This has always been the reason for me to stay away from Ansible specifically. While there is great value in infrastructure and configuration as code, it quickly becomes confusing with 10s of files for all deployments. Having all information stored in a database creates the possibilty of making the information about pending and performed updates much more accessible.
+I realised I needed a database storing machine details very early on in the project. Existing CI tools such as Ansible rely on numerous configuration files specifying connection and deployment details for the machines it manages. This has always been the reason for me to stay away from Ansible specifically. While there is great value in infrastructure and configuration as code, it quickly becomes confusing with 10s of files for all deployments. Having all information stored in a database creates the possibility of making the information about pending and performed updates much more accessible.
 
-Having said this, the data structure became much more complex than I had initially anticipated. The need to separate applications and operating systems also required to split machines and deployments. With the integration of the Proxmox hypervisor for backup and restore functionality (see [below](#proxmox)), more additions to the data structure were required. To top it all of, a task queue has also been implemented in form of a table. A complete overview of the data structure is available on the [Database page](https://windreserve.github.io/windautomat/architecture/database/) of the project's documentation.
+Having said this, the data structure became much more complex than I had initially anticipated. The need to separate applications and operating systems also required to split machines and deployments. With the integration of the Proxmox hypervisor for backup and restore functionality (see [below](#proxmox)), more additions to the data structure were required. To top it all off, a task queue has also been implemented in the form of a table. A complete overview of the data structure is available on the [Database page](https://windreserve.github.io/windautomat/architecture/database/) of the project's documentation.
 
 #### Message Queue
 
@@ -34,7 +34,7 @@ The statement in my exposé, "additionally, there might be a need for some sort 
 
 Simultaneously, storing the tasks in the database allows us to use the tasks table as a log of performed actions for the machines and deployments.
 
-Another benefit is the persistance of data across restarts, as it isn't only store in volatile storage. This ensures that tasks will not get lost and a potential data loss causing update is not started before a backup of the machine has been created.
+Another benefit is the persistence of data across restarts, as it isn't only stored in volatile storage. This ensures that tasks will not get lost and a potential data loss causing update is not started before a backup of the machine has been created.
 
 ### Task Pipeline
 
@@ -68,13 +68,13 @@ Security was a very important aspect of the project. With the WindAutomat needin
 
 #### Secret Manager
 
-To avoid storing any secrets directly on the machine the Bitwarden Secret Manager is integrated into the system. This delegates the secure storage to a dedicated system while simultaneously allowing easier management of deplopyment secrets. Integrating the secret manager into other systems creates a single source of truth for all the companies secrets.
+To avoid storing any secrets directly on the machine, the Bitwarden Secret Manager is integrated into the system. This delegates the secure storage to a dedicated system while simultaneously allowing easier management of deployment secrets. Integrating the secret manager into other systems creates a single source of truth for all the company's secrets.
 
-Since the WindAutomat obviously needs an access token to retrieve secrets from the secret manager, I needed a secure way of storing this secret. The solution is simple yet effective. The access token is encrypted and written to a file. It needs to be manually decrypted upon startup of the server. This results in the decrypted key to only live in volatile memory, eliminating the possibilty of leaked credentials through unauthorized file system access.
+Since the WindAutomat obviously needs an access token to retrieve secrets from the secret manager, I needed a secure way of storing this secret. The solution is simple yet effective. The access token is encrypted and written to a file. It needs to be manually decrypted upon startup of the server. This results in the decrypted key to only live in volatile memory, eliminating the possibility of leaked credentials through unauthorized file system access.
 
 #### Passwordless sudo
 
-Since the WindAutomat needs passwordless access to sudo commands, there is a risk of unauthorized elevation of privilege in case of leaked credentials. Therefore the commands enabled for passwordless sudo have been following the principle of least privilege, only allowing the commands the windautomat uses for performing updates.
+Since the WindAutomat needs passwordless access to sudo commands, there is a risk of unauthorized elevation of privilege in case of leaked credentials. Therefore the commands enabled for passwordless sudo have been following the principle of least privilege, only allowing the commands the WindAutomat uses for performing updates.
 
 ## Next Steps
 
@@ -82,11 +82,11 @@ Towards the end of this project I had to remind myself regularly not to let feat
 
 ### Web Frontend
 
-On of the main additions that would increase usability and observability is a comprehensive web client. An SRE should be able to fully manage machines and deployments from the client. I have also experimented with a web shell to connect to running update processes and take control in case of required human intervention. This can currently be achieved by manually connect to the tmux session on the host, but integrating this into a web client would greatly increase the convenience of this feature.
+One of the main additions that would increase usability and observability is a comprehensive web client. An SRE should be able to fully manage machines and deployments from the client. I have also experimented with a web shell to connect to running update processes and take control in case of required human intervention. This can currently be achieved by manually connecting to the tmux session on the host, but integrating this into a web client would greatly increase the convenience of this feature.
 
 ### More backups
 
-Another idea I want to pursue is adding more comprehensive backup functionality to the system. While currently it can create machine images of VMs running on Proxmox, the architecture would permit application specific backups of configurations, databases and files. These would be sent to the proxmox backup server already in use at the company.
+Another idea I want to pursue is adding more comprehensive backup functionality to the system. While currently it can create machine images of VMs running on Proxmox, the architecture would permit application specific backups of configurations, databases and files. These would be sent to the Proxmox Backup Server already in use at the company.
 
 We could even script clean install procedures for recreating an application from scratch. This is required by many applications for updates across major operating system versions.
 
