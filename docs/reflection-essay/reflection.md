@@ -78,14 +78,30 @@ Since the WindAutomat needs passwordless access to sudo commands, there is a ris
 
 ## Next Steps
 
--   web frontend
-    -   manage machines and deployments
-    -   web shell for monitoring and intervening in updates
--   turn it into a backup tool
-    -   application backups e.g. config, db, files to proxmox backup server
--   More applications and operating systems
--   Automatic enrollment and bootstrapping of new machines
--   Rotating secrets
+Towards the end of this project I had to remind myself regularly not to let feature creep get the better of me. I have many ideas for how to continue with the project.
+
+### Web Frontend
+
+On of the main additions that would increase usability and observability is a comprehensive web client. An SRE should be able to fully manage machines and deployments from the client. I have also experimented with a web shell to connect to running update processes and take control in case of required human intervention. This can currently be achieved by manually connect to the tmux session on the host, but integrating this into a web client would greatly increase the convenience of this feature.
+
+### More backups
+
+Another idea I want to pursue is adding more comprehensive backup functionality to the system. While currently it can create machine images of VMs running on Proxmox, the architecture would permit application specific backups of configurations, databases and files. These would be sent to the proxmox backup server already in use at the company.
+
+We could even script clean install procedures for recreating an application from scratch. This is required by many applications for updates across major operating system versions.
+
+### More Applications and Operating Systems
+
+I think this one is pretty obvious. I want to implement the update logic for additional operating systems and applications. The task pipeline is already built to support this. The required implementation details for this can be found on the [OS and Application Modules](https://windreserve.github.io/windautomat/development/os-and-application-modules/) page of the project's documentation.
+
+### Automatic machine enrollment
+
+Another feature I've come up with is automatic machine enrollment. This one is a bit tricky because it requires execution on both the target machine and the windautomat itself. It should essentially automate the steps described in the [Bootstrap Machine](https://windreserve.github.io/windautomat/usage/administration/#bootstrap-machine) section of the project's documentation.
+
+### Rotating secrets
+
+### Single Sign On
+
 -   Integrate with company domain LDAP
     -   Log in to servers via web shell as logged in user
     -   Role based access control
