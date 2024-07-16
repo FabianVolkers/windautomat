@@ -14,7 +14,6 @@ nav:
   - Architecture:
       - Overview: "architecture/overview.md"
       - Database: "architecture/database.md"
-      - Tasks: "architecture/tasks.md"
       - Security: "architecture/security.md"
   - Development:
       - OS and Application modules: "development/os-and-application-modules.md"
