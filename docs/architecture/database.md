@@ -1,5 +1,21 @@
 # Database
 
+The following diagram visualises the WindAutomat database schema. The three core components of the data are tasks, machines, and deployments.
+
+## Tasks
+
+The tasks table functions as a message queue for scheduling backup and update tasks. On updates to the tasks table, the postgres notify function is executed adding a message to the queue to which the WindAutomat task listener is subscribed.
+
+## Machines
+
+Machines represent baremetal or virtual machines managed by the WindAutomat. All machines have a related operating system which dictates which module to load for the backup and update tasks. There are additional tables for virtual machines containing the hypervisor and the virtual machine details required to perform backup and restore operations.
+
+## Deployments
+
+Deployments combine an application with a machine. This separation is required as applications often have different update processes as the operating systems they are running on. There are a number of configuration tables containing application specific configuration variables such as api keys and urls, and other important factors to be considered in the update process.
+
+## Diagram
+
 ```mermaid
 ---
 title: WindAutomat Schema
