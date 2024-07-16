@@ -10,7 +10,7 @@ import type { ValidConfig } from "../../config/config.schema";
 import { sendMessage } from "../../integrations/matrix/message";
 import { cronjobs } from "../../cron";
 
-async function globalOnSuccess(taskId: string, sendMessageToMatrix = true) {
+async function globalOnSuccess(taskId: string, sendMessageToMatrix = false) {
   logger.info(`Successfully completed task ${taskId}.`);
   const task = await updateTask({ id: taskId, status: "success" });
   if (sendMessageToMatrix) {
@@ -81,7 +81,7 @@ async function performUpdateOnSuccess(taskId: string) {
       operating_system_update_available: false
     });
   }
-  await sendMessage("updateSuccess", { task });
+  // await sendMessage("updateSuccess", { task });
   globalOnSuccess(taskId, false);
 }
 
