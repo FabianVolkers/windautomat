@@ -22,15 +22,15 @@ The main WindAutomat software is written in typescript using the Bun JS runtime.
 
 #### JSON RPC API
 
-All CRUD operations can be performed through the JSON RPC API.
+All CRUD operations can be performed through the JSON RPC API docuemented [here](../usage/methods.md).
 
 #### Task Handler
 
-The task handler is the core of the windautomat. It is subscribed to the postgres message queue and responsible for performing all backup and update tasks.
+The task handler is the core of the windautomat. It is subscribed to the postgres message queue and responsible for performing all backup and update tasks. For a more indepth understanding see the flowchart above.
 
 #### JSX Frontend
 
-There is a small frontend served by the same webserver as the API. It is currently only used to encrypt and decrypt the bitwarden access token.
+There is a small frontend served by the same webserver as the API. It is currently only used to encrypt and decrypt the bitwarden access token, but is planned to function as the main interface to interact with the WindAutomat.
 
 ### PostgreSQL
 
