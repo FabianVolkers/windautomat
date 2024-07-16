@@ -4,11 +4,17 @@
 
 [![WindAutomat Architecture Diagram](../img/windautomat-architecture.jpg)](../img/windautomat-architecture.jpg)
 
+## Tasks
+
+The somewhat complex logic of the task handler is skipped in the architecture diagram. Yet, they are the core of the WindAutomat software, taking care of the software updates. The following diagram visualises the logic flow from the CRON jobs to the execution of the commands on the target machines.
+
+### Flowchart
+
+[![WindAutomat Task Flowchart](../img/windautomat-task-flowchart.jpg)](../img/windautomat-task-flowchart.jpg)
+
 ## Description
 
-```text
-Describe architecture decisions
-```
+This is a brief description of the components and their function shown in the architecture diagram.
 
 ### Bun JS
 
@@ -16,34 +22,48 @@ The main WindAutomat software is written in typescript using the Bun JS runtime.
 
 #### JSON RPC API
 
+All CRUD operations can be performed through the JSON RPC API.
+
 #### Task Handler
+
+The task handler is the core of the windautomat. It is subscribed to the postgres message queue and responsible for performing all backup and update tasks.
 
 #### JSX Frontend
 
+There is a small frontend served by the same webserver as the API. It is currently only used to encrypt and decrypt the bitwarden access token.
+
 ### PostgreSQL
 
-The schema can be found at the [Database page](./database.md)
+PostgreSQL is used as the database and the messsage queue for the project.
 
 #### Database
 
+The database schema can be found at the [Database page](./database.md)
+
 #### Message queue
 
-### Bitwarden
+Using postgres as a message queue removes the requirement for an additional dependency, and nicely integrates with the remainder of the data structure. The notify function is triggered internally by a database function upon changes to the tasks table.
+
+### Bitwarden Secret Manager
+
+All secrets are stored securely in the Bitwarden Secret Manager and accessed on demand at runtime.
 
 ### Proxmox
 
+Proxmox is the hypervisor running all of the virtual machines. Integrating the Proxmox API allows full backup and restore capabilities of the VMs using full images.
+
 ### Matrix
+
+Matrix is an open source slack alternative used internally at WindReserve. Integrating the API allows to send notifications for failed udpates and semi or not automated updates.
 
 ### Metrics
 
+The project uses the defacto standard monitoring stack of prometheus and grafana.
+
 #### Prometheus
+
+Prometheus scrapes the /metrics endpoint served by the same webserver as the remainder of the WindAutomat.
 
 #### Grafana
 
-## Tasks
-
-The somewhat complex logic of the task listener is skipped in the architecture diagram. Yet, they are the core of the WindAutomat software, taking care of the software updates. The following diagram visualises the logic flow from the CRON jobs to the execution of the commands on the target machines.
-
-### Flowchart
-
-[![WindAutomat Task Flowchart](../img/windautomat-task-flowchart.jpg)](../img/windautomat-task-flowchart.jpg)
+Grafan retrieves metrics from prometheus to visualise them in Dashboards. It is also capable of sending notifications upon tresspassing of predetermined thresholds.
