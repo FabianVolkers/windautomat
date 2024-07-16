@@ -14,6 +14,8 @@ The initial master password can be set using `windautomat encryption lock`
 
 The cli tool can also generate the API documentation from schema and test data files using `windautomat docs generate`.
 
-## ~~Matrix Login~~
+## Matrix Login
 
-This feature is currently disabled due to issues with the matrix-bot-sdk.
+> This feature is currently disabled due to issues with the matrix-bot-sdk.
+
+The `windautomat matrix login` command can be used to retrieve an access token for matrix using username and password.
