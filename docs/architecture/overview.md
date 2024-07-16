@@ -30,7 +30,7 @@ The task handler is the core of the windautomat. It is subscribed to the postgre
 
 #### JSX Frontend
 
-There is a small frontend served by the same webserver as the API. It is currently only used to encrypt and decrypt the bitwarden access token, but is planned to function as the main interface to interact with the WindAutomat.
+There is a small frontend served by the same webserver as the API. It is currently only used to encrypt and decrypt the bitwarden access token, but is planned to function as the main interface to interact with the WindAutomat. It will also feature a webshell to observerve and control the update processes executed in tmux sessions.
 
 ### PostgreSQL
 
@@ -46,11 +46,11 @@ Using postgres as a message queue removes the requirement for an additional depe
 
 ### Bitwarden Secret Manager
 
-All secrets are stored securely in the Bitwarden Secret Manager and accessed on demand at runtime.
+All secrets are stored securely in the Bitwarden Secret Manager and accessed on demand at runtime. In the future this integration will be used to support key rotation for the services.
 
 ### Proxmox
 
-Proxmox is the hypervisor running all of the virtual machines. Integrating the Proxmox API allows full backup and restore capabilities of the VMs using full images.
+Proxmox is the hypervisor running all of the virtual machines. Integrating the Proxmox API allows full backup and restore capabilities of the VMs using disk images.
 
 ### Matrix
 
@@ -58,7 +58,7 @@ Matrix is an open source slack alternative used internally at WindReserve. Integ
 
 ### Metrics
 
-The project uses the defacto standard monitoring stack of prometheus and grafana.
+The project uses the well known monitoring stack of prometheus and grafana.
 
 #### Prometheus
 
