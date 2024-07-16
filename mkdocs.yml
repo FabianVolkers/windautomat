@@ -17,7 +17,7 @@ nav:
       - Security: "architecture/security.md"
   - Development:
       - OS and Application modules: "development/os-and-application-modules.md"
-      - CI/CD
+    #   - CI/CD
 plugins:
   - search
   - mermaid2
