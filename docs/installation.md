@@ -13,7 +13,7 @@ To install the WindAutomat manually. Follow these steps.
 
 1. Create working directory `/etc/windautomat`
 2. Create tmux sessions log directory `/var/windautomat/sessions_log`
-3. Change ownership of both directories to windautomat user
+3. Change ownership of both directories to `windautomat` user
 
 ## Create .env file
 
@@ -27,9 +27,9 @@ Refer to the [PostgreSQL Install Guide](https://www.postgresql.org/download/linu
 
 ### Setup
 
-1. Create postgres user windautomat
-2. Create database windautomat with owner windautomat
-3. Create schema windautomat
+1. Create postgres user `windautomat`
+2. Create database `windautomat` with owner `windautomat`
+3. Create schema `windautomat`
 4. Apply database migrations (see [CLI DB Migrations](/windautomat/usage/cli/#db-migrations))
 
 ## Create systemd unit
