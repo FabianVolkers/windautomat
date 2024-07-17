@@ -1,6 +1,7 @@
 export function parseSimulateUpgrade(stdout: Buffer) {
   // const packageUpgradeRegex = /^Inst (\S+) \[(\S+)\] \((\S+)/gm
-  const packageUpgradeRegex = /^Inst (\S+) \[(\S+)\] \((\S+).+repository:(\S+) \[(\S+)\]\)$/gm;
+  // const packageUpgradeRegex = /^Inst (\S+) \[(\S+)\] \((\S+).+repository:(\S+) \[(\S+)\]\)$/gm;
+  const packageUpgradeRegex = /^Inst (\S+) \[(\S+)\] \((\S+) (\S+) \[(\S+)\]\)(?: \[\])?$/gm;
   const packagesText = stdout.toString();
 
   const regexMatches = packagesText.matchAll(packageUpgradeRegex);
