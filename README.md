@@ -12,7 +12,16 @@
 
 > The complete documentation is available at https://windreserve.github.io/windautomat
 
-# Structure
+
+# Development
+
+We use the [bun](https://bun.sh/) runtime for this project.
+
+Run `bun install` to install node modules.
+
+Running `bun start:dev` starts the development server.
+
+## Repo Structure
 
 ```
 config                  application config
@@ -44,14 +53,6 @@ rpc                     rpc logic
 
 types                   global types
 ```
-
-# Development
-
-We use the [bun](https://bun.sh/) runtime for this project.
-
-Run `bun install` to install node modules.
-
-Running `bun start:dev` starts the development server.
 
 # Docs
 
