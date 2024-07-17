@@ -2,7 +2,7 @@
 
 In order to use any of the WindAutomat features on servers and deployed applications, they first need to be entered into the database.
 
-The current recommended method is to use the respective API methods to create the machines and deployments in the database. The most important ones are `createMachine` and `createDeployment`. For a full overview of all API methods see [methods](./methods.md)
+The current recommended method is to use the respective API methods to create the machines and deployments in the database. The most important ones are `createMachine` and `createDeployment`. For a full overview of all API methods see [methods](./methods.md).
 
 > Currently, there is some manual prep work required to enter operating systems and applications into the database (see [OSs and Apps](./os-and-apps.md)). In the future this step will no longer be required as enabling the modules should automatically create the required entries in the database.
 
