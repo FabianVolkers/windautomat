@@ -65,7 +65,7 @@ Deployments are the combination of a machine and an application which is install
 
 ### Deployment config
 
-Deployments often require additional configurations in order to access and update them. These are stored in the applications config table. This can be achieved using the [`createConfig`](/windautomat/usage/methods/#config) method. The application's config schema can be found in [applications](./applications).
+Deployments often require additional configurations in order to access and update them. These are stored in the applications config table. This can be achieved using the [`createConfig`](/windautomat/usage/methods/#config) method. The application's config schema can be found in [applications](./applications.md).
 
 ### Creating the deployment
 
