@@ -4,6 +4,7 @@
 \usepackage{graphicx} % Required for including images
 \usepackage{wrapfig}
 \usepackage{hyperref}
+\usepackage{minted}
 
 % Styling
 \renewcommand{\familydefault}{\sfdefault}
@@ -34,133 +35,205 @@
 \section{Introduction}
 
 \paragraph{}
-In the following I will reflect on the system I have built in the scope of my capstone project at CODE University of Applied Sciences. The project was built for WindReserve, wind energy company. Specifically for the IT department to reduce toil in their day to day operations, whilst improving the security and reliability of the internal services they provide. I will discuss the architecture decisions I have made, give a glimpse into the future of the project as well as challenges and learnings I have encountered along the way. Finally, a self assessment will show my personal estimation of how well the project turned out.
+In the following section, I will reflect on the system I have built within the scope of my capstone project at CODE University of Applied Sciences. The project was built for WindReserve, a wind energy company. Specifically for the IT department to reduce toil in their day-to-day operations whilst improving the security and reliability of the internal services they provide. I will discuss the architecture decisions I have made and give a glimpse into the future of the project as well as the challenges and learnings I have encountered along the way. Finally, a self-assessment will show my personal estimation of how well the project turned out.
 
 \section{Architecture}
 
 \paragraph{}
-The main goal of this project is to reduce the maintenance overhead for Site Reliability Engineers at WindReserve. To align with this goal, many of the architecture decisions of the project were focused on keeping the amount of external dependencies to a minimum. All external systems integrated into the WindAutomat have already been in use at the company. A comprehensive overview of the architecture is available on the \href{https://windreserve.github.io/windautomat/architecture/overview/}{architecture page} in the project's documentation.
+The main goal of this project is to reduce the maintenance overhead for Site Reliability Engineers at WindReserve. To align with this goal, many of the project's architectural decisions were focused on keeping the number of external dependencies to a minimum. All external systems integrated into the WindAutomat have already been used at the company. A comprehensive architecture overview is available in the project's documentation on the \href{https://windreserve.github.io/windautomat/architecture/overview/}{architecture page}.
 
 \subsection{Bun JS Backend}
 
 \paragraph{}
-The main backend is written in Typescript using the Bun JS runtime. Besides its significant performance improvement over NodeJS, I chose Bun because it combines developer friendly web development using TypeScript with good shell integration using the \href{https://bun.sh/docs/runtime/shell}{Bun Shell API}.
+The main backend is written in Typescript using the Bun JS runtime. Besides its significant performance improvement over NodeJS, I chose Bun because it combines developer-friendly web development using TypeScript with good shell integration using the \href{https://bun.sh/docs/runtime/shell}{Bun Shell API}.
 
 \subsubsection{JSON RPC API}
 
 \paragraph{}
-The API used to interface with the WindAutomat uses the JSON RPC 2.0 Spec. This results in a less abstract interface compared to a typical REST API. While the API is currently mostly doing CRUD operations, which could be implemented as a REST API, there is more potential for the web frontend to call more specific methods, e.g. getting a tree view of all machines and deployments. With a typical REST API, this would have either been multiple API calls with a lot of frontend logic or a break from the REST standard requiring specific paths. What I prefer about RPC is that it's essentially a function call from the frontend allowing for greater flexibility without having to cram it into a REST structure.
+The API used to interface with the WindAutomat uses the JSON RPC 2.0 Spec. This results in a less abstract interface compared to a typical REST API. While the API is currently mostly doing CRUD operations, which could be implemented as a REST API, there is more potential for the web frontend to call more specific methods, e.g. getting a tree view of all machines and deployments. With a typical REST API, this would have been multiple API calls with a lot of frontend logic or a break from the REST standard requiring specific paths. I prefer RPC because it's essentially a function call from the frontend, allowing for greater flexibility without cramming it into a REST structure.
 
 \paragraph{}
-On top of this, JSON RPC is protocol agnostic and allows the integration with other systems without requiring HTTP requests. The node module used for the JSON RPC implementation does also not require any external dependencies, which aligns nicely with the philosophy behind the project.
+On top of this, JSON RPC is protocol agnostic and allows integration with other systems without requiring HTTP requests. The node module used for the JSON RPC implementation does not require any external dependencies, which aligns nicely with the philosophy behind the project.
 
 \subsection{PostgreSQL}
 
 \paragraph{}
-Initially I chose postgres because I was in need of a relational database to store data about operating systems, applications, machines, deployments and their configuration. Later on as I was building out the task feature, I decided to use postgres pub/sub as my message queue. This removed the need for an additional external dependency, and allowed nice integration with the rest of the data structure.
+Initially, I chose PostgreSQL because I needed a relational database to store data about operating systems, applications, machines, deployments and their configuration. Later on, as I was building out the task feature, I decided to use Postgres pub/sub as my message queue. This removed the need for an additional external dependency and allowed seamless integration with the rest of the data structure.
 
 \subsubsection{Database}
 
 \paragraph{}
-I realised I needed a database storing machine details very early on in the project. Existing CI tools such as Ansible rely on numerous configuration files specifying connection and deployment details for the machines it manages. This has always been the reason for me to stay away from Ansible specifically. While there is great value in infrastructure and configuration as code, it quickly becomes confusing with 10s of files for all deployments. Having all information stored in a database creates the possibility of making the information about pending and performed updates much more accessible.
+I realised I needed a database storing machine details early in the project. Existing CI tools such as Ansible rely on numerous configuration files specifying connection and deployment details for the machines it manages. This has always been why I stay away from Ansible specifically. While there is great value in infrastructure and configuration as code, it quickly becomes confusing with 10s of files for all deployments. Having all information stored in a database creates the possibility of making the information about pending and performed updates much more accessible.
 
 \paragraph{}
-Having said this, the data structure became much more complex than I had initially anticipated. The need to separate applications and operating systems also required to split machines and deployments. With the integration of the Proxmox hypervisor for backup and restore functionality (see \hyperref[sec:proxmox]{below}), more additions to the data structure were required. To top it all off, a task queue has also been implemented in the form of a table. A complete overview of the data structure is available on the \href{https://windreserve.github.io/windautomat/architecture/database/}{Database page} of the project's documentation.
+Having said this, the data structure became much more complex than I had initially anticipated. Separating applications and operating systems also required to split machines and deployments. With the integration of the Proxmox hypervisor for backup and restore functionality (see \hyperref[sec:proxmox]{below}), more additions to the data structure were required. Finally, a task queue has also been implemented as a table. A complete overview of the data structure is available on the \href{https://windreserve.github.io/windautomat/architecture/database/}{Database page} of the project's documentation.
 
 \subsubsection{Message Queue}
 
 \paragraph{}
-The statement in my exposé, "additionally, there might be a need for some sort of scheduler" became true. After some back and forth of how to implement the queue I decided to use PostgreSQL's Pub/Sub functionality to achieve this. The alternative would have been a message broker such as redis. Redis can be very beneficial in environments with large amounts of messages, as everything is stored in memory greatly reducing wear and tear on the physical drives of the server. In the case of the WindAutomat, the number of tasks is limited and will not exceed a maximum of three per machine and deployment per day. And this would be the worst case scenario with a new update available every night. Until the company reaches planet scale, there is no reason to worry about the amount of messages.
+The statement in my exposé, "additionally, there might be a need for some sort of scheduler," became true. After some back-and-forths on implementing the queue, I decided to use PostgreSQL's Pub/Sub functionality to achieve this. The alternative would have been a message broker such as Redis. Redis can be very beneficial in environments with large amounts of messages, as everything is stored in memory, greatly reducing wear and tear on the physical drives of the server. In the case of the WindAutomat, the number of tasks is limited and will not exceed a maximum of three per machine and deployment per day. And this would be the worst-case scenario, with a new update available every night. Until the company has hundreds, if not thousands, of machines, there is no reason to worry about the number of messages.
 
 \paragraph{}
-Simultaneously, storing the tasks in the database allows us to use the tasks table as a log of performed actions for the machines and deployments.
+Simultaneously, storing the tasks in the database allows us to use the tasks table as a log of actions WindAutomat performs for the machines and deployments.
 
 \paragraph{}
-Another benefit is the persistence of data across restarts, as it isn't only stored in volatile storage. This ensures that tasks will not get lost and a potential data loss causing update is not started before a backup of the machine has been created.
+Another benefit is data persistence across restarts, as it isn't only stored in volatile storage. This ensures that tasks will not get lost and a potential data-loss-causing update is not started before a machine backup has been created.
+
+\subsubsection{Raw SQL}
+\paragraph{}
+I am very glad I decided to avoid using an Object Relational Mapper to interface with the database and instead went with raw SQL queries. For one, it eliminates yet another external dependency, but mainly because, using ORMs, you always have to write raw SQL to perform queries that aren't basic CRUD operations. Writing SQL from the get-go allowed me to optimise my queries without rebuilding my ORM-powered query entirely. It also gave me more confidence to use the more complex PostgreSQL features, such as the message queue powered by SQL functions, as I was already wading knee-deep in SQL anyway. 
 
 \subsection{Task Pipeline}
 
 \paragraph{}
--   levels of automation
--   main part that made the software complex
--   without it this could have been bash scripts triggered by cron jobs
+The task pipeline is the component tying all the different modules and integrations together. Without it and the database, this project could have been a repository of bash scripts executed by CRON. It is started by CRON-like jobs scheduling tasks using the Postgres message queue, which in turn are received by a listener. The listener then decides which module and parameters to load to perform the correct task on the correct machine. Integrating all the different components with each other was quite the challenge. The logic chain in the task listener alone has become quite long and could use some refactoring. 
+
+\paragraph{}
+An important job of the task pipeline is not to execute multiple commands on a machine simultaneously and to wait for required tasks (such as the backup task being required by the update task) to finish before starting the next. It should, however, run commands across multiple machines simultaneously. Implementing all of these requirements reliably took some time and would not have happened without the right tests (see Test section \hyperref[sec:test_pipeline]{below})
 
 \subsection{Integrations}
 \paragraph{}
-Besides the core logic described above. A number of external services used at WindReserve have been integrated. These include bitwarden, matrix, proxmox, prometheus and grafana.
+Besides the core logic described above. Several external services used at WindReserve have been integrated. These include the Bitwarden Secret Manager, Matrix, Proxmox, Prometheus and Grafana.
 
 \subsubsection{Proxmox}
 \label{sec:proxmox}
 \paragraph{}
-The most important integration is proxmox. This allows create full images of virtual machines before performing updates and enabling rollback in case of update failures.
+The most important integration is Proxmox. This allows the creation of full images of virtual machines before performing updates and enabling rollback in case of update failures.
 
 \subsubsection{Bitwarden}
 \paragraph{}
-Another vital service is the Bitwarden Secret Manager.
+Another vital service is the Bitwarden Secret Manager. It is used as a secret store for all deployment secrets. More details on the implementation can be found in the \hyperref[sec:secret_manager]{Secret Manager} section below.
 
 \subsubsection{Matrix}
 \paragraph{}
-Matrix has been integrated for notifications about pending and failed updates. Initially, this was done using the matrix-bot-sdk, which provides many features unrelated to this project. After experiencing some build issues with the required rust library used for encryption, and a general disliking of the amount of dependencies required by the sdk, I switched to using a simple HTTP API request for sending the notifications to the matrix room.
+Matrix has been integrated to notify us about pending and failed updates. Initially, this was done using the matrix-bot-sdk, an npm package that can send messages to matrix rooms. Still, it also has many features unrelated to this project. After experiencing some build issues with the required rust library used for encryption and a general dislike of the number of dependencies required by the SDK, I switched to a simple HTTP API request to send the notifications to the matrix room.
 
 \subsubsection{Monitoring}
 \paragraph{}
-Monitoring of metrics is done using our preferred monitoring stack of Prometheus and Grafana. Besides the fact that it is a widely spread monitoring solution, it also integrated nicely with our pre-existing stack.
+Metrics are monitored using our preferred monitoring stack of Prometheus and Grafana. Besides being a widely spread monitoring solution, it also integrated nicely with our pre-existing stack. Currently, the API is monitored based on the Four Golden Signals described in SRE at Google. It would be nice to add monitoring of the update processes, how many succeed and fail, and the error codes related to the failures.
 
-\subsection{Security}
+\section{Security}
 \paragraph{}
-Security was a very important aspect of the project. With the WindAutomat needing super user access to all the machines it manages, leaked credentials became a real concern. A comprehensive overview of all security considerations is available on the \href{https://windreserve.github.io/windautomat/architecture/security/}{Security page} of the project's documentation.
+Security was a very important aspect of the project. With the WindAutomat needing superuser access to all the machines it manages, leaked credentials became a real concern. A comprehensive overview of all security considerations is available on the \href{https://windreserve.github.io/windautomat/architecture/security/}{Security page} of the project's documentation. I will briefly get into the two biggest security concerns and their mitigation.
 
-\subsubsection{Secret Manager}
+\subsection{Secret Manager}
+\label{sec:secret_manager}
 \paragraph{}
 To avoid storing any secrets directly on the machine, the Bitwarden Secret Manager is integrated into the system. This delegates the secure storage to a dedicated system while simultaneously allowing easier management of deployment secrets. Integrating the secret manager into other systems creates a single source of truth for all the company's secrets.
 
 \paragraph{}
-Since the WindAutomat obviously needs an access token to retrieve secrets from the secret manager, I needed a secure way of storing this secret. The solution is simple yet effective. The access token is encrypted and written to a file. It needs to be manually decrypted upon startup of the server. This results in the decrypted key to only live in volatile memory, eliminating the possibility of leaked credentials through unauthorized file system access.
+Since WindAutomat needs an access token to retrieve secrets from the secret manager, I needed a secure way of storing this secret. The solution is simple yet effective. The access token is encrypted and written to a file. It needs to be manually decrypted upon startup of the server. This results in the decrypted key only living in volatile memory, eliminating the possibility of leaked credentials through unauthorised file system access.
 
-\subsubsection{Passwordless sudo}
+\subsection{Passwordless sudo}
 \paragraph{}
-Since the WindAutomat needs passwordless access to sudo commands, there is a risk of unauthorized elevation of privilege in case of leaked credentials. Therefore the commands enabled for passwordless sudo have been following the principle of least privilege, only allowing the commands the WindAutomat uses for performing updates.
+Since the WindAutomat needs passwordless access to sudo commands, there is a risk of unauthorised elevation of privilege in case of leaked credentials. Therefore, the commands enabled for passwordless sudo have been following the principle of least privilege, only enabling the commands the WindAutomat uses for performing updates.
+
+\section{Deployment \& CI}
+\paragraph{}
+I have also spent a chunk of my time setting up automated tests, as well as build and deployment pipelines. This process, too, was driven by the desire to reduce external dependencies. All automated actions are built using GitHub actions, which is convenient in the spirit of Git ops and leverages a platform already used for the project.
+
+\subsection{Tests}
+\paragraph{}
+The tests are built using Bun JS' integrated test runner. It aims for full compatibility with the Jest framework, providing a familiar interface for writing tests. I will briefly touch on the different tests I have implemented. Testing everything is impossible and will encounter the law of diminishing returns sooner rather than later, as testing everything would take at least the same time as building the software. Therefore, the driving factor behind choosing what to test became the consideration of what a future Site Reliability Engineer would benefit from most. This resulted in the following areas being the focus of the tests: JSON RPC API, database migrations, and the task pipeline.
+
+\subsubsection{Testing the API}
+\paragraph{}
+Testing the API was a very repetitive task. Once I figured out the logic of sending the requests in a looped fashion, I had to define input and output data for each endpoint manually. These tests currently only test whether the correct input produces the expected output. I wanted to implement fuzzing to test what would happen on incorrect input, but I did not get around to it due to time constraints.
+
+\subsubsection{Database Migrations}
+\paragraph{}
+The tests for the database migrations serve two purposes. Since I built the logic of the migrations, it ensures that the logic works as expected. It also verifies that each of the specific migrations works as expected by comparing entries in the database before and after the migrations have been applied.
+
+\subsubsection{Task Pipeline}
+\label{sec:test_pipeline}
+\paragraph{}
+Testing the task pipeline was not only needed to support future SREs, but also necessary for myself. The pipeline had grown too complex, with too many moving parts, to understand fully what was happening and why. Therefore, I created integration tests between each step, mocking the remainder of the pipeline. This helped reveal several issues I could previously only discern as "it's not working".
+
+\paragraph{}
+Another test I felt would ensure the functionality of the pipeline, yet again, was an end-to-end test of the entire task pipeline. This begins with a \mintinline{python}{scheduleTask} API request and results in the logfile of the TMUX session being copied from the target machine onto the WindAutomat LXC into the configured \mintinline{python}{TMUX_SESSION_LOG_DIR}. This test is also run using a self-hosted GitHub actions runner on the same hypervisor as the deployment, meaning the test runs in the same environment as the binary is deployed.
+
+\subsection{Build Pipeline}
+\paragraph{}
+There are two build pipelines in the repository. The first builds the release binary, and the second the documentation.
+
+\subsubsection{Release Binary}
+\paragraph{}
+For the release, I again followed the approach of minimal external dependencies. Another great feature of Bun JS is the possibility of "compiling" all source code and the Bun runtime into a single executable file. This allowed me to ship a single binary as my release asset, eliminating the need for complex deployment scripts to install dependencies or even containerise the application. The release action is triggered when a new version tag is pushed to GitHub. The action builds the binaries for three platforms and creates a draft release in GitHub, including the new binaries. As a final step, a developer has to publish the release manually to retain human control over the processes.
+
+\subsubsection{Documentation}
+\paragraph{}
+Another action builds the documentation. As it is built using MKDocs there is not much setup needed since GitHub pages supports this out of the box. The one in-house development for the documentation is the generation of the API documentation. It leverages existing source code in the form of types and API test data for inputs and outputs to build a list of methods and their schema with example inputs and outputs.
+
+\subsection{Deployment}
+\paragraph{}
+A final CI pipeline is used to deploy the published releases to the WindAutomat LXC. This is again implemented in GitHub actions, but no automated triggers are set up. When a new release should be deployed to the container, a developer must manually trigger the action. This, too, is done to retain human control over the running software.
 
 \section{Next Steps}
 \paragraph{}
-Towards the end of this project I had to remind myself regularly not to let feature creep get the better of me. I have many ideas for how to continue with the project.
+Towards the end of this project, I had to remind myself regularly not to let feature creep get the better of me. I have many ideas for how to continue with the project.
 
 \subsection{Web Frontend}
 \paragraph{}
-One of the main additions that would increase usability and observability is a comprehensive web client. An SRE should be able to fully manage machines and deployments from the client. I have also experimented with a web shell to connect to running update processes and take control in case of required human intervention. This can currently be achieved by manually connecting to the tmux session on the host, but integrating this into a web client would greatly increase the convenience of this feature.
+A comprehensive web client is one of the main additions that would increase usability and observability. An SRE should be able to manage machines and deployments from the client fully. I have also experimented with a web shell to connect to running update processes and take control in case of required human intervention. This can currently be achieved by manually connecting to the TMUX session on the host, but integrating this into a web client would greatly increase the convenience of this feature.
 
 \subsection{More backups}
 \paragraph{}
-Another idea I want to pursue is adding more comprehensive backup functionality to the system. While currently it can create machine images of VMs running on Proxmox, the architecture would permit application specific backups of configurations, databases and files. These would be sent to the Proxmox Backup Server already in use at the company.
+Another idea I want to pursue is adding more comprehensive backup functionality to the system. While currently, it can create machine images of VMs running on Proxmox, the architecture would permit application-specific backups of configurations, databases and files. These would be sent to the company's Proxmox Backup Server. This would create a centralised place for all backups and provide redundancy in case the virtual machine snapshots fail. It would also allow backing up bare-metal machines.
+
 \paragraph{}
-We could even script clean install procedures for recreating an application from scratch. This is required by many applications for updates across major operating system versions.
+We could even script clean install procedures for recreating an application from scratch. Many applications require this for updates across major operating system versions.
 
 \subsection{More Applications and Operating Systems}
 \paragraph{}
-I think this one is pretty obvious. I want to implement the update logic for additional operating systems and applications. The task pipeline is already built to support this. The required implementation details for this can be found on the \href{https://windreserve.github.io/windautomat/development/os-and-application-modules/}{OS and Application Modules} page of the project's documentation.
+I think this one is pretty obvious. I want to implement the update logic for additional operating systems and applications. The task pipeline has already been built to support this. The required implementation details for this can be found on the \href{https://windreserve.github.io/windautomat/development/os-and-application-modules/}{OS and Application Modules} page of the project's documentation.
 
-\subsection{Automatic machine enrollment}
+\subsection{Automatic machine enrolment}
 \paragraph{}
-Another feature I've come up with is automatic machine enrollment. This one is a bit tricky because it requires execution on both the target machine and the windautomat itself. It should essentially automate the steps described in the \href{https://windreserve.github.io/windautomat/usage/administration/#bootstrap-machine}{Bootstrap Machine} section of the project's documentation.
+Another feature I've come up with is automatic machine enrolment. This one is tricky because it requires execution on both the target machine and the WindAutomat itself without either one knowing the other one existed before. It should essentially automate the steps described in the \href{https://windreserve.github.io/windautomat/usage/administration/#bootstrap-machine}{Bootstrap Machine} section of the project's documentation.
 
 \subsection{Rotating secrets}
 \paragraph{}
-A security focused feature I would really like integrate is rotating secrets. Using the Bitwarden Secret Manager as the single source of truth for deployment secrets is the first step towards this. This feature would require another method in the ServiceModule interface, implementing the key rotation logic for each application individually.
+A security-focused feature I would really like to integrate is rotating secrets. Using the Bitwarden Secret Manager as the single source of truth for deployment secrets is the first step towards this. This feature would require another method in the \mintinline{python}{ServiceModule} interface, implementing the key rotation logic for each application individually. Rotating keys would provide another protection against leaked credentials since even if credentials get into an attacker's hands, they will most likely be invalid when the attacker attempts to use them.
 
 \subsection{Single Sign On}
 \paragraph{}
-A last feature I believe would be beneficial, is integrating the company's single sign on based on LDAP. This would allow role based access control, separating access to commands (e.g restoreBackup can only be executed by administrators, whereas updates could be initiated by regular IT staff.). It could also be used to separate access to individual machines and deployments. Splitting up responsibilities within the team.
+A last feature I believe would be beneficial is integrating the company's single sign-on based on LDAP. This would allow role-based access control, separating access to commands (e.g. \mintinline{python}{restoreBackup} can only be executed by administrators, whereas updates could be initiated by regular IT staff.). It could also be used to separate access to individual machines and deployments. Splitting up responsibilities within the team.
 
 \paragraph{}
-What would be very nice for auditability, would be using the login data to also authenticate in the ssh connection to the tmux sessions. Resulting in user accounts tied to real people instead of a `windautomat` service account.
+What would be very nice for auditability would be using the login data to authenticate in the SSH connection to the TMUX sessions. Resulting in user accounts tied to real people instead of a \mintinline{python}{windautomat} service account everyone can access. This would also prevent passwordless sudo access via the web interface.
 
 \section{Learnings and Personal Impact}
-\paragraph{}
--   most advanced database i've ever built
--   80/20 rule the hard way --> 5 weeks ago I thought I was almost done
 
-\section{Self Assessment}
+\subsection{Technical Learnings}
+\paragraph{}
+From a technical standpoint, I've been familiar with most of what I have built for quite some time. I used a similar architecture in a previous semester's project. I've been working as a Site Reliability Engineer for 3 years and have performed hundreds of server updates manually and automatically. I think this is best reflected in my exposé's accuracy in the predicted architecture. This is not to say that I didn't learn anything during this project. 
+
+\paragraph{}
+This is the most advanced database I have set up. It was my first time using SQL functions and the Postgres Pub/Sub feature. I am very content with the implementation of the Pub/Sub feature. The Pub part is cleanly contained within the database through an SQL function triggered by an update to the tasks table.
+
+\paragraph{}
+I have never used a message queue before. I knew what they were and how they worked, but it is always something different to work with a concept instead of just reading about it.
+
+\paragraph{}
+While making the video for this hand-in, I realised how difficult it can be to film something that is completely automated. It required a few attempts and quite some orchestration to capture all the parts that usually run unobserved in the background.
+
+\paragraph{}
+The different levels of automation mentioned in the \href{https://windreserve.github.io/windautomat/usage/updating/}{Performing Updates} section of the project's documentation somehow unintentionally ended up in the software. Whilst I had made the conscious decision early on to build a toggle for fully automated updates or not, I had not realised how it could serve as a notification tool just for available updates without automating anything. This, in addition to the future application-specific backups, turns it into a tool that the name WindAutomat no longer does justice to. With some extra work, this tool can be open-sourced and used by other SREs with similar server environments.
+
+
+\subsection{Personal/Organisational Learnings}
+\paragraph{}
+I once again experienced the 80/20 rule the hard way. Around five or six weeks before the deadline, I believed I was almost done and could theoretically hand in my work within two weeks. Since then, not much has changed when looking at the features and appearance of the project from the outside. Yet I am here, mere hours before my deadline, finishing this essay. There were a lot of edge cases to deal with, errors to catch, and general stability fixes that took me the remainder of the time.
+
+\paragraph{}
+This project also had me questioning all my decisions leading up to this point. Initially, I enjoyed working on this project because it was more than just a semester project designed to pass modules. It has a real-world use case for the company and my work there. Nonetheless, halfway through the project phase, I became exhausted from the work and the pressure to finish it. I had hoped initially to finish this a month before the deadline and move on to my thesis, but I was forced to take a break and go easy on myself.
+
+\section{Self-Assessment}
+\paragraph{}
+My self-assessment for this Capstone Project amounts to a Level 3. Looking at the exposé, I have implemented everything I had set out to do. In addition, I have made well-thought-out decisions regarding software architecture. I have continuously stuck to minimal external dependencies without compromising on features, integrations or security. My database design is well-normalised and takes advantage of advanced PostgreSQL features. The integration of a message queue ensures none of the tasks get lost, with good logging and notification of task failures. The continuous integration pipelines display a good understanding of the concept, following best practices in automated testing, building, releasing and deployment. The result is a good functional system that keeps applications and operating systems up to date. The system will also be used in production at WindReserve moving forward.
 
 \section{Conclusion}
+\paragraph{}
+The thought that this entire project could have been a bash script keeps recurring. But every time this thought comes up, I take a step back and realise, no, it could not be. While yes, for a single server, I can write a bash script running updates every night, once the number grows past what can be counted on one hand, the control over the machines gets lost. I believe this project accomplishes an elegant balance of automation and control. Giving up human control should not be the end goal of automating tasks. The goal should be to eliminate wasting human time without leaving the human out of the loop. The fact that many update instructions for applications include the phrase "do not attempt to automate this process" underlines that automation without control and observability is dangerous.
 
 \end{document}
