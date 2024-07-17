@@ -51,6 +51,8 @@ We use the [bun](https://bun.sh/) runtime for this project.
 
 Run `bun install` to install node modules.
 
+Running `bun start:dev` starts the development server.
+
 # Docs
 
 Docs written in latex can be formatted using `bun run format:latex $FILENAME`.
