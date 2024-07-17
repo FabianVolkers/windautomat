@@ -42,9 +42,11 @@ PasswordAuthentication no
 6. Add machine to DB (see above)
 7. Configure passwordless sudo for windautomat user (only for required commands)
 
-    1. apt udpate
-    2. apt upgrade
-    3.  - others
+#### Required commands
+
+1.  `apt-get update`
+2.  `apt-get upgrade -y`
+3.  `apt-get --simulate upgrade`
 
 #### visudo entry
 
