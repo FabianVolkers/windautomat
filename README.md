@@ -8,7 +8,7 @@
     \_/\_/  |_|_| |_|\__,_/_/   \_\__,_|\__\___/|_| |_| |_|\__,_|\__|
 ```
 
-![Architecture Diagram](docs/capstone-expose/images/windautomat-architecture.jpeg)
+![Architecture Diagram](docs/img/windautomat-architecture.jpg)
 
 # Structure
 
