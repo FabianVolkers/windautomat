@@ -10,6 +10,8 @@
 
 ![Architecture Diagram](docs/img/windautomat-architecture.jpg)
 
+> The complete documentation is available at https://windreserve.github.io/windautomat
+
 # Structure
 
 ```
