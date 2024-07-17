@@ -2,7 +2,7 @@
 
 In order to use any of the WindAutomat features on servers and deployed applications, they first need to be entered into the database.
 
-The current recommended method is to use the respective API methods to create the machines and deployments in the database. The most important ones are `createMachine` and `createDeployment`. For a full overview of all API methods see [methods](./methods.md)
+The current recommended method is to use the respective API methods to create the machines and deployments in the database. The most important ones are `createMachine` and `createDeployment`. For a full overview of all API methods see [methods](./methods.md).
 
 > Currently, there is some manual prep work required to enter operating systems and applications into the database (see [OSs and Apps](./os-and-apps.md)). In the future this step will no longer be required as enabling the modules should automatically create the required entries in the database.
 
@@ -42,9 +42,11 @@ PasswordAuthentication no
 6. Add machine to DB (see above)
 7. Configure passwordless sudo for windautomat user (only for required commands)
 
-    1. apt udpate
-    2. apt upgrade
-    3.  - others
+#### Required commands
+
+1.  `apt-get update`
+2.  `apt-get upgrade -y`
+3.  `apt-get --simulate upgrade`
 
 #### visudo entry
 
@@ -63,7 +65,7 @@ Deployments are the combination of a machine and an application which is install
 
 ### Deployment config
 
-Deployments often require additional configurations in order to access and update them. These are stored in the applications config table. This can be achieved using the [`createConfig`](/windautomat/usage/methods/#config) method. The application's config schema can be found in [applications](./applications).
+Deployments often require additional configurations in order to access and update them. These are stored in the applications config table. This can be achieved using the [`createConfig`](/windautomat/usage/methods/#config) method. The application's config schema can be found in [applications](./applications.md).
 
 ### Creating the deployment
 

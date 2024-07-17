@@ -35,7 +35,7 @@
 \section{Introduction}
 
 \paragraph{}
-In the following section, I will reflect on the system I have built within the scope of my capstone project at CODE University of Applied Sciences. The project was built for WindReserve, a wind energy company. Specifically for the IT department to reduce toil in their day-to-day operations whilst improving the security and reliability of the internal services they provide. I will discuss the architecture decisions I have made and give a glimpse into the future of the project as well as the challenges and learnings I have encountered along the way. Finally, a self-assessment will show my personal estimation of how well the project turned out.
+In the following section, I will reflect on the system I have built within the scope of my capstone project at CODE University of Applied Sciences. The project was built for WindReserve, a wind energy company, specifically for the IT department to reduce toil in their day-to-day operations whilst improving the security and reliability of the internal services they provide. I will discuss the architectural decisions I have made and give a glimpse into the future of the project, as well as the challenges and learnings I have encountered along the way. Finally, a self-assessment will show my personal estimation of how well the project turned out.
 
 \section{Architecture}
 
@@ -130,7 +130,7 @@ Since the WindAutomat needs passwordless access to sudo commands, there is a ris
 
 \section{Deployment \& CI}
 \paragraph{}
-I have also spent a chunk of my time setting up automated tests, as well as build and deployment pipelines. This process, too, was driven by the desire to reduce external dependencies. All automated actions are built using GitHub actions, which is convenient in the spirit of Git ops and leverages a platform already used for the project.
+I have also spent a considerable amount of time setting up automated tests, as well as build and deployment pipelines. This process, too, was driven by the desire to reduce external dependencies. All automated actions are built using GitHub actions, which is convenient in the spirit of Git ops and leverages a platform already used for the project.
 
 \subsection{Tests}
 \paragraph{}
@@ -150,7 +150,7 @@ The tests for the database migrations serve two purposes. Since I built the logi
 Testing the task pipeline was not only needed to support future SREs, but also necessary for myself. The pipeline had grown too complex, with too many moving parts, to understand fully what was happening and why. Therefore, I created integration tests between each step, mocking the remainder of the pipeline. This helped reveal several issues I could previously only discern as "it's not working".
 
 \paragraph{}
-Another test I felt would ensure the functionality of the pipeline, yet again, was an end-to-end test of the entire task pipeline. This begins with a \mintinline{python}{scheduleTask} API request and results in the logfile of the TMUX session being copied from the target machine onto the WindAutomat LXC into the configured \mintinline{python}{TMUX_SESSION_LOG_DIR}. This test is also run using a self-hosted GitHub actions runner on the same hypervisor as the deployment, meaning the test runs in the same environment as the binary is deployed.
+Another test I knew would ensure the functionality of the pipeline, yet again, was an end-to-end test of the entire task pipeline. This begins with a \mintinline{python}{scheduleTask} API request and results in the logfile of the TMUX session being copied from the target machine onto the WindAutomat LXC into the configured \mintinline{python}{TMUX_SESSION_LOG_DIR}. This test is also run using a self-hosted GitHub actions runner on the same hypervisor as the deployment, meaning the test runs in the same environment as the binary is deployed.
 
 \subsection{Build Pipeline}
 \paragraph{}
@@ -162,7 +162,7 @@ For the release, I again followed the approach of minimal external dependencies.
 
 \subsubsection{Documentation}
 \paragraph{}
-Another action builds the documentation. As it is built using MKDocs there is not much setup needed since GitHub pages supports this out of the box. The one in-house development for the documentation is the generation of the API documentation. It leverages existing source code in the form of types and API test data for inputs and outputs to build a list of methods and their schema with example inputs and outputs.
+Another GitHub action builds and deploys the HTML version of the documentation from markdown files. As it is built using MKDocs there is not much setup needed since GitHub pages supports this out of the box. The one in-house development for the documentation is the generation of the API documentation. It leverages existing source code in the form of types and API test data for inputs and outputs to build a list of methods and their schema with example inputs and outputs.
 
 \subsection{Deployment}
 \paragraph{}
@@ -206,7 +206,7 @@ What would be very nice for auditability would be using the login data to authen
 
 \subsection{Technical Learnings}
 \paragraph{}
-From a technical standpoint, I've been familiar with most of what I have built for quite some time. I used a similar architecture in a previous semester's project. I've been working as a Site Reliability Engineer for 3 years and have performed hundreds of server updates manually and automatically. I think this is best reflected in my exposé's accuracy in the predicted architecture. This is not to say that I didn't learn anything during this project. 
+From a technical standpoint, I've been familiar with most of what I have built for quite some time. I used a similar architecture in a previous semester's project. I've been working as a Site Reliability Engineer for 3 years and have performed hundreds of server updates manually and automatically. I think this is best reflected in my exposé's accuracy in the predicted architecture. Besides applying my existing knowledge, I learned about several new concepts during the project.
 
 \paragraph{}
 This is the most advanced database I have set up. It was my first time using SQL functions and the Postgres Pub/Sub feature. I am very content with the implementation of the Pub/Sub feature. The Pub part is cleanly contained within the database through an SQL function triggered by an update to the tasks table.
@@ -226,11 +226,17 @@ The different levels of automation mentioned in the \href{https://windreserve.gi
 I once again experienced the 80/20 rule the hard way. Around five or six weeks before the deadline, I believed I was almost done and could theoretically hand in my work within two weeks. Since then, not much has changed when looking at the features and appearance of the project from the outside. Yet I am here, mere hours before my deadline, finishing this essay. There were a lot of edge cases to deal with, errors to catch, and general stability fixes that took me the remainder of the time.
 
 \paragraph{}
-This project also had me questioning all my decisions leading up to this point. Initially, I enjoyed working on this project because it was more than just a semester project designed to pass modules. It has a real-world use case for the company and my work there. Nonetheless, halfway through the project phase, I became exhausted from the work and the pressure to finish it. I had hoped initially to finish this a month before the deadline and move on to my thesis, but I was forced to take a break and go easy on myself.
+This project also had me questioning all my decisions leading up to this point. Initially, I enjoyed working on this project because it was more than just a semester project designed to pass modules. It has a real-world use case for the company and my work there. Nonetheless, halfway through the project phase, I became exhausted from the work and the pressure to finish it. I had hoped initially to finish this a month before the deadline and move on to my thesis, but I was forced to take a break and go easy on myself. Still, finishing up the Capstone part of this project and thinking about future uses and developments shows me that this has been a very worthwhile project to pursue despite all the hardship.
+
+\paragraph{}
+I once again realised the value of talking to my peers. Sometimes serving as rubber ducks, just for me to organise my thoughts out loud, sometimes with very valuable engineering feedback, and sometimes for emotional support.
+
+\paragraph{}
+I look forward to the next project, which will have additional team members and stakeholders to share the organisational and engineering workload. While there is great freedom in a solo project, there is also nobody else to help out and support. Thankfully, I was not entirely alone and had supportive people around me.
 
 \section{Self-Assessment}
 \paragraph{}
-My self-assessment for this Capstone Project amounts to a Level 3. Looking at the exposé, I have implemented everything I had set out to do. In addition, I have made well-thought-out decisions regarding software architecture. I have continuously stuck to minimal external dependencies without compromising on features, integrations or security. My database design is well-normalised and takes advantage of advanced PostgreSQL features. The integration of a message queue ensures none of the tasks get lost, with good logging and notification of task failures. The continuous integration pipelines display a good understanding of the concept, following best practices in automated testing, building, releasing and deployment. The result is a good functional system that keeps applications and operating systems up to date. The system will also be used in production at WindReserve moving forward.
+My self-assessment for this Capstone Project amounts to a Level 3. Looking at the exposé, I have implemented everything I had set out to do. In addition, I have made well-thought-out decisions regarding software architecture. I have continuously stuck to minimal external dependencies without compromising on features, integrations or security. My database design is well-normalised and takes advantage of advanced PostgreSQL features. The integration of a message queue ensures none of the tasks get lost, with good logging and notification of task failures. The continuous integration pipelines display a good understanding of the concept, following best practices in automated testing, building, releasing and deployment. I have also successfully integrated concepts I had not worked with before, such as the message queue and more advanced SQL queries. The result is a good functional system that keeps applications and operating systems up to date. The system will also be used in production at WindReserve moving forward. 
 
 \section{Conclusion}
 \paragraph{}
