@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://windreserve.github.io/windautomat/architecture/database/" rel="canonical"/>
+<link href="../../img/favicon.ico" rel="shortcut icon"/>
+<title>Database - WindAutomat</title>
+<link href="../../css/bootstrap.min.css" rel="stylesheet"/>
+<link href="../../css/fontawesome.min.css" rel="stylesheet"/>
+<link href="../../css/brands.min.css" rel="stylesheet"/>
+<link href="../../css/solid.min.css" rel="stylesheet"/>
+<link href="../../css/v4-font-face.min.css" rel="stylesheet"/>
+<link href="../../css/base.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" id="hljs-light" rel="stylesheet"/>
+<link disabled="" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" id="hljs-dark" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body>
+<div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+<div class="container">
+<a class="navbar-brand" href="../..">WindAutomat</a>
+<!-- Expander button -->
+<button aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbar-collapse" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<!-- Expanded navigation -->
+<div class="navbar-collapse collapse" id="navbar-collapse">
+<!-- Main navigation -->
+<ul class="nav navbar-nav">
+<li class="nav-item">
+<a class="nav-link" href="../..">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../../installation/">Installation</a>
+</li>
+<li class="nav-item dropdown">
+<a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Usage</a>
+<ul class="dropdown-menu">
+<li>
+<a class="dropdown-item" href="../../usage/encryption/">Encryption</a>
+</li>
+<li>
+<a class="dropdown-item" href="../../usage/administration/">Administration</a>
+</li>
+<li>
+<a class="dropdown-item" href="../../usage/updating/">Updating</a>
+</li>
+<li>
+<a class="dropdown-item" href="../../usage/methods/">API Reference</a>
+</li>
+<li>
+<a class="dropdown-item" href="../../usage/cli/">CLI</a>
+</li>
+</ul>
+</li>
+<li class="nav-item dropdown">
+<a aria-current="page" aria-expanded="false" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" href="#" role="button">Architecture</a>
+<ul class="dropdown-menu">
+<li>
+<a class="dropdown-item" href="../overview/">Overview</a>
+</li>
+<li>
+<a aria-current="page" class="dropdown-item active" href="./">Database</a>
+</li>
+<li>
+<a class="dropdown-item" href="../security/">Security</a>
+</li>
+</ul>
+</li>
+<li class="nav-item dropdown">
+<a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">Development</a>
+<ul class="dropdown-menu">
+<li>
+<a class="dropdown-item" href="../../development/os-and-application-modules/">OS and Application modules</a>
+</li>
+</ul>
+</li>
+</ul>
+<ul class="nav navbar-nav ms-md-auto">
+<li class="nav-item">
+<a class="nav-link" data-bs-target="#mkdocs_search_modal" data-bs-toggle="modal" href="#">
+<i class="fa fa-search"></i> Search
+                            </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../overview/" rel="prev">
+<i class="fa fa-arrow-left"></i> Previous
+                                </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../security/" rel="next">
+                                    Next <i class="fa fa-arrow-right"></i>
+</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="https://github.com/WindReserve/windautomat/edit/main/docs/architecture/database.md"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+<div class="navbar-header">
+<button class="navbar-toggler collapsed" data-bs-target="#toc-collapse" data-bs-toggle="collapse" title="Table of Contents" type="button">
+<span class="fa fa-angle-down"></span>
+</button>
+</div>
+<div class="navbar-collapse collapse card bg-body-tertiary" id="toc-collapse">
+<ul class="nav flex-column">
+<li class="nav-item" data-bs-level="1"><a class="nav-link" href="#database">Database</a>
+<ul class="nav flex-column">
+<li class="nav-item" data-bs-level="2"><a class="nav-link" href="#tasks">Tasks</a>
+<ul class="nav flex-column">
+</ul>
+</li>
+<li class="nav-item" data-bs-level="2"><a class="nav-link" href="#machines">Machines</a>
+<ul class="nav flex-column">
+</ul>
+</li>
+<li class="nav-item" data-bs-level="2"><a class="nav-link" href="#deployments">Deployments</a>
+<ul class="nav flex-column">
+</ul>
+</li>
+<li class="nav-item" data-bs-level="2"><a class="nav-link" href="#diagram">Diagram</a>
+<ul class="nav flex-column">
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div></div>
+<div class="col-md-9" role="main">
+<h1 id="database">Database</h1>
+<p>The following diagram visualises the WindAutomat database schema. The three core components of the data are tasks, machines, and deployments.</p>
+<h2 id="tasks">Tasks</h2>
+<p>The tasks table functions as a message queue for scheduling backup and update tasks. On updates to the tasks table, the postgres notify function is executed adding a message to the queue to which the WindAutomat task listener is subscribed.</p>
+<h2 id="machines">Machines</h2>
+<p>Machines represent baremetal or virtual machines managed by the WindAutomat. All machines have a related operating system which dictates which module to load for the backup and update tasks. There are additional tables for virtual machines containing the hypervisor and the virtual machine details required to perform backup and restore operations.</p>
+<h2 id="deployments">Deployments</h2>
+<p>Deployments combine an application with a machine. This separation is required as applications often have different update processes as the operating systems they are running on. There are a number of configuration tables containing application specific configuration variables such as api keys and urls, and other important factors to be considered in the update process.</p>
+<h2 id="diagram">Diagram</h2>
+<div class="mermaid">---
+title: WindAutomat Schema
+---
+erDiagram
+
+    APPLICATION {
+        id UUID "DEFAULT gen_random_uuid ()"
+        name VARCHAR(80)
+        version_available VARCHAR(80)
+        config_table VARCHAR(32) "REFERENCES config_tables(name)"
+        includes_os_upgrade BOOLEAN "DEFAULT false"
+        module_name VARCHAR(128)
+    }
+    CONFIG_TABLE {
+        name VARCHAR(32)
+    }
+    OPERATING_SYSTEM {
+        id UUID "DEFAULT gen_random_uuid ()"
+        name VARCHAR(36) "NOT NULL"
+        version_available VARCHAR(36)
+        module_name VARCHAR(128)
+    }
+    DEPLOYMENT {
+        id UUID "DEFAULT gen_random_uuid ()"
+        application_id UUID "REFERENCES applications(id)"
+        version_installed VARCHAR(32)
+        auto_update BOOLEAN "DEFAULT false"
+        machine_id UUID "REFERENCES machines(id)"
+        application_update_available BOOLEAN
+    }
+    CONFIG_OPNSENSE {
+        id UUID "DEFAULT gen_random_uuid ()"
+        deployment_id UUID "REFERENCES deployments(id)"
+        url VARCHAR(128)
+        api_key__bitwarden_secret_id UUID
+        api_secret__bitwarden_secret_id UUID
+    }
+    DEPLOYMENT ||--|O CONFIG_OPNSENSE: "has config"
+    CONFIG_UNIVENTION {
+        id UUID "DEFAULT gen_random_uuid ()"
+        deployment_id varchar(36)
+        is_primary boolean
+    }
+    DEPLOYMENT ||--|O CONFIG_UNIVENTION: "has config"
+
+    APPLICATION ||--|| CONFIG_TABLE: "Has config schema"
+    TASK }O--|| MACHINE: "Runs on"
+    TASK }O--O| DEPLOYMENT: "Belongs to"
+    APPLICATION ||--O{ DEPLOYMENT: "is deployed in"
+    OPERATING_SYSTEM ||--O{ MACHINE: "Has Base OS"
+
+    HYPERVISOR {
+        id UUID "DEFAULT gen_random_uuid ()"
+        FQDN VARCHAR(128) "NOT NULL"
+        node_name VARCHAR(128)
+        pve_token_id VARCHAR(64)
+        pve_secret__bitwarden_secret_id UUID
+        pve_backup_storage VARCHAR(128)
+        pve_storage_pool VARCHAR(128)
+    }
+
+    MACHINE {
+        id UUID "DEFAULT gen_random_uuid (),"
+        type machine_type "baremetal | virtual"
+        operating_system_id UUID "REFERENCES operating_systems(id)"
+        FQDN VARCHAR(128)
+        ssh_private_key__bitwarden_secret_id UUID
+        operating_system_update_available BOOLEAN
+    }
+
+    VIRTUAL_MACHINE_DETAILS {
+        id INTEGER "proxmox vm id"
+        hypervisor_id UUID "REFERENCES hypervisors(id)"
+        machine_id UUID "REFERENCES machines(id)"
+    }
+
+    MACHINE ||--|| VIRTUAL_MACHINE_DETAILS: "Is"
+
+    TMUX_SESSION }O--|| MACHINE: "On"
+    VIRTUAL_MACHINE_DETAILS }O--|| HYPERVISOR: "On"
+
+    DEPLOYMENT }O--|| MACHINE: "on"
+
+    TMUX_SESSION {
+        id UUID
+        machine_id UUID "References machines(id)"
+        active BOOLEAN
+    }
+
+    TASK {
+        id UUID
+        needs_task UUID "REFERENCES tasks(id)"
+        machine_id UUID "REFERENCES machines(id)"
+        deployment_id UUID "REFERENCES deployments(id)"
+        options JSONB "{application_id, operating_system_id, tmux_session_id}"
+        status status "scheduled|running|success|failed"
+        scheduled_at TIMESTAMP_WITH_TIME_ZONE "DEFAULT now()"
+        finished_at TIMESTAMP_WITH_TIME_ZONE
+    }
+
+    TASK ||--|| TASK: "Needs previous task"
+
+
+    MIGRATION {
+        id number
+    }
+</div></div>
+</div>
+</div>
+<footer class="col-md-12">
+<hr/>
+<p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+</footer>
+<script src="../../js/bootstrap.bundle.min.js"></script>
+<script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+<script src="../../js/base.js"></script>
+<script src="../../search/main.js"></script>
+<div aria-hidden="true" aria-labelledby="searchModalLabel" class="modal" id="mkdocs_search_modal" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h4 class="modal-title" id="searchModalLabel">Search</h4>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<p>From here you can search these documents. Enter your search terms below.</p>
+<form>
+<div class="form-group">
+<input class="form-control" id="mkdocs-search-query" placeholder="Search..." title="Type search term here" type="search"/>
+</div>
+</form>
+<div data-no-results-text="No results found" id="mkdocs-search-results"></div>
+</div>
+<div class="modal-footer">
+</div>
+</div>
+</div>
+</div><div aria-hidden="true" aria-labelledby="keyboardModalLabel" class="modal" id="mkdocs_keyboard_modal" role="dialog" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<table class="table">
+<thead>
+<tr>
+<th style="width: 20%;">Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="help shortcut"><kbd>?</kbd></td>
+<td>Open this help</td>
+</tr>
+<tr>
+<td class="next shortcut"><kbd>n</kbd></td>
+<td>Next page</td>
+</tr>
+<tr>
+<td class="prev shortcut"><kbd>p</kbd></td>
+<td>Previous page</td>
+</tr>
+<tr>
+<td class="search shortcut"><kbd>s</kbd></td>
+<td>Search</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="modal-footer">
+</div>
+</div>
+</div>
+</div>
+<script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
+mermaid.initialize({});</script></body>
+</html>

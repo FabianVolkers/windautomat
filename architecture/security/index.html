@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://windreserve.github.io/windautomat/architecture/security/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Security - WindAutomat</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">WindAutomat</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../installation/" class="nav-link">Installation</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Usage</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../usage/encryption/" class="dropdown-item">Encryption</a>
+</li>
+                                    
+<li>
+    <a href="../../usage/administration/" class="dropdown-item">Administration</a>
+</li>
+                                    
+<li>
+    <a href="../../usage/updating/" class="dropdown-item">Updating</a>
+</li>
+                                    
+<li>
+    <a href="../../usage/methods/" class="dropdown-item">API Reference</a>
+</li>
+                                    
+<li>
+    <a href="../../usage/cli/" class="dropdown-item">CLI</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Architecture</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../overview/" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../database/" class="dropdown-item">Database</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Security</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Development</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../development/os-and-application-modules/" class="dropdown-item">OS and Application modules</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../database/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../development/os-and-application-modules/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/WindReserve/windautomat/edit/main/docs/architecture/security.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#security" class="nav-link">Security</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#diagram" class="nav-link">Diagram</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#list-of-threats" class="nav-link">List of threats</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="security">Security</h1>
+<p>The following security considerations have been taken into account during the development of this software.</p>
+<h2 id="diagram">Diagram</h2>
+<p><a href="../../img/windautomat-threat-model-diagram.jpg"><img alt="WindAutomat Threat Model Diagram" src="../../img/windautomat-threat-model-diagram.jpg" /></a></p>
+<h3 id="summary">Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Threats</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Total Mitigated</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Not Migitated</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="list-of-threats">List of threats</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Status</th>
+<th>Title</th>
+<th>Type</th>
+<th>Process/Data Flow/Store</th>
+<th>Description</th>
+<th>Mitigations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mitigated*</td>
+<td>Unauthorized API access</td>
+<td>Information disclosure, tampering with data, elevation of privilige</td>
+<td>HAProxy Ingress</td>
+<td>Unauthorized access could allow someone to brute force the basic auth credentials giving them access to the API</td>
+<td>The reverse proxy only proxies requests from inside the onpremise network, access from outside requires a wireguard VPN connection. This effectively requires an attacker to gain physical access to the network in order to access the service.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mitigated</td>
+<td>Leaked Bitwarden Credentials</td>
+<td>Information Disclosure</td>
+<td>WindAutomat LXC</td>
+<td>Leaked credentials would allow an attacker to retrieve secrets such as ssh private keys, api tokens, database password etc.</td>
+<td>Encryption at rest of the bitwarden access token results in the decrypted secret only being stored in memory, preventing leaked credentials if an attacker gains access to the filesystem.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mitigated</td>
+<td>Leaked secrets, private keys, passwords</td>
+<td>Information Disclosure, tampering with data, elevation of privilege</td>
+<td>Bitwarden Secret Manager</td>
+<td>Leaked secrets would allow an attacker to access servers, databases, apis, services.</td>
+<td>All secrets are stored encrypted using the Bitwarden Secret Manager. Decrypted secrets are only available in memory with the exception of ssh private keys.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mitigated</td>
+<td>Leaked ssh keys</td>
+<td>Information Disclosure, tampering with data, elevation of privilege</td>
+<td>WindAutomat Server</td>
+<td>Leaked ssh keys would allow an attacker to access servers and retrieve or tamper with data.</td>
+<td>Private Keys are only stored in ephemeral storage. In addition, they are actively removed when no longer needed. On top of this, each machine is accessed using a separate private key. In case of a leaked key only one machine is compromised.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mitigated</td>
+<td>Unauthorized shell access</td>
+<td>Information Disclosure, tampering with data, elevation of privilege</td>
+<td>Target machines</td>
+<td>SSH password authentication could be brute forced by an attacker</td>
+<td>SSH password authentication is disabled on the target machines.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mitigated</td>
+<td>Unauthorized sudo access on target machines</td>
+<td>Information Disclosure, tampering with data, elevation of privilege</td>
+<td>Target machines</td>
+<td>Passwordless sudo access could allow an attacker to execute arbitrary commands as root after gaining access</td>
+<td>Passwordless sudo has only been enabled for the commands required to perform updates, limiting the extent of tampering as much as possible.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mitigated</td>
+<td>SQL Injection</td>
+<td>Tampering with data, Information disclosure</td>
+<td>PostgreSQL Database</td>
+<td>Unsafe queries could be made by malicious actors when user input is not processed properly</td>
+<td>Only supply user input to the database using parameterized queries. This is enforced by the postgres.js package used in the backend.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mitigated</td>
+<td>Unauthorized database migrations</td>
+<td>Tampering with data</td>
+<td>WindAutomat CLI</td>
+<td>Unprotected access to database migrations could allow an attacker to change the database schema resulting in an incompatible database schema or data loss</td>
+<td>Database migrations can only be applied by someone with console access and the encryption secret.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Mitigated</td>
+<td>MITM API</td>
+<td>Tampering with data, Information disclosure</td>
+<td>JSON-RPC API</td>
+<td>Insecure HTTP requests would allow for (Hu)Man in the Middle attacks</td>
+<td>Upgrade HTTP requests to HTTPS and only proxy traffic on port 443 HTTPS.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Mitigated*</td>
+<td>XSS</td>
+<td>Tampering with data, Information disclosure</td>
+<td>Web Client</td>
+<td>Executing user supplied data could lead to malicious javascript execution</td>
+<td>The Content Security Policy header is set to a restrictive value only allowing same origin for images and scripts and disallowing frames. The frontend is currently only used for unlocking the encrypted bitwarden token. This data is not executed. Once the frontend becomes more comprehensive, sanitization of user input is required.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Mitigated</td>
+<td>Privilege escalation container escape</td>
+<td>Tampering with Data, Information Disclosure, Elevation of privilege</td>
+<td>WindAutomat LXC</td>
+<td>Not limiting a container's capabilities could allow malicious actors to escape the container when remote shell execution is possible</td>
+<td>The WindAutomat application is deployed in an unprivliged LXC with processes running as non root user to reduce the attack surface.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Mitigated</td>
+<td>Privilige escalation Backend Requests</td>
+<td>Elevation of privilege</td>
+<td>HAProxy Ingress</td>
+<td>Unauthorized access to the backend</td>
+<td>The reverse proxy rejects all requests without correct Basic Auth credentials. Firewall rules prevent any access to the windautomat port that do no originate from the reverse proxy.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Mitigated</td>
+<td>Data leak CORS Misconfiguration</td>
+<td>Tampering with data, Information disclosure</td>
+<td>Backend</td>
+<td>CORS misconfiguration could allow unauthorized data access via malicious third party sites.</td>
+<td>CORS Headers are set to only allow requests from our web client.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Mitigated</td>
+<td>Leaked GitHub credentials</td>
+<td>Tampering with data, Elevation of privilege</td>
+<td>GitHub</td>
+<td>Leaked credentials could allow an attacker to compromise the repository containing source code and deployment configuration</td>
+<td>Two factor authentication using hardware keys mitigates against leaking credentials. Additionally, all commits require signing using private keys</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Mitigated*</td>
+<td>Vulnerable Dependencies</td>
+<td>Tampering with data, Information disclosure</td>
+<td>NPM Repo: Download Dependencies</td>
+<td>Packages could contain vulnerabilities, allowing a wide range of attacks depending on the vulnerability in the package.</td>
+<td>Usage of common, well maintained, lightweight libraries to reduce attack surface. Additionally, the number of dependencies is kept to a minimum.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Mitigated</td>
+<td>Supply chain deployed binary</td>
+<td>Tampering with data, information disclosure</td>
+<td>GitHub Releases</td>
+<td>A malicious actor could upload an untrusted binary which could then be deployed to the WindAutomat LXC</td>
+<td>Releases can only be published by authorized people with access to the github releases. Additionally, the deployment action is always manually triggered by someone with repo access.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Mitigated</td>
+<td>Privilege escalation / data leak grafana</td>
+<td>Information Disclosure, Elevation of privilege</td>
+<td>Grafana</td>
+<td>Unauthorized access to the prometheus instance or grafana dashboards could disclose data attackers can leverage in an attack</td>
+<td>Prometheus initiates the data scrape process, requiring tampering with dhcp or dns servers to supply malicious data, reading data and dashboards is only possible with password access to the grafana cloud instance</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Mitigated</td>
+<td>Logging/Monitoring failures</td>
+<td>Denial of Service</td>
+<td>Backend</td>
+<td>Unexpected spikes in errors or request rates and response times can be indicators for an attack</td>
+<td>Monitor the backend according to SRE by googles four golden signals: Latency, Traffic, Errors, Saturation. The metrics are visualised using a <a href="../img/windautomat-backend-dashboard.pdf">Grafana Dashboard</a>. Alerting thresholds have been defined and are ready to be connected to alerting infrastructure.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Open</td>
+<td>DOS:</td>
+<td>Denial of Service</td>
+<td>Backend</td>
+<td>A malicious actor or a malfunctioning system could overwhelm the service with a extraordinarily high amount of traffic</td>
+<td>Very limited protection due to budget restraints. Rate limiting at the haproxy ingress protects from unsophisticated DoS attacks.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Somewhat mitigated</td>
+<td>human layer</td>
+<td>Spoofing, Tampering, Repudiation, Information disclosure, Elevation of privilege</td>
+<td>GitHub</td>
+<td>Contributors could be compromised by phishing or social engineering attacks</td>
+<td>All people with access to the project are experienced software engineers and/or IT administrators. Hardware keys are used for TFA to mitigate phishing attacks.</td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

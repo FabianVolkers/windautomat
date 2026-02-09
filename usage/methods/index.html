@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://windreserve.github.io/windautomat/usage/methods/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>API Reference - WindAutomat</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">WindAutomat</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../installation/" class="nav-link">Installation</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Usage</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../encryption/" class="dropdown-item">Encryption</a>
+</li>
+                                    
+<li>
+    <a href="../administration/" class="dropdown-item">Administration</a>
+</li>
+                                    
+<li>
+    <a href="../updating/" class="dropdown-item">Updating</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">API Reference</a>
+</li>
+                                    
+<li>
+    <a href="../cli/" class="dropdown-item">CLI</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Architecture</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../architecture/overview/" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../../architecture/database/" class="dropdown-item">Database</a>
+</li>
+                                    
+<li>
+    <a href="../../architecture/security/" class="dropdown-item">Security</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Development</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../development/os-and-application-modules/" class="dropdown-item">OS and Application modules</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../updating/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../cli/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/WindReserve/windautomat/edit/main/docs/usage/methods.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#json-rpc-methods" class="nav-link">JSON-RPC Methods</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#contents" class="nav-link">Contents</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#application" class="nav-link">application</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#config" class="nav-link">config</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#deployment" class="nav-link">deployment</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#password" class="nav-link">password</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#hypervisor" class="nav-link">hypervisor</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#machine" class="nav-link">machine</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#operatingsystem" class="nav-link">operatingSystem</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#task" class="nav-link">task</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="json-rpc-methods">JSON-RPC Methods</h1>
+<p>All JSON-RPC methods are available at the following endpoint.</p>
+<pre><code>POST https://windautomat.windreserve.de/json-rpc
+</code></pre>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#application">application</a><ul>
+<li><a href="#createapplication">createApplication</a></li>
+<li><a href="#deleteapplication">deleteApplication</a></li>
+<li><a href="#getapplication">getApplication</a></li>
+<li><a href="#getapplications">getApplications</a></li>
+<li><a href="#updateapplication">updateApplication</a></li>
+</ul>
+</li>
+<li><a href="#config">config</a><ul>
+<li><a href="#getconfig">getConfig</a></li>
+<li><a href="#createconfig">createConfig</a></li>
+</ul>
+</li>
+<li><a href="#deployment">deployment</a><ul>
+<li><a href="#createdeployment">createDeployment</a></li>
+<li><a href="#deletedeployment">deleteDeployment</a></li>
+<li><a href="#getdeployment">getDeployment</a></li>
+<li><a href="#getdeployments">getDeployments</a></li>
+<li><a href="#updatedeployment">updateDeployment</a></li>
+</ul>
+</li>
+<li><a href="#password">password</a><ul>
+<li><a href="#updatepassword">updatePassword</a></li>
+</ul>
+</li>
+<li><a href="#hypervisor">hypervisor</a><ul>
+<li><a href="#createhypervisor">createHypervisor</a></li>
+<li><a href="#deletehypervisor">deleteHypervisor</a></li>
+<li><a href="#gethypervisor">getHypervisor</a></li>
+<li><a href="#gethypervisors">getHypervisors</a></li>
+<li><a href="#updatehypervisor">updateHypervisor</a></li>
+</ul>
+</li>
+<li><a href="#machine">machine</a><ul>
+<li><a href="#createmachine">createMachine</a></li>
+<li><a href="#deletemachine">deleteMachine</a></li>
+<li><a href="#getmachine">getMachine</a></li>
+<li><a href="#getmachines">getMachines</a></li>
+<li><a href="#updatemachine">updateMachine</a></li>
+</ul>
+</li>
+<li><a href="#operatingsystem">operatingSystem</a><ul>
+<li><a href="#createoperatingsystem">createOperatingSystem</a></li>
+<li><a href="#deleteoperatingsystem">deleteOperatingSystem</a></li>
+<li><a href="#getoperatingsystem">getOperatingSystem</a></li>
+<li><a href="#getoperatingsystems">getOperatingSystems</a></li>
+<li><a href="#updateoperatingsystem">updateOperatingSystem</a></li>
+</ul>
+</li>
+<li><a href="#task">task</a><ul>
+<li><a href="#gettasks">getTasks</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="application">application</h2>
+<h3 id="createapplication">createApplication</h3>
+<h4 id="dto-schema">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/applicationCreateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;applicationCreateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 80 },
+                &quot;version_available&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;config_table&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;includes_os_upgrade&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false },
+                &quot;module_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 }
+            },
+            &quot;required&quot;: [&quot;name&quot;, &quot;version_available&quot;, &quot;config_table&quot;, &quot;module_name&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;createApplication&quot;,
+    &quot;params&quot;: {
+        &quot;name&quot;: &quot;tactical-rmm&quot;,
+        &quot;version_available&quot;: &quot;v0.18.3&quot;,
+        &quot;config_table&quot;: &quot;config_tactical_rmm&quot;,
+        &quot;module_name&quot;: &quot;tacticalRmm&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;198be6e8-8dd3-4b15-b755-8f7aff1cef3e&quot;,
+        &quot;name&quot;: &quot;tactical-rmm&quot;,
+        &quot;version_available&quot;: &quot;v0.18.3&quot;,
+        &quot;config_table&quot;: &quot;config_tactical_rmm&quot;,
+        &quot;includes_os_upgrade&quot;: false,
+        &quot;module_name&quot;: &quot;tacticalRmm&quot;
+    }
+}
+</code></pre>
+<h3 id="deleteapplication">deleteApplication</h3>
+<h4 id="dto-schema_1">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/applicationDeleteDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;applicationDeleteDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_1">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;deleteApplication&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;3a6e63d0-eb11-4963-9eb5-5e3045698b31&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_1">Results</h4>
+<pre><code class="language-json">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 17, &quot;result&quot;: null }
+</code></pre>
+<h3 id="getapplication">getApplication</h3>
+<h4 id="dto-schema_2">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/applicationGetOneDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;applicationGetOneDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_2">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getApplication&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_2">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;name&quot;: &quot;tactical-rmm&quot;,
+        &quot;version_available&quot;: &quot;v0.18.2&quot;,
+        &quot;config_table&quot;: &quot;config_tactical_rmm&quot;,
+        &quot;includes_os_upgrade&quot;: false,
+        &quot;module_name&quot;: &quot;tacticalRmm&quot;
+    }
+}
+</code></pre>
+<h3 id="getapplications">getApplications</h3>
+<h4 id="dto-schema_3">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/applicationGetManyDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;applicationGetManyDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 80 },
+                &quot;version_available&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;config_table&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;includes_os_upgrade&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false },
+                &quot;module_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 }
+            },
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_3">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getApplications&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_3">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: [
+        {
+            &quot;id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+            &quot;name&quot;: &quot;tactical-rmm&quot;,
+            &quot;version_available&quot;: &quot;v0.18.2&quot;,
+            &quot;config_table&quot;: &quot;config_tactical_rmm&quot;,
+            &quot;includes_os_upgrade&quot;: false,
+            &quot;module_name&quot;: &quot;tacticalRmm&quot;
+        }
+    ]
+}
+</code></pre>
+<h3 id="updateapplication">updateApplication</h3>
+<h4 id="dto-schema_4">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/applicationUpdateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;applicationUpdateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 80 },
+                &quot;version_available&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;config_table&quot;: { &quot;type&quot;: &quot;string&quot; },
+                &quot;includes_os_upgrade&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false },
+                &quot;module_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 }
+            },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_4">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;updateApplication&quot;,
+    &quot;params&quot;: {
+        &quot;id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;version_available&quot;: &quot;v0.19.0&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_4">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;name&quot;: &quot;tactical-rmm&quot;,
+        &quot;version_available&quot;: &quot;v0.19.0&quot;,
+        &quot;config_table&quot;: &quot;config_tactical_rmm&quot;,
+        &quot;includes_os_upgrade&quot;: false,
+        &quot;module_name&quot;: &quot;tacticalRmm&quot;
+    }
+}
+</code></pre>
+<h2 id="config">config</h2>
+<h3 id="getconfig">getConfig</h3>
+<h4 id="dto-schema_5">DTO Schema</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="example_5">Example</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="results_5">Results</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h3 id="createconfig">createConfig</h3>
+<h4 id="dto-schema_6">DTO Schema</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="example_6">Example</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="results_6">Results</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h2 id="deployment">deployment</h2>
+<h3 id="createdeployment">createDeployment</h3>
+<h4 id="dto-schema_7">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/deploymentCreateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;deploymentCreateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;application_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;version_installed&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;auto_update&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false },
+                &quot;machine_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;application_update_available&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false }
+            },
+            &quot;required&quot;: [&quot;application_id&quot;, &quot;version_installed&quot;, &quot;machine_id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_7">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;createDeployment&quot;,
+    &quot;params&quot;: {
+        &quot;application_id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;version_installed&quot;: &quot;v0.18.1&quot;,
+        &quot;auto_update&quot;: false,
+        &quot;machine_id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_7">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;198be6e8-8dd3-4b15-b755-8f7aff1cef3e&quot;,
+        &quot;application_id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;version_installed&quot;: &quot;v0.18.1&quot;,
+        &quot;auto_update&quot;: false,
+        &quot;machine_id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+        &quot;application_update_available&quot;: false
+    }
+}
+</code></pre>
+<h3 id="deletedeployment">deleteDeployment</h3>
+<h4 id="dto-schema_8">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/deploymentDeleteDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;deploymentDeleteDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_8">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;deleteDeployment&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;f4d98b10-df8e-4ea3-8ec5-f1347f6ecf26&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_8">Results</h4>
+<pre><code class="language-json">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 17, &quot;result&quot;: null }
+</code></pre>
+<h3 id="getdeployment">getDeployment</h3>
+<h4 id="dto-schema_9">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/deploymentGetOneDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;deploymentGetOneDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_9">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getDeployment&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;4e3eb917-00d0-4bac-b410-066e4de9d8de&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_9">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;4e3eb917-00d0-4bac-b410-066e4de9d8de&quot;,
+        &quot;application_id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;version_installed&quot;: &quot;v0.18.0&quot;,
+        &quot;auto_update&quot;: false,
+        &quot;machine_id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+        &quot;application_update_available&quot;: true
+    }
+}
+</code></pre>
+<h3 id="getdeployments">getDeployments</h3>
+<h4 id="dto-schema_10">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/deploymentGetManyDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;deploymentGetManyDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;application_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;version_installed&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;auto_update&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false },
+                &quot;machine_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;application_update_available&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false }
+            },
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_10">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getDeployments&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;4e3eb917-00d0-4bac-b410-066e4de9d8de&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_10">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: [
+        {
+            &quot;id&quot;: &quot;4e3eb917-00d0-4bac-b410-066e4de9d8de&quot;,
+            &quot;application_id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+            &quot;version_installed&quot;: &quot;v0.18.0&quot;,
+            &quot;auto_update&quot;: false,
+            &quot;machine_id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+            &quot;application_update_available&quot;: true
+        }
+    ]
+}
+</code></pre>
+<h3 id="updatedeployment">updateDeployment</h3>
+<h4 id="dto-schema_11">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/deploymentUpdateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;deploymentUpdateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;application_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;version_installed&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;auto_update&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false },
+                &quot;machine_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;application_update_available&quot;: { &quot;type&quot;: &quot;boolean&quot;, &quot;default&quot;: false }
+            },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_11">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;updateDeployment&quot;,
+    &quot;params&quot;: {
+        &quot;id&quot;: &quot;4e3eb917-00d0-4bac-b410-066e4de9d8de&quot;,
+        &quot;application_id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;version_installed&quot;: &quot;v0.19.1&quot;,
+        &quot;auto_update&quot;: false,
+        &quot;machine_id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_11">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;4e3eb917-00d0-4bac-b410-066e4de9d8de&quot;,
+        &quot;application_id&quot;: &quot;88a4bc01-9cb6-4001-a07c-b842657e6f81&quot;,
+        &quot;version_installed&quot;: &quot;v0.19.1&quot;,
+        &quot;auto_update&quot;: false,
+        &quot;machine_id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+        &quot;application_update_available&quot;: true
+    }
+}
+</code></pre>
+<h2 id="password">password</h2>
+<h3 id="updatepassword">updatePassword</h3>
+<h4 id="dto-schema_12">DTO Schema</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="example_12">Example</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="results_12">Results</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h2 id="hypervisor">hypervisor</h2>
+<h3 id="createhypervisor">createHypervisor</h3>
+<h4 id="dto-schema_13">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/hypervisorCreateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;hypervisorCreateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;fqdn&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*\\.?$&quot;
+                },
+                &quot;node_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_backup_storage&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_storage_pool&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_token_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 64 },
+                &quot;pve_secret__bitwarden_secret_id&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;format&quot;: &quot;uuid&quot;
+                }
+            },
+            &quot;required&quot;: [
+                &quot;fqdn&quot;,
+                &quot;node_name&quot;,
+                &quot;pve_backup_storage&quot;,
+                &quot;pve_storage_pool&quot;,
+                &quot;pve_token_id&quot;,
+                &quot;pve_secret__bitwarden_secret_id&quot;
+            ],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_13">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;createHypervisor&quot;,
+    &quot;params&quot;: {
+        &quot;fqdn&quot;: &quot;192.0.2.10&quot;,
+        &quot;node_name&quot;: &quot;pve&quot;,
+        &quot;pve_backup_storage&quot;: &quot;pbs-01&quot;,
+        &quot;pve_storage_pool&quot;: &quot;hddpool&quot;,
+        &quot;pve_token_id&quot;: &quot;test@pve!test&quot;,
+        &quot;pve_secret__bitwarden_secret_id&quot;: &quot;97f83a3b-efa2-4795-81e1-8ded060a2d40&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_13">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;198be6e8-8dd3-4b15-b755-8f7aff1cef3e&quot;,
+        &quot;fqdn&quot;: &quot;192.0.2.10&quot;,
+        &quot;node_name&quot;: &quot;pve&quot;,
+        &quot;pve_backup_storage&quot;: &quot;pbs-01&quot;,
+        &quot;pve_storage_pool&quot;: &quot;hddpool&quot;,
+        &quot;pve_token_id&quot;: &quot;test@pve!test&quot;,
+        &quot;pve_secret__bitwarden_secret_id&quot;: &quot;97f83a3b-efa2-4795-81e1-8ded060a2d40&quot;
+    }
+}
+</code></pre>
+<h3 id="deletehypervisor">deleteHypervisor</h3>
+<h4 id="dto-schema_14">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/hypervisorDeleteDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;hypervisorDeleteDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_14">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;deleteHypervisor&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;f4f222c0-ca11-4a33-bea8-a1cb995a00f8&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_14">Results</h4>
+<pre><code class="language-json">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 17, &quot;result&quot;: null }
+</code></pre>
+<h3 id="gethypervisor">getHypervisor</h3>
+<h4 id="dto-schema_15">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/hypervisorGetOneDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;hypervisorGetOneDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_15">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getHypervisor&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_15">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot;,
+        &quot;fqdn&quot;: &quot;10.25.0.24&quot;,
+        &quot;node_name&quot;: &quot;pve-a&quot;,
+        &quot;pve_backup_storage&quot;: &quot;PBS-oer&quot;,
+        &quot;pve_storage_pool&quot;: &quot;hddpool&quot;,
+        &quot;pve_token_id&quot;: &quot;windautomat_test@pve!windautomat_test&quot;,
+        &quot;pve_secret__bitwarden_secret_id&quot;: &quot;c9eccbaf-7575-45f2-8eb1-b1a000a319bf&quot;
+    }
+}
+</code></pre>
+<h3 id="gethypervisors">getHypervisors</h3>
+<h4 id="dto-schema_16">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/hypervisorGetManyDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;hypervisorGetManyDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;fqdn&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*\\.?$&quot;
+                },
+                &quot;node_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_backup_storage&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_storage_pool&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_token_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 64 },
+                &quot;pve_secret__bitwarden_secret_id&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;format&quot;: &quot;uuid&quot;
+                }
+            },
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_16">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getHypervisors&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_16">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: [
+        {
+            &quot;id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot;,
+            &quot;fqdn&quot;: &quot;10.25.0.24&quot;,
+            &quot;node_name&quot;: &quot;pve-a&quot;,
+            &quot;pve_backup_storage&quot;: &quot;PBS-oer&quot;,
+            &quot;pve_storage_pool&quot;: &quot;hddpool&quot;,
+            &quot;pve_token_id&quot;: &quot;windautomat_test@pve!windautomat_test&quot;,
+            &quot;pve_secret__bitwarden_secret_id&quot;: &quot;c9eccbaf-7575-45f2-8eb1-b1a000a319bf&quot;
+        }
+    ]
+}
+</code></pre>
+<h3 id="updatehypervisor">updateHypervisor</h3>
+<h4 id="dto-schema_17">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/hypervisorUpdateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;hypervisorUpdateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;fqdn&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*\\.?$&quot;
+                },
+                &quot;node_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_backup_storage&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_storage_pool&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 },
+                &quot;pve_token_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 64 },
+                &quot;pve_secret__bitwarden_secret_id&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;format&quot;: &quot;uuid&quot;
+                }
+            },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_17">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;updateHypervisor&quot;,
+    &quot;params&quot;: {
+        &quot;id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot;,
+        &quot;node_name&quot;: &quot;pve-test134&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_17">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot;,
+        &quot;fqdn&quot;: &quot;10.25.0.24&quot;,
+        &quot;node_name&quot;: &quot;pve-test134&quot;,
+        &quot;pve_backup_storage&quot;: &quot;PBS-oer&quot;,
+        &quot;pve_storage_pool&quot;: &quot;hddpool&quot;,
+        &quot;pve_token_id&quot;: &quot;windautomat_test@pve!windautomat_test&quot;,
+        &quot;pve_secret__bitwarden_secret_id&quot;: &quot;c9eccbaf-7575-45f2-8eb1-b1a000a319bf&quot;
+    }
+}
+</code></pre>
+<h2 id="machine">machine</h2>
+<h3 id="createmachine">createMachine</h3>
+<h4 id="dto-schema_18">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/machineCreateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;machineCreateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;type&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;baremetal&quot;, &quot;virtual&quot;] },
+                &quot;operating_system_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;fqdn&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*\\.?$&quot;
+                },
+                &quot;vm_id&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;exclusiveMinimum&quot;: 0 },
+                &quot;hypervisor_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;operating_system_update_available&quot;: {
+                    &quot;type&quot;: &quot;boolean&quot;,
+                    &quot;default&quot;: false
+                },
+                &quot;ssh_private_key__bitwarden_secret_id&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;format&quot;: &quot;uuid&quot;
+                }
+            },
+            &quot;required&quot;: [&quot;type&quot;, &quot;operating_system_id&quot;, &quot;fqdn&quot;, &quot;ssh_private_key__bitwarden_secret_id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_18">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;createMachine&quot;,
+    &quot;params&quot;: {
+        &quot;type&quot;: &quot;baremetal&quot;,
+        &quot;operating_system_id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+        &quot;fqdn&quot;: &quot;bare.metal.test.com&quot;,
+        &quot;ssh_private_key__bitwarden_secret_id&quot;: &quot;423e273d-91b2-4181-bea5-e9a7eb55eefa&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_18">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;198be6e8-8dd3-4b15-b755-8f7aff1cef3e&quot;,
+        &quot;type&quot;: &quot;baremetal&quot;,
+        &quot;operating_system_id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+        &quot;fqdn&quot;: &quot;bare.metal.test.com&quot;,
+        &quot;ssh_private_key__bitwarden_secret_id&quot;: &quot;423e273d-91b2-4181-bea5-e9a7eb55eefa&quot;,
+        &quot;operating_system_update_available&quot;: false
+    }
+}
+</code></pre>
+<h3 id="deletemachine">deleteMachine</h3>
+<h4 id="dto-schema_19">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/machineDeleteDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;machineDeleteDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_19">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;deleteMachine&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;c91c058b-6dd5-4a79-bf68-95a84b337a2d&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_19">Results</h4>
+<pre><code class="language-json">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 17, &quot;result&quot;: null }
+</code></pre>
+<h3 id="getmachine">getMachine</h3>
+<h4 id="dto-schema_20">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/machineGetOneDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;machineGetOneDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_20">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getMachine&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_20">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+        &quot;type&quot;: &quot;virtual&quot;,
+        &quot;operating_system_id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+        &quot;fqdn&quot;: &quot;10.25.77.10&quot;,
+        &quot;ssh_private_key__bitwarden_secret_id&quot;: &quot;f0ea26f1-e5d5-42ee-9c20-b1a000b56015&quot;,
+        &quot;operating_system_update_available&quot;: false,
+        &quot;hypervisor_id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot;,
+        &quot;vm_id&quot;: 600
+    }
+}
+</code></pre>
+<h3 id="getmachines">getMachines</h3>
+<h4 id="dto-schema_21">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/machineGetManyDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;machineGetManyDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;type&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;baremetal&quot;, &quot;virtual&quot;] },
+                &quot;operating_system_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;fqdn&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*\\.?$&quot;
+                },
+                &quot;vm_id&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;exclusiveMinimum&quot;: 0 },
+                &quot;hypervisor_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;operating_system_update_available&quot;: {
+                    &quot;type&quot;: &quot;boolean&quot;,
+                    &quot;default&quot;: false
+                },
+                &quot;ssh_private_key__bitwarden_secret_id&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;format&quot;: &quot;uuid&quot;
+                }
+            },
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_21">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getMachines&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_21">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: [
+        {
+            &quot;id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+            &quot;type&quot;: &quot;virtual&quot;,
+            &quot;operating_system_id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+            &quot;fqdn&quot;: &quot;10.25.77.10&quot;,
+            &quot;ssh_private_key__bitwarden_secret_id&quot;: &quot;f0ea26f1-e5d5-42ee-9c20-b1a000b56015&quot;,
+            &quot;operating_system_update_available&quot;: false,
+            &quot;hypervisor_id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot;,
+            &quot;vm_id&quot;: 600
+        }
+    ]
+}
+</code></pre>
+<h3 id="updatemachine">updateMachine</h3>
+<h4 id="dto-schema_22">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/machineUpdateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;machineUpdateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;type&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;baremetal&quot;, &quot;virtual&quot;] },
+                &quot;operating_system_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;fqdn&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*\\.?$&quot;
+                },
+                &quot;vm_id&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;exclusiveMinimum&quot;: 0 },
+                &quot;hypervisor_id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;operating_system_update_available&quot;: {
+                    &quot;type&quot;: &quot;boolean&quot;,
+                    &quot;default&quot;: false
+                },
+                &quot;ssh_private_key__bitwarden_secret_id&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;format&quot;: &quot;uuid&quot;
+                }
+            },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_22">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;updateMachine&quot;,
+    &quot;params&quot;: {
+        &quot;id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+        &quot;fqdn&quot;: &quot;10.25.77.11&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_22">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;359d887e-40a7-43c0-8ef2-5db9438645b8&quot;,
+        &quot;type&quot;: &quot;virtual&quot;,
+        &quot;operating_system_id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+        &quot;fqdn&quot;: &quot;10.25.77.11&quot;,
+        &quot;ssh_private_key__bitwarden_secret_id&quot;: &quot;f0ea26f1-e5d5-42ee-9c20-b1a000b56015&quot;,
+        &quot;operating_system_update_available&quot;: false,
+        &quot;hypervisor_id&quot;: &quot;49834f47-fc60-4f92-b290-a920fecb43e1&quot;,
+        &quot;vm_id&quot;: 600
+    }
+}
+</code></pre>
+<h2 id="operatingsystem">operatingSystem</h2>
+<h3 id="createoperatingsystem">createOperatingSystem</h3>
+<h4 id="dto-schema_23">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/operatingSystemCreateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;operatingSystemCreateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 36 },
+                &quot;version_available&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;module_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 }
+            },
+            &quot;required&quot;: [&quot;name&quot;, &quot;version_available&quot;, &quot;module_name&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_23">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;createOperatingSystem&quot;,
+    &quot;params&quot;: {
+        &quot;name&quot;: &quot;arch&quot;,
+        &quot;version_available&quot;: &quot;v2024.06.01&quot;,
+        &quot;module_name&quot;: &quot;arch&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_23">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;198be6e8-8dd3-4b15-b755-8f7aff1cef3e&quot;,
+        &quot;name&quot;: &quot;arch&quot;,
+        &quot;version_available&quot;: &quot;v2024.06.01&quot;,
+        &quot;module_name&quot;: &quot;arch&quot;
+    }
+}
+</code></pre>
+<h3 id="deleteoperatingsystem">deleteOperatingSystem</h3>
+<h4 id="dto-schema_24">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/operatingSystemDeleteDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;operatingSystemDeleteDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_24">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;deleteOperatingSystem&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;b5e123ed-86bb-4802-9cc5-3b8c38d52ea5&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_24">Results</h4>
+<pre><code class="language-json">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 17, &quot;result&quot;: null }
+</code></pre>
+<h3 id="getoperatingsystem">getOperatingSystem</h3>
+<h4 id="dto-schema_25">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/operatingSystemGetOneDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;operatingSystemGetOneDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: { &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; } },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_25">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getOperatingSystem&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_25">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+        &quot;name&quot;: &quot;debian-12&quot;,
+        &quot;version_available&quot;: &quot;v12.6.0&quot;,
+        &quot;module_name&quot;: &quot;debian&quot;
+    }
+}
+</code></pre>
+<h3 id="getoperatingsystems">getOperatingSystems</h3>
+<h4 id="dto-schema_26">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/operatingSystemGetManyDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;operatingSystemGetManyDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 36 },
+                &quot;version_available&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;module_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 }
+            },
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_26">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;getOperatingSystems&quot;,
+    &quot;params&quot;: { &quot;id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot; },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_26">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: [
+        {
+            &quot;id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+            &quot;name&quot;: &quot;debian-12&quot;,
+            &quot;version_available&quot;: &quot;v12.6.0&quot;,
+            &quot;module_name&quot;: &quot;debian&quot;
+        }
+    ]
+}
+</code></pre>
+<h3 id="updateoperatingsystem">updateOperatingSystem</h3>
+<h4 id="dto-schema_27">DTO Schema</h4>
+<pre><code class="language-json">{
+    &quot;$ref&quot;: &quot;#/definitions/operatingSystemUpdateDTOSchema&quot;,
+    &quot;definitions&quot;: {
+        &quot;operatingSystemUpdateDTOSchema&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+                &quot;id&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uuid&quot; },
+                &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 36 },
+                &quot;version_available&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^v\\d+\\.\\d+\\.\\d+&quot;
+                },
+                &quot;module_name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;maxLength&quot;: 128 }
+            },
+            &quot;required&quot;: [&quot;id&quot;],
+            &quot;additionalProperties&quot;: false
+        }
+    },
+    &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;
+}
+</code></pre>
+<h4 id="example_27">Example</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;updateOperatingSystem&quot;,
+    &quot;params&quot;: {
+        &quot;id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+        &quot;version_available&quot;: &quot;v12.7.0&quot;
+    },
+    &quot;id&quot;: 17
+}
+</code></pre>
+<h4 id="results_27">Results</h4>
+<pre><code class="language-json">{
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;id&quot;: 17,
+    &quot;result&quot;: {
+        &quot;id&quot;: &quot;d6053b87-ca8d-4604-8b17-712bc4c88fac&quot;,
+        &quot;name&quot;: &quot;debian-12&quot;,
+        &quot;version_available&quot;: &quot;v12.7.0&quot;,
+        &quot;module_name&quot;: &quot;debian&quot;
+    }
+}
+</code></pre>
+<h2 id="task">task</h2>
+<h3 id="gettasks">getTasks</h3>
+<h4 id="dto-schema_28">DTO Schema</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="example_28">Example</h4>
+<pre><code class="language-json">undefined
+</code></pre>
+<h4 id="results_28">Results</h4>
+<pre><code class="language-json">undefined
+</code></pre></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
